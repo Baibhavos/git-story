@@ -6,6 +6,7 @@
   <title>acme-analytics-YAiyWl · Git Story</title>
   <style>
 :root {
+  color-scheme: dark;
   /* Graphite neutral ramp (unslop dark) */
   --bg-deep: #0f0f10;
   --bg: #141415;
@@ -46,9 +47,9 @@
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 
   /* Depth: surface steps + hairlines on dark, no heavy shadows */
-  --shadow-float: 0 8px 24px rgba(0, 0, 0, 0.4);
+  --shadow-float: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.4);
   --shadow-card: none;
-  --inset-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --inset-highlight: inset 0 0.0625rem 0 rgba(255, 255, 255, 0.06);
 
   /* Typography (100% offline system stacks) */
   --font-sans: "Geist", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -56,6 +57,7 @@
 }
 
 [data-theme="light"] {
+  color-scheme: light;
   --bg-deep: #f4f4f5;
   --bg: #fafafa;
   --bg-card: #ffffff;
@@ -86,13 +88,17 @@
   --chart-bar-accent: #b4532a;
   --chart-grid: rgba(23, 23, 23, 0.07);
 
-  --shadow-float: 0 8px 24px rgba(0, 0, 0, 0.08);
-  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-float: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.08);
+  --shadow-card: 0 0.0625rem 0.125rem rgba(0, 0, 0, 0.04);
   --inset-highlight: none;
 }
 
 * {
   box-sizing: border-box;
+}
+
+html {
+  font-size: 100%;
 }
 
 html, body {
@@ -101,10 +107,13 @@ html, body {
   background-color: var(--bg);
   color: var(--text);
   font-family: var(--font-sans);
-  font-size: 14px;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-size: 0.875rem;
 }
 
 .mono {
@@ -117,14 +126,14 @@ html, body {
 }
 
 .container {
-  max-width: 1360px;
+  max-width: 85rem;
   margin: 0 auto;
-  padding: 32px 24px 64px;
+  padding: 2rem 1.5rem 4rem;
 }
 
-@media (min-width: 960px) {
+@media (min-width: 60rem) {
   .container {
-    padding: 32px 32px 64px;
+    padding: 2rem 2rem 4rem;
   }
 }
 
@@ -132,7 +141,7 @@ html, body {
 @keyframes enterFade {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(0.5rem);
   }
   to {
     opacity: 1;
@@ -158,13 +167,13 @@ html, body {
 .ledger-tag {
   display: inline-flex;
   align-items: center;
-  padding: 2px 6px;
-  border-radius: 4px;
-  border: 1px solid var(--border);
+  padding: 0.125rem 0.375rem;
+  border-radius: 0.25rem;
+  border: 0.0625rem solid var(--border);
   background: var(--bg-raised);
   font-family: var(--font-mono);
-  font-size: 12px;
-  line-height: 16px;
+  font-size: 0.75rem;
+  line-height: 1rem;
   color: var(--text-secondary);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -175,47 +184,48 @@ html, body {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 24px;
-  padding-bottom: 24px;
-  border-bottom: 1px solid var(--border);
-  margin-bottom: 24px;
+  gap: 1.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 0.0625rem solid var(--border);
+  margin-bottom: 1.5rem;
   flex-wrap: wrap;
 }
 
 .brand-row {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  font-size: 13px;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
   font-weight: 500;
   color: var(--text-secondary);
-  margin-bottom: 8px;
+  margin-bottom: 0.5rem;
 }
 
 .brand-mark {
-  width: 8px;
-  height: 8px;
-  border-radius: 2px;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 0.125rem;
   background-color: var(--accent);
   flex-shrink: 0;
 }
 
 .repo-title {
-  font-size: 32px;
+  font-size: 2rem;
   font-weight: 500;
   letter-spacing: -0.02em;
   margin: 0;
   line-height: 1.15;
   color: var(--text);
+  overflow-wrap: anywhere;
 }
 
 .header-meta {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 8px 16px;
-  margin-top: 12px;
-  font-size: 13px;
+  gap: 0.5rem 1rem;
+  margin-top: 0.75rem;
+  font-size: 0.8125rem;
   color: var(--text-secondary);
 }
 
@@ -227,14 +237,14 @@ html, body {
 .meta-item {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 0.375rem;
   color: var(--text-secondary);
 }
 
 .actions {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 0.5rem;
   flex-wrap: wrap;
 }
 
@@ -243,15 +253,15 @@ html, body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  height: 36px;
-  padding: 0 16px;
-  border-radius: 8px;
-  border: 1px solid var(--border-strong);
+  gap: 0.5rem;
+  height: 2.25rem;
+  padding: 0 1rem;
+  border-radius: 0.5rem;
+  border: 0.0625rem solid var(--border-strong);
   background: var(--bg-raised);
   color: var(--text);
   font-family: var(--font-sans);
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-weight: 500;
   line-height: 1;
   cursor: pointer;
@@ -272,8 +282,8 @@ html, body {
 .tab-btn:focus-visible,
 .input:focus-visible,
 .select:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
+  outline: 0.125rem solid var(--accent);
+  outline-offset: 0.125rem;
 }
 
 .btn-primary {
@@ -292,39 +302,39 @@ html, body {
 .banner {
   display: flex;
   align-items: flex-start;
-  gap: 10px;
-  border: 1px solid var(--border-strong);
+  gap: 0.625rem;
+  border: 0.0625rem solid var(--border-strong);
   background: var(--bg-card);
   color: var(--text-secondary);
-  padding: 12px 16px;
-  border-radius: 8px;
-  font-size: 13px;
-  margin-bottom: 16px;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  font-size: 0.8125rem;
+  margin-bottom: 1rem;
 }
 
 .banner svg {
-  width: 16px;
-  height: 16px;
+  width: 1rem;
+  height: 1rem;
   color: var(--accent-ink);
   flex-shrink: 0;
-  margin-top: 2px;
+  margin-top: 0.125rem;
 }
 
 /* KPI Row: 4 compact number-only stat cards */
 .kpi-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
-  margin-bottom: 16px;
+  gap: 1rem;
+  margin-bottom: 1rem;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 56.25rem) {
   .kpi-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 520px) {
+@media (max-width: 32.5rem) {
   .kpi-grid {
     grid-template-columns: 1fr;
   }
@@ -332,34 +342,34 @@ html, body {
 
 .kpi-card {
   background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 20px;
+  border: 0.0625rem solid var(--border);
+  border-radius: 0.75rem;
+  padding: 1.25rem;
   box-shadow: var(--shadow-card);
 }
 
 .kpi-label {
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-weight: 400;
   color: var(--text-secondary);
-  line-height: 20px;
+  line-height: 1.25rem;
 }
 
 .kpi-value {
-  font-size: 32px;
+  font-size: 2rem;
   font-weight: 500;
   letter-spacing: -0.02em;
   line-height: 1.08;
-  margin-top: 8px;
+  margin-top: 0.5rem;
   font-variant-numeric: tabular-nums;
   color: var(--text);
 }
 
 .kpi-sub {
-  font-size: 12px;
-  line-height: 16px;
+  font-size: 0.75rem;
+  line-height: 1rem;
   color: var(--text-muted);
-  margin-top: 8px;
+  margin-top: 0.5rem;
   font-variant-numeric: tabular-nums;
 }
 
@@ -371,20 +381,20 @@ html, body {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px 24px;
-  padding: 12px 16px;
-  border-radius: 8px;
-  border: 1px solid var(--border);
+  gap: 0.75rem 1.5rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  border: 0.0625rem solid var(--border);
   background: var(--bg-deep);
-  margin-bottom: 24px;
-  font-size: 13px;
+  margin-bottom: 1.5rem;
+  font-size: 0.8125rem;
   color: var(--text-secondary);
 }
 
 .summary-pair {
   display: inline-flex;
   align-items: baseline;
-  gap: 8px;
+  gap: 0.5rem;
 }
 
 .summary-pair strong {
@@ -397,34 +407,34 @@ html, body {
 /* Sections & Cards */
 .card {
   background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 24px;
+  border: 0.0625rem solid var(--border);
+  border-radius: 0.75rem;
+  padding: 1.5rem;
   box-shadow: var(--shadow-card);
-  margin-bottom: 24px;
+  margin-bottom: 1.5rem;
 }
 
 .card-header {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 20px;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
   flex-wrap: wrap;
 }
 
 .card-title {
   margin: 0;
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 500;
-  line-height: 22px;
+  line-height: 1.375rem;
   color: var(--text);
 }
 
 .card-subtitle {
-  margin: 4px 0 0;
-  font-size: 13px;
-  line-height: 20px;
+  margin: 0.25rem 0 0;
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
   color: var(--text-muted);
 }
 
@@ -432,36 +442,39 @@ html, body {
 .grid-asymmetric {
   display: grid;
   grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
-  gap: 24px;
-  margin-bottom: 24px;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
 }
 
 .grid-2 {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
-  margin-bottom: 24px;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
 }
 
 .grid-asymmetric .card,
 .grid-2 .card {
   margin-bottom: 0;
+  min-width: 0;
 }
 
-@media (max-width: 960px) {
+@media (max-width: 60rem) {
   .grid-asymmetric,
   .grid-2 {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
-/* Tabs (nested radius: 8px container with 4px pad => 4px buttons) */
+/* Tabs (nested radius: 0.5rem container with 0.25rem pad => 0.25rem buttons) */
 .tabs {
-  display: inline-flex;
-  gap: 4px;
-  padding: 4px;
-  border-radius: 8px;
-  border: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  max-width: 100%;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border-radius: 0.5rem;
+  border: 0.0625rem solid var(--border);
   background: var(--bg-deep);
 }
 
@@ -470,11 +483,11 @@ html, body {
   background: transparent;
   color: var(--text-secondary);
   font-family: var(--font-sans);
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 500;
-  height: 28px;
-  padding: 0 12px;
-  border-radius: 4px;
+  height: 1.75rem;
+  padding: 0 0.75rem;
+  border-radius: 0.25rem;
   cursor: pointer;
   transition: background-color 140ms var(--ease), color 140ms var(--ease);
 }
@@ -495,7 +508,7 @@ html, body {
 /* Charts */
 .chart-scroll {
   overflow-x: auto;
-  padding-bottom: 4px;
+  padding-bottom: 0.25rem;
 }
 
 .chart-svg {
@@ -505,7 +518,7 @@ html, body {
 }
 
 .heatmap-svg {
-  min-width: 600px;
+  min-width: 37.5rem;
 }
 
 .hm-cell {
@@ -527,15 +540,15 @@ html, body {
 .heatmap-legend {
   display: flex;
   align-items: center;
-  gap: 4px;
-  font-size: 12px;
+  gap: 0.25rem;
+  font-size: 0.75rem;
   color: var(--text-muted);
 }
 
 .legend-box {
-  width: 12px;
-  height: 12px;
-  border-radius: 2px;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 0.125rem;
   display: inline-block;
 }
 
@@ -546,13 +559,13 @@ html, body {
 
 .chart-axis-text {
   fill: var(--text-muted);
-  font-size: 11px;
+  font-size: 0.6875rem;
   font-family: var(--font-mono);
 }
 
 .chart-empty-text {
   fill: var(--text-muted);
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-family: var(--font-sans);
 }
 
@@ -568,84 +581,89 @@ html, body {
 .donut-layout {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 1.5rem;
   flex-wrap: wrap;
 }
 
 .donut-svg {
-  width: 164px;
-  height: 164px;
+  width: 10.25rem;
+  height: 10.25rem;
   flex-shrink: 0;
 }
 
 .donut-center-value {
   fill: var(--text);
-  font-size: 20px;
+  font-size: 1.25rem;
   font-weight: 500;
   font-family: var(--font-mono);
 }
 
 .donut-center-label {
   fill: var(--text-muted);
-  font-size: 12px;
+  font-size: 0.75rem;
   font-family: var(--font-sans);
 }
 
 .ext-legend {
   flex: 1;
-  min-width: 160px;
+  min-width: 10rem;
   display: grid;
-  gap: 8px;
+  gap: 0.5rem;
 }
 
 .ext-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  height: 24px;
-  font-size: 13px;
+  gap: 0.75rem;
+  height: 1.5rem;
+  font-size: 0.8125rem;
 }
 
 .ext-name {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 0.5rem;
   color: var(--text);
 }
 
 .ext-swatch {
-  width: 8px;
-  height: 8px;
-  border-radius: 2px;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 0.125rem;
   flex-shrink: 0;
 }
 
 /* Tables */
 .table-wrap {
-  overflow-x: auto;
+  height: 20rem;
+  overflow: auto;
 }
 
 table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 13px;
+  font-size: 0.8125rem;
 }
 
 th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
   text-align: left;
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 500;
   color: var(--text-muted);
-  padding: 0 12px 12px 0;
-  border-bottom: 1px solid var(--border);
+  background: var(--bg-card);
+  padding: 0 0.75rem 0.75rem 0;
+  border-bottom: 0.0625rem solid var(--border);
   white-space: nowrap;
 }
 
 td {
-  height: 44px;
-  padding: 8px 12px 8px 0;
-  border-bottom: 1px solid var(--border);
+  height: 2.75rem;
+  padding: 0.5rem 0.75rem 0.5rem 0;
+  border-bottom: 0.0625rem solid var(--border);
   vertical-align: middle;
   color: var(--text);
 }
@@ -670,38 +688,38 @@ tr:last-child td {
   text-align: right;
   font-variant-numeric: tabular-nums;
   padding-right: 0;
-  padding-left: 12px;
+  padding-left: 0.75rem;
 }
 
 .progress-track {
   width: 100%;
-  min-width: 72px;
-  height: 4px;
+  min-width: 4.5rem;
+  height: 0.25rem;
   background: var(--hm-0);
-  border-radius: 2px;
+  border-radius: 0.125rem;
   overflow: hidden;
 }
 
 .progress-fill {
   height: 100%;
   background: var(--accent);
-  border-radius: 2px;
+  border-radius: 0.125rem;
 }
 
 .avatar {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 6px;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 0.375rem;
   background: var(--bg-raised);
-  border: 1px solid var(--border);
+  border: 0.0625rem solid var(--border);
   color: var(--text-secondary);
-  font-size: 11px;
+  font-size: 0.6875rem;
   font-weight: 500;
   font-family: var(--font-mono);
-  margin-right: 12px;
+  margin-right: 0.75rem;
   flex-shrink: 0;
 }
 
@@ -717,12 +735,12 @@ tr:last-child td {
 
 .contrib-email {
   display: block;
-  font-size: 12px;
+  font-size: 0.75rem;
   color: var(--text-muted);
 }
 
 .path-cell {
-  max-width: 320px;
+  max-width: 20rem;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -734,22 +752,22 @@ tr:last-child td {
   display: grid;
   gap: 0;
   position: relative;
-  padding-left: 20px;
+  padding-left: 1.25rem;
 }
 
 .timeline::before {
   content: "";
   position: absolute;
-  left: 5px;
-  top: 8px;
-  bottom: 8px;
-  width: 1px;
+  left: 0.3125rem;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  width: 0.0625rem;
   background: var(--border-strong);
 }
 
 .milestone-item {
   position: relative;
-  padding: 0 0 20px 16px;
+  padding: 0 0 1.25rem 1rem;
 }
 
 .milestone-item:last-child {
@@ -758,13 +776,13 @@ tr:last-child td {
 
 .milestone-dot {
   position: absolute;
-  left: -19px;
-  top: 6px;
-  width: 9px;
-  height: 9px;
-  border-radius: 2px;
+  left: -1.1875rem;
+  top: 0.375rem;
+  width: 0.5625rem;
+  height: 0.5625rem;
+  border-radius: 0.125rem;
   background: var(--bg-raised);
-  border: 1.5px solid var(--text-muted);
+  border: 0.09375rem solid var(--text-muted);
 }
 
 .milestone-dot.release-tag {
@@ -780,40 +798,59 @@ tr:last-child td {
 .milestone-head {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 0.5rem;
   flex-wrap: wrap;
 }
 
 .milestone-title {
   font-weight: 500;
-  font-size: 14px;
+  font-size: 0.875rem;
   color: var(--text);
 }
 
 .milestone-desc {
-  font-size: 13px;
+  font-size: 0.8125rem;
   color: var(--text-secondary);
-  margin-top: 4px;
+  margin-top: 0.25rem;
 }
 
 /* Commit filter */
 .filter-bar {
   display: flex;
-  gap: 12px;
-  margin-bottom: 16px;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
   flex-wrap: wrap;
 }
 
 .input, .select {
-  height: 36px;
+  height: 2.25rem;
   background: var(--bg-deep);
-  border: 1px solid var(--border-strong);
+  border: 0.0625rem solid var(--border-strong);
   color: var(--text);
-  border-radius: 8px;
-  padding: 0 12px;
+  border-radius: 0.5rem;
+  padding: 0 0.75rem;
   font-family: var(--font-sans);
-  font-size: 13px;
+  font-size: 0.8125rem;
   transition: border-color 140ms var(--ease);
+}
+
+.select {
+  appearance: none;
+  cursor: pointer;
+  padding-right: 2rem;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--text-muted) 50%),
+    linear-gradient(135deg, var(--text-muted) 50%, transparent 50%);
+  background-position:
+    calc(100% - 0.875rem) 50%,
+    calc(100% - 0.625rem) 50%;
+  background-size: 0.25rem 0.25rem;
+  background-repeat: no-repeat;
+}
+
+.select option {
+  color: var(--text);
+  background: var(--bg-card);
 }
 
 .input::placeholder {
@@ -826,20 +863,20 @@ tr:last-child td {
 
 .input {
   flex: 1;
-  min-width: 220px;
+  min-width: 13.75rem;
 }
 
-/* Quiet category tags (nested 4px radius, neutral + restrained semantic ink) */
+/* Quiet category tags (nested 0.25rem radius, neutral + restrained semantic ink) */
 .tag {
   display: inline-flex;
   align-items: center;
-  padding: 2px 6px;
-  border-radius: 4px;
-  border: 1px solid var(--border);
+  padding: 0.125rem 0.375rem;
+  border-radius: 0.25rem;
+  border: 0.0625rem solid var(--border);
   background: var(--bg-raised);
-  font-size: 12px;
+  font-size: 0.75rem;
   font-family: var(--font-mono);
-  line-height: 16px;
+  line-height: 1rem;
   color: var(--text-secondary);
 }
 
@@ -854,14 +891,14 @@ tr:last-child td {
   pointer-events: none;
   background: var(--bg-raised);
   color: var(--text);
-  border: 1px solid var(--border-strong);
-  border-radius: 6px;
-  padding: 6px 10px;
+  border: 0.0625rem solid var(--border-strong);
+  border-radius: 0.375rem;
+  padding: 0.375rem 0.625rem;
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 0.75rem;
   box-shadow: var(--shadow-float);
   opacity: 0;
-  transform: translate(-50%, calc(-100% - 10px));
+  transform: translate(-50%, calc(-100% - 0.625rem));
   transition: opacity 120ms var(--ease);
   white-space: nowrap;
 }
@@ -872,16 +909,26 @@ tr:last-child td {
 
 /* Footer */
 .footer {
-  margin-top: 40px;
-  padding-top: 20px;
-  border-top: 1px solid var(--border);
-  font-size: 12px;
-  line-height: 18px;
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 0.0625rem solid var(--border);
+  font-size: 0.75rem;
+  line-height: 1.125rem;
   color: var(--text-muted);
   display: flex;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 8px 24px;
+  gap: 0.5rem 1.5rem;
+}
+
+.header-share-status {
+  flex-basis: 100%;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+}
+
+.header-share-status:empty {
+  display: none;
 }
 
 /* Developer Wrapped layout */
@@ -889,28 +936,28 @@ tr:last-child td {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 24px;
+  gap: 1.5rem;
   flex-wrap: wrap;
-  padding: 40px 0 32px;
-  border-bottom: 1px solid var(--border);
-  margin-bottom: 24px;
+  padding: 2.5rem 0 2rem;
+  border-bottom: 0.0625rem solid var(--border);
+  margin-bottom: 1.5rem;
 }
 
 .wrapped-title {
-  font-size: clamp(36px, 5vw, 56px);
+  font-size: clamp(2.25rem, 5vw, 3.5rem);
   font-weight: 500;
   letter-spacing: -0.03em;
   line-height: 1.04;
-  margin: 12px 0 0;
+  margin: 0.75rem 0 0;
   color: var(--text);
 }
 
 .wrapped-lead {
   color: var(--text-secondary);
-  font-size: 16px;
-  line-height: 24px;
-  max-width: 560px;
-  margin: 12px 0 0;
+  font-size: 1rem;
+  line-height: 1.5rem;
+  max-width: 35rem;
+  margin: 0.75rem 0 0;
 }
 
 .wrapped-lead strong {
@@ -922,52 +969,75 @@ tr:last-child td {
 .story-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
-  margin-bottom: 24px;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
 }
 
-@media (max-width: 960px) {
+@media (max-width: 60rem) {
   .story-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 520px) {
+@media (max-width: 32.5rem) {
   .story-grid {
     grid-template-columns: 1fr;
   }
 }
 
+@media (max-width: 32.5rem) {
+  .container {
+    padding: 1.5rem 1rem 2rem;
+  }
+
+  .card {
+    padding: 1rem;
+  }
+
+  .actions {
+    width: 100%;
+  }
+
+  .btn {
+    flex: 1 1 auto;
+  }
+
+  .filter-bar > * {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+}
+
 .story-card {
   background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 20px;
+  border: 0.0625rem solid var(--border);
+  border-radius: 0.75rem;
+  padding: 1.25rem;
   box-shadow: var(--shadow-card);
 }
 
 .story-label {
-  font-size: 13px;
+  font-size: 0.8125rem;
   color: var(--text-secondary);
-  line-height: 20px;
+  line-height: 1.25rem;
 }
 
 .story-value {
-  font-size: 28px;
+  font-size: 1.75rem;
   font-weight: 500;
   letter-spacing: -0.02em;
   line-height: 1.15;
-  margin-top: 8px;
+  margin-top: 0.5rem;
   color: var(--text);
   font-variant-numeric: tabular-nums;
   word-break: break-word;
 }
 
 .story-note {
-  font-size: 12px;
-  line-height: 16px;
+  font-size: 0.75rem;
+  line-height: 1rem;
   color: var(--text-muted);
-  margin-top: 8px;
+  margin-top: 0.5rem;
   font-variant-numeric: tabular-nums;
 }
 
@@ -984,10 +1054,10 @@ tr:last-child td {
 }
 
 .highlights-list li {
-  padding: 12px 0;
-  border-bottom: 1px solid var(--border);
-  font-size: 14px;
-  line-height: 22px;
+  padding: 0.75rem 0;
+  border-bottom: 0.0625rem solid var(--border);
+  font-size: 0.875rem;
+  line-height: 1.375rem;
   color: var(--text-secondary);
 }
 
@@ -1002,8 +1072,8 @@ tr:last-child td {
 
 /* Line icon helper */
 .icon {
-  width: 16px;
-  height: 16px;
+  width: 1rem;
+  height: 1rem;
   stroke: currentColor;
   stroke-width: 1.5;
   fill: none;
@@ -1036,8 +1106,10 @@ tr:last-child td {
       </div>
       <div class="actions">
         <button class="btn" id="theme-toggle" type="button">Light mode</button>
+        <button class="btn" id="share-svg" data-filename="acme-analytics-yaiywl-git-story.svg" type="button">Share SVG</button>
         <button class="btn" id="export-svg" data-filename="acme-analytics-yaiywl-git-story.svg" type="button">Export SVG</button>
         <button class="btn btn-primary" id="export-png" data-filename="acme-analytics-yaiywl-git-story.png" type="button">Export PNG</button>
+        <span class="header-share-status" id="share-status" role="status" aria-live="polite"></span>
       </div>
     </header>
 
@@ -1250,9 +1322,9 @@ tr:last-child td {
               <th>Contributor</th>
               <th class="num">Commits</th>
               <th class="num">Share</th>
-              <th style="padding-left:12px">Distribution</th>
+              <th style="padding-left:0.75rem">Distribution</th>
               <th class="num">Active days</th>
-              <th style="padding-left:12px">Trend</th>
+              <th style="padding-left:0.75rem">Trend</th>
               <th class="num">Latest</th>
             </tr>
           </thead>
@@ -1269,11 +1341,11 @@ tr:last-child td {
         </td>
         <td class="num mono">17</td>
         <td class="num mono" style="color:var(--text-secondary)">26.2%</td>
-        <td style="min-width:104px;padding-left:12px">
+        <td style="min-width:6.5rem;padding-left:0.75rem">
           <div class="progress-track"><div class="progress-fill" style="width:26.2%"></div></div>
         </td>
         <td class="num mono">14</td>
-        <td style="padding-left:12px"><svg viewBox="0 0 88 20" width="88" height="20" class="sparkline-svg" aria-hidden="true">
+        <td style="padding-left:0.75rem"><svg viewBox="0 0 88 20" width="88" height="20" class="sparkline-svg" aria-hidden="true">
     <polyline fill="none" stroke="#85858b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" points="2.0,10.0 5.7,18.0 9.3,18.0 13.0,18.0 16.6,10.0 20.3,18.0 23.9,18.0 27.6,18.0 31.2,14.0 34.9,18.0 38.5,18.0 42.2,18.0 45.8,18.0 49.5,18.0 53.1,2.0 56.8,18.0 60.4,18.0 64.1,18.0 67.7,2.0 71.4,18.0 75.0,18.0 78.7,18.0 82.3,2.0 86.0,18.0"/>
   </svg></td>
         <td class="num"><span class="ledger-tag">2026-11-22</span></td>
@@ -1289,11 +1361,11 @@ tr:last-child td {
         </td>
         <td class="num mono">16</td>
         <td class="num mono" style="color:var(--text-secondary)">24.6%</td>
-        <td style="min-width:104px;padding-left:12px">
+        <td style="min-width:6.5rem;padding-left:0.75rem">
           <div class="progress-track"><div class="progress-fill" style="width:24.6%"></div></div>
         </td>
         <td class="num mono">14</td>
-        <td style="padding-left:12px"><svg viewBox="0 0 88 20" width="88" height="20" class="sparkline-svg" aria-hidden="true">
+        <td style="padding-left:0.75rem"><svg viewBox="0 0 88 20" width="88" height="20" class="sparkline-svg" aria-hidden="true">
     <polyline fill="none" stroke="#85858b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" points="2.0,18.0 5.7,10.0 9.3,18.0 13.0,18.0 16.6,18.0 20.3,10.0 23.9,18.0 27.6,18.0 31.2,18.0 34.9,14.0 38.5,18.0 42.2,18.0 45.8,18.0 49.5,18.0 53.1,18.0 56.8,2.0 60.4,18.0 64.1,18.0 67.7,18.0 71.4,2.0 75.0,18.0 78.7,18.0 82.3,18.0 86.0,6.0"/>
   </svg></td>
         <td class="num"><span class="ledger-tag">2026-12-25</span></td>
@@ -1309,11 +1381,11 @@ tr:last-child td {
         </td>
         <td class="num mono">16</td>
         <td class="num mono" style="color:var(--text-secondary)">24.6%</td>
-        <td style="min-width:104px;padding-left:12px">
+        <td style="min-width:6.5rem;padding-left:0.75rem">
           <div class="progress-track"><div class="progress-fill" style="width:24.6%"></div></div>
         </td>
         <td class="num mono">13</td>
-        <td style="padding-left:12px"><svg viewBox="0 0 88 20" width="88" height="20" class="sparkline-svg" aria-hidden="true">
+        <td style="padding-left:0.75rem"><svg viewBox="0 0 88 20" width="88" height="20" class="sparkline-svg" aria-hidden="true">
     <polyline fill="none" stroke="#85858b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" points="2.0,18.0 5.7,18.0 9.3,18.0 13.0,10.0 16.6,18.0 20.3,18.0 23.9,18.0 27.6,14.0 31.2,18.0 34.9,18.0 38.5,18.0 42.2,14.0 45.8,18.0 49.5,2.0 53.1,18.0 56.8,18.0 60.4,18.0 64.1,2.0 67.7,18.0 71.4,18.0 75.0,18.0 78.7,2.0 82.3,18.0 86.0,18.0"/>
   </svg></td>
         <td class="num"><span class="ledger-tag">2026-10-19</span></td>
@@ -1329,11 +1401,11 @@ tr:last-child td {
         </td>
         <td class="num mono">16</td>
         <td class="num mono" style="color:var(--text-secondary)">24.6%</td>
-        <td style="min-width:104px;padding-left:12px">
+        <td style="min-width:6.5rem;padding-left:0.75rem">
           <div class="progress-track"><div class="progress-fill" style="width:24.6%"></div></div>
         </td>
         <td class="num mono">13</td>
-        <td style="padding-left:12px"><svg viewBox="0 0 88 20" width="88" height="20" class="sparkline-svg" aria-hidden="true">
+        <td style="padding-left:0.75rem"><svg viewBox="0 0 88 20" width="88" height="20" class="sparkline-svg" aria-hidden="true">
     <polyline fill="none" stroke="#85858b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" points="2.0,18.0 5.7,18.0 9.3,10.0 13.0,18.0 16.6,18.0 20.3,18.0 23.9,14.0 27.6,18.0 31.2,18.0 34.9,18.0 38.5,14.0 42.2,18.0 45.8,2.0 49.5,18.0 53.1,18.0 56.8,18.0 60.4,2.0 64.1,18.0 67.7,18.0 71.4,18.0 75.0,2.0 78.7,18.0 82.3,18.0 86.0,18.0"/>
   </svg></td>
         <td class="num"><span class="ledger-tag">2026-09-25</span></td>
@@ -1554,361 +1626,361 @@ tr:last-child td {
             <tr data-commit-row data-category="test" data-search="3148c2e Liam Chen test: update engine.test.ts (#153) 2026-12-25">
         <td><span class="ledger-tag">3148c2e</span></td>
         <td><span class="tag">test</span></td>
-        <td style="max-width:440px">test: update engine.test.ts (#153)</td>
+        <td style="max-width:27.5rem">test: update engine.test.ts (#153)</td>
         <td style="color:var(--text-secondary)">Liam Chen</td>
         <td class="num"><span class="ledger-tag">2026-12-25</span></td>
       </tr><tr data-commit-row data-category="chore" data-search="3d36b72 Liam Chen chore: update analyzer.ts (#141) 2026-12-16">
         <td><span class="ledger-tag">3d36b72</span></td>
         <td><span class="tag">chore</span></td>
-        <td style="max-width:440px">chore: update analyzer.ts (#141)</td>
+        <td style="max-width:27.5rem">chore: update analyzer.ts (#141)</td>
         <td style="color:var(--text-secondary)">Liam Chen</td>
         <td class="num"><span class="ledger-tag">2026-12-16</span></td>
       </tr><tr data-commit-row data-category="fix" data-search="66df791 Liam Chen fix: update engine.test.ts (#129) 2026-12-07">
         <td><span class="ledger-tag">66df791</span></td>
         <td><span class="tag tag-fix">fix</span></td>
-        <td style="max-width:440px">fix: update engine.test.ts (#129)</td>
+        <td style="max-width:27.5rem">fix: update engine.test.ts (#129)</td>
         <td style="color:var(--text-secondary)">Liam Chen</td>
         <td class="num"><span class="ledger-tag">2026-12-07</span></td>
       </tr><tr data-commit-row data-category="docs" data-search="7e09793 Maya Patel docs: update charts.ts (#152) 2026-11-22">
         <td><span class="ledger-tag">7e09793</span></td>
         <td><span class="tag tag-docs">docs</span></td>
-        <td style="max-width:440px">docs: update charts.ts (#152)</td>
+        <td style="max-width:27.5rem">docs: update charts.ts (#152)</td>
         <td style="color:var(--text-secondary)">Maya Patel</td>
         <td class="num"><span class="ledger-tag">2026-11-22</span></td>
       </tr><tr data-commit-row data-category="perf" data-search="3556d39 Maya Patel perf: update parser.ts (#140) 2026-11-13">
         <td><span class="ledger-tag">3556d39</span></td>
         <td><span class="tag">perf</span></td>
-        <td style="max-width:440px">perf: update parser.ts (#140)</td>
+        <td style="max-width:27.5rem">perf: update parser.ts (#140)</td>
         <td style="color:var(--text-secondary)">Maya Patel</td>
         <td class="num"><span class="ledger-tag">2026-11-13</span></td>
       </tr><tr data-commit-row data-category="feat" data-search="16bcc61 Maya Patel feat: update charts.ts (#128) 2026-11-04">
         <td><span class="ledger-tag">16bcc61</span></td>
         <td><span class="tag tag-feat">feat</span></td>
-        <td style="max-width:440px">feat: update charts.ts (#128)</td>
+        <td style="max-width:27.5rem">feat: update charts.ts (#128)</td>
         <td style="color:var(--text-secondary)">Maya Patel</td>
         <td class="num"><span class="ledger-tag">2026-11-04</span></td>
       </tr><tr data-commit-row data-category="fix" data-search="25076a5 Maya Patel fix: update parser.ts (#164) 2026-11-04">
         <td><span class="ledger-tag">25076a5</span></td>
         <td><span class="tag tag-fix">fix</span></td>
-        <td style="max-width:440px">fix: update parser.ts (#164)</td>
+        <td style="max-width:27.5rem">fix: update parser.ts (#164)</td>
         <td style="color:var(--text-secondary)">Maya Patel</td>
         <td class="num"><span class="ledger-tag">2026-11-04</span></td>
       </tr><tr data-commit-row data-category="refactor" data-search="d5aac81 Noah Kim refactor: update html.ts (#151) 2026-10-19">
         <td><span class="ledger-tag">d5aac81</span></td>
         <td><span class="tag">refactor</span></td>
-        <td style="max-width:440px">refactor: update html.ts (#151)</td>
+        <td style="max-width:27.5rem">refactor: update html.ts (#151)</td>
         <td style="color:var(--text-secondary)">Noah Kim</td>
         <td class="num"><span class="ledger-tag">2026-10-19</span></td>
       </tr><tr data-commit-row data-category="test" data-search="68929b2 Noah Kim test: update package.json (#139) 2026-10-10">
         <td><span class="ledger-tag">68929b2</span></td>
         <td><span class="tag">test</span></td>
-        <td style="max-width:440px">test: update package.json (#139)</td>
+        <td style="max-width:27.5rem">test: update package.json (#139)</td>
         <td style="color:var(--text-secondary)">Noah Kim</td>
         <td class="num"><span class="ledger-tag">2026-10-10</span></td>
       </tr><tr data-commit-row data-category="chore" data-search="f9df6f6 Noah Kim chore: update html.ts (#127) 2026-10-01">
         <td><span class="ledger-tag">f9df6f6</span></td>
         <td><span class="tag">chore</span></td>
-        <td style="max-width:440px">chore: update html.ts (#127)</td>
+        <td style="max-width:27.5rem">chore: update html.ts (#127)</td>
         <td style="color:var(--text-secondary)">Noah Kim</td>
         <td class="num"><span class="ledger-tag">2026-10-01</span></td>
       </tr><tr data-commit-row data-category="feat" data-search="f715ffd Noah Kim feat: update package.json (#163) 2026-10-01">
         <td><span class="ledger-tag">f715ffd</span></td>
         <td><span class="tag tag-feat">feat</span></td>
-        <td style="max-width:440px">feat: update package.json (#163)</td>
+        <td style="max-width:27.5rem">feat: update package.json (#163)</td>
         <td style="color:var(--text-secondary)">Noah Kim</td>
         <td class="num"><span class="ledger-tag">2026-10-01</span></td>
       </tr><tr data-commit-row data-category="perf" data-search="f535597 Sofia Garcia perf: update index.ts (#126) 2026-09-25">
         <td><span class="ledger-tag">f535597</span></td>
         <td><span class="tag">perf</span></td>
-        <td style="max-width:440px">perf: update index.ts (#126)</td>
+        <td style="max-width:27.5rem">perf: update index.ts (#126)</td>
         <td style="color:var(--text-secondary)">Sofia Garcia</td>
         <td class="num"><span class="ledger-tag">2026-09-25</span></td>
       </tr><tr data-commit-row data-category="chore" data-search="8b06698 Sofia Garcia chore: update guide.md (#162) 2026-09-25">
         <td><span class="ledger-tag">8b06698</span></td>
         <td><span class="tag">chore</span></td>
-        <td style="max-width:440px">chore: update guide.md (#162)</td>
+        <td style="max-width:27.5rem">chore: update guide.md (#162)</td>
         <td style="color:var(--text-secondary)">Sofia Garcia</td>
         <td class="num"><span class="ledger-tag">2026-09-25</span></td>
       </tr><tr data-commit-row data-category="fix" data-search="d78fa2b Sofia Garcia fix: update index.ts (#150) 2026-09-16">
         <td><span class="ledger-tag">d78fa2b</span></td>
         <td><span class="tag tag-fix">fix</span></td>
-        <td style="max-width:440px">fix: update index.ts (#150)</td>
+        <td style="max-width:27.5rem">fix: update index.ts (#150)</td>
         <td style="color:var(--text-secondary)">Sofia Garcia</td>
         <td class="num"><span class="ledger-tag">2026-09-16</span></td>
       </tr><tr data-commit-row data-category="docs" data-search="c2de39f Sofia Garcia docs: update guide.md (#138) 2026-09-07">
         <td><span class="ledger-tag">c2de39f</span></td>
         <td><span class="tag tag-docs">docs</span></td>
-        <td style="max-width:440px">docs: update guide.md (#138)</td>
+        <td style="max-width:27.5rem">docs: update guide.md (#138)</td>
         <td style="color:var(--text-secondary)">Sofia Garcia</td>
         <td class="num"><span class="ledger-tag">2026-09-07</span></td>
       </tr><tr data-commit-row data-category="test" data-search="483ac99 Liam Chen test: update analyzer.ts (#125) 2026-08-22">
         <td><span class="ledger-tag">483ac99</span></td>
         <td><span class="tag">test</span></td>
-        <td style="max-width:440px">test: update analyzer.ts (#125)</td>
+        <td style="max-width:27.5rem">test: update analyzer.ts (#125)</td>
         <td style="color:var(--text-secondary)">Liam Chen</td>
         <td class="num"><span class="ledger-tag">2026-08-22</span></td>
       </tr><tr data-commit-row data-category="perf" data-search="0a103dd Liam Chen perf: update engine.test.ts (#161) 2026-08-22">
         <td><span class="ledger-tag">0a103dd</span></td>
         <td><span class="tag">perf</span></td>
-        <td style="max-width:440px">perf: update engine.test.ts (#161)</td>
+        <td style="max-width:27.5rem">perf: update engine.test.ts (#161)</td>
         <td style="color:var(--text-secondary)">Liam Chen</td>
         <td class="num"><span class="ledger-tag">2026-08-22</span></td>
       </tr><tr data-commit-row data-category="feat" data-search="695fa19 Liam Chen feat: update analyzer.ts (#149) 2026-08-13">
         <td><span class="ledger-tag">695fa19</span></td>
         <td><span class="tag tag-feat">feat</span></td>
-        <td style="max-width:440px">feat: update analyzer.ts (#149)</td>
+        <td style="max-width:27.5rem">feat: update analyzer.ts (#149)</td>
         <td style="color:var(--text-secondary)">Liam Chen</td>
         <td class="num"><span class="ledger-tag">2026-08-13</span></td>
       </tr><tr data-commit-row data-category="refactor" data-search="962eb5c Liam Chen refactor: update engine.test.ts (#137) 2026-08-04">
         <td><span class="ledger-tag">962eb5c</span></td>
         <td><span class="tag">refactor</span></td>
-        <td style="max-width:440px">refactor: update engine.test.ts (#137)</td>
+        <td style="max-width:27.5rem">refactor: update engine.test.ts (#137)</td>
         <td style="color:var(--text-secondary)">Liam Chen</td>
         <td class="num"><span class="ledger-tag">2026-08-04</span></td>
       </tr><tr data-commit-row data-category="docs" data-search="2a191bf Maya Patel docs: update parser.ts (#124) 2026-07-19">
         <td><span class="ledger-tag">2a191bf</span></td>
         <td><span class="tag tag-docs">docs</span></td>
-        <td style="max-width:440px">docs: update parser.ts (#124)</td>
+        <td style="max-width:27.5rem">docs: update parser.ts (#124)</td>
         <td style="color:var(--text-secondary)">Maya Patel</td>
         <td class="num"><span class="ledger-tag">2026-07-19</span></td>
       </tr><tr data-commit-row data-category="test" data-search="e1e5ff9 Maya Patel test: update charts.ts (#160) 2026-07-19">
         <td><span class="ledger-tag">e1e5ff9</span></td>
         <td><span class="tag">test</span></td>
-        <td style="max-width:440px">test: update charts.ts (#160)</td>
+        <td style="max-width:27.5rem">test: update charts.ts (#160)</td>
         <td style="color:var(--text-secondary)">Maya Patel</td>
         <td class="num"><span class="ledger-tag">2026-07-19</span></td>
       </tr><tr data-commit-row data-category="chore" data-search="b9e0130 Maya Patel chore: update parser.ts (#148) 2026-07-10">
         <td><span class="ledger-tag">b9e0130</span></td>
         <td><span class="tag">chore</span></td>
-        <td style="max-width:440px">chore: update parser.ts (#148)</td>
+        <td style="max-width:27.5rem">chore: update parser.ts (#148)</td>
         <td style="color:var(--text-secondary)">Maya Patel</td>
         <td class="num"><span class="ledger-tag">2026-07-10</span></td>
       </tr><tr data-commit-row data-category="fix" data-search="4e25210 Maya Patel fix: update charts.ts (#136) 2026-07-01">
         <td><span class="ledger-tag">4e25210</span></td>
         <td><span class="tag tag-fix">fix</span></td>
-        <td style="max-width:440px">fix: update charts.ts (#136)</td>
+        <td style="max-width:27.5rem">fix: update charts.ts (#136)</td>
         <td style="color:var(--text-secondary)">Maya Patel</td>
         <td class="num"><span class="ledger-tag">2026-07-01</span></td>
       </tr><tr data-commit-row data-category="feat" data-search="2c031d8 Noah Kim feat: update html.ts (#135) 2026-06-25">
         <td><span class="ledger-tag">2c031d8</span></td>
         <td><span class="tag tag-feat">feat</span></td>
-        <td style="max-width:440px">feat: update html.ts (#135)</td>
+        <td style="max-width:27.5rem">feat: update html.ts (#135)</td>
         <td style="color:var(--text-secondary)">Noah Kim</td>
         <td class="num"><span class="ledger-tag">2026-06-25</span></td>
       </tr><tr data-commit-row data-category="refactor" data-search="88907b1 Noah Kim refactor: update package.json (#123) 2026-06-16">
         <td><span class="ledger-tag">88907b1</span></td>
         <td><span class="tag">refactor</span></td>
-        <td style="max-width:440px">refactor: update package.json (#123)</td>
+        <td style="max-width:27.5rem">refactor: update package.json (#123)</td>
         <td style="color:var(--text-secondary)">Noah Kim</td>
         <td class="num"><span class="ledger-tag">2026-06-16</span></td>
       </tr><tr data-commit-row data-category="docs" data-search="88881f1 Noah Kim docs: update html.ts (#159) 2026-06-16">
         <td><span class="ledger-tag">88881f1</span></td>
         <td><span class="tag tag-docs">docs</span></td>
-        <td style="max-width:440px">docs: update html.ts (#159)</td>
+        <td style="max-width:27.5rem">docs: update html.ts (#159)</td>
         <td style="color:var(--text-secondary)">Noah Kim</td>
         <td class="num"><span class="ledger-tag">2026-06-16</span></td>
       </tr><tr data-commit-row data-category="perf" data-search="1d3ccae Noah Kim perf: update package.json (#147) 2026-06-07">
         <td><span class="ledger-tag">1d3ccae</span></td>
         <td><span class="tag">perf</span></td>
-        <td style="max-width:440px">perf: update package.json (#147)</td>
+        <td style="max-width:27.5rem">perf: update package.json (#147)</td>
         <td style="color:var(--text-secondary)">Noah Kim</td>
         <td class="num"><span class="ledger-tag">2026-06-07</span></td>
       </tr><tr data-commit-row data-category="chore" data-search="2239bee Sofia Garcia chore: update index.ts (#134) 2026-05-22">
         <td><span class="ledger-tag">2239bee</span></td>
         <td><span class="tag">chore</span></td>
-        <td style="max-width:440px">chore: update index.ts (#134)</td>
+        <td style="max-width:27.5rem">chore: update index.ts (#134)</td>
         <td style="color:var(--text-secondary)">Sofia Garcia</td>
         <td class="num"><span class="ledger-tag">2026-05-22</span></td>
       </tr><tr data-commit-row data-category="fix" data-search="a816426 Sofia Garcia fix: update guide.md (#122) 2026-05-13">
         <td><span class="ledger-tag">a816426</span></td>
         <td><span class="tag tag-fix">fix</span></td>
-        <td style="max-width:440px">fix: update guide.md (#122)</td>
+        <td style="max-width:27.5rem">fix: update guide.md (#122)</td>
         <td style="color:var(--text-secondary)">Sofia Garcia</td>
         <td class="num"><span class="ledger-tag">2026-05-13</span></td>
       </tr><tr data-commit-row data-category="refactor" data-search="968beb6 Sofia Garcia refactor: update index.ts (#158) 2026-05-13">
         <td><span class="ledger-tag">968beb6</span></td>
         <td><span class="tag">refactor</span></td>
-        <td style="max-width:440px">refactor: update index.ts (#158)</td>
+        <td style="max-width:27.5rem">refactor: update index.ts (#158)</td>
         <td style="color:var(--text-secondary)">Sofia Garcia</td>
         <td class="num"><span class="ledger-tag">2026-05-13</span></td>
       </tr><tr data-commit-row data-category="test" data-search="dcccff2 Sofia Garcia test: update guide.md (#146) 2026-05-04">
         <td><span class="ledger-tag">dcccff2</span></td>
         <td><span class="tag">test</span></td>
-        <td style="max-width:440px">test: update guide.md (#146)</td>
+        <td style="max-width:27.5rem">test: update guide.md (#146)</td>
         <td style="color:var(--text-secondary)">Sofia Garcia</td>
         <td class="num"><span class="ledger-tag">2026-05-04</span></td>
       </tr><tr data-commit-row data-category="perf" data-search="8b1e805 Liam Chen perf: update analyzer.ts (#133) 2026-04-19">
         <td><span class="ledger-tag">8b1e805</span></td>
         <td><span class="tag">perf</span></td>
-        <td style="max-width:440px">perf: update analyzer.ts (#133)</td>
+        <td style="max-width:27.5rem">perf: update analyzer.ts (#133)</td>
         <td style="color:var(--text-secondary)">Liam Chen</td>
         <td class="num"><span class="ledger-tag">2026-04-19</span></td>
       </tr><tr data-commit-row data-category="feat" data-search="7278dfe Liam Chen feat: update engine.test.ts (#121) 2026-04-10">
         <td><span class="ledger-tag">7278dfe</span></td>
         <td><span class="tag tag-feat">feat</span></td>
-        <td style="max-width:440px">feat: update engine.test.ts (#121)</td>
+        <td style="max-width:27.5rem">feat: update engine.test.ts (#121)</td>
         <td style="color:var(--text-secondary)">Liam Chen</td>
         <td class="num"><span class="ledger-tag">2026-04-10</span></td>
       </tr><tr data-commit-row data-category="fix" data-search="13dcef2 Liam Chen fix: update analyzer.ts (#157) 2026-04-10">
         <td><span class="ledger-tag">13dcef2</span></td>
         <td><span class="tag tag-fix">fix</span></td>
-        <td style="max-width:440px">fix: update analyzer.ts (#157)</td>
+        <td style="max-width:27.5rem">fix: update analyzer.ts (#157)</td>
         <td style="color:var(--text-secondary)">Liam Chen</td>
         <td class="num"><span class="ledger-tag">2026-04-10</span></td>
       </tr><tr data-commit-row data-category="docs" data-search="1b62a63 Liam Chen docs: update engine.test.ts (#145) 2026-04-01">
         <td><span class="ledger-tag">1b62a63</span></td>
         <td><span class="tag tag-docs">docs</span></td>
-        <td style="max-width:440px">docs: update engine.test.ts (#145)</td>
+        <td style="max-width:27.5rem">docs: update engine.test.ts (#145)</td>
         <td style="color:var(--text-secondary)">Liam Chen</td>
         <td class="num"><span class="ledger-tag">2026-04-01</span></td>
       </tr><tr data-commit-row data-category="refactor" data-search="cf3138d Maya Patel refactor: update charts.ts (#144) 2026-03-25">
         <td><span class="ledger-tag">cf3138d</span></td>
         <td><span class="tag">refactor</span></td>
-        <td style="max-width:440px">refactor: update charts.ts (#144)</td>
+        <td style="max-width:27.5rem">refactor: update charts.ts (#144)</td>
         <td style="color:var(--text-secondary)">Maya Patel</td>
         <td class="num"><span class="ledger-tag">2026-03-25</span></td>
       </tr><tr data-commit-row data-category="test" data-search="2379728 Maya Patel test: update parser.ts (#132) 2026-03-16">
         <td><span class="ledger-tag">2379728</span></td>
         <td><span class="tag">test</span></td>
-        <td style="max-width:440px">test: update parser.ts (#132)</td>
+        <td style="max-width:27.5rem">test: update parser.ts (#132)</td>
         <td style="color:var(--text-secondary)">Maya Patel</td>
         <td class="num"><span class="ledger-tag">2026-03-16</span></td>
       </tr><tr data-commit-row data-category="chore" data-search="cef210a Maya Patel chore: update charts.ts (#120) 2026-03-07">
         <td><span class="ledger-tag">cef210a</span></td>
         <td><span class="tag">chore</span></td>
-        <td style="max-width:440px">chore: update charts.ts (#120)</td>
+        <td style="max-width:27.5rem">chore: update charts.ts (#120)</td>
         <td style="color:var(--text-secondary)">Maya Patel</td>
         <td class="num"><span class="ledger-tag">2026-03-07</span></td>
       </tr><tr data-commit-row data-category="feat" data-search="ab94df5 Maya Patel feat: update parser.ts (#156) 2026-03-07">
         <td><span class="ledger-tag">ab94df5</span></td>
         <td><span class="tag tag-feat">feat</span></td>
-        <td style="max-width:440px">feat: update parser.ts (#156)</td>
+        <td style="max-width:27.5rem">feat: update parser.ts (#156)</td>
         <td style="color:var(--text-secondary)">Maya Patel</td>
         <td class="num"><span class="ledger-tag">2026-03-07</span></td>
       </tr><tr data-commit-row data-category="fix" data-search="19e17ff Noah Kim fix: update html.ts (#143) 2026-02-22">
         <td><span class="ledger-tag">19e17ff</span></td>
         <td><span class="tag tag-fix">fix</span></td>
-        <td style="max-width:440px">fix: update html.ts (#143)</td>
+        <td style="max-width:27.5rem">fix: update html.ts (#143)</td>
         <td style="color:var(--text-secondary)">Noah Kim</td>
         <td class="num"><span class="ledger-tag">2026-02-22</span></td>
       </tr><tr data-commit-row data-category="docs" data-search="5e871e5 Noah Kim docs: update package.json (#131) 2026-02-13">
         <td><span class="ledger-tag">5e871e5</span></td>
         <td><span class="tag tag-docs">docs</span></td>
-        <td style="max-width:440px">docs: update package.json (#131)</td>
+        <td style="max-width:27.5rem">docs: update package.json (#131)</td>
         <td style="color:var(--text-secondary)">Noah Kim</td>
         <td class="num"><span class="ledger-tag">2026-02-13</span></td>
       </tr><tr data-commit-row data-category="perf" data-search="d0c02bf Noah Kim perf: update html.ts (#119) 2026-02-04">
         <td><span class="ledger-tag">d0c02bf</span></td>
         <td><span class="tag">perf</span></td>
-        <td style="max-width:440px">perf: update html.ts (#119)</td>
+        <td style="max-width:27.5rem">perf: update html.ts (#119)</td>
         <td style="color:var(--text-secondary)">Noah Kim</td>
         <td class="num"><span class="ledger-tag">2026-02-04</span></td>
       </tr><tr data-commit-row data-category="chore" data-search="60d2e1d Noah Kim chore: update package.json (#155) 2026-02-04">
         <td><span class="ledger-tag">60d2e1d</span></td>
         <td><span class="tag">chore</span></td>
-        <td style="max-width:440px">chore: update package.json (#155)</td>
+        <td style="max-width:27.5rem">chore: update package.json (#155)</td>
         <td style="color:var(--text-secondary)">Noah Kim</td>
         <td class="num"><span class="ledger-tag">2026-02-04</span></td>
       </tr><tr data-commit-row data-category="feat" data-search="57d8be8 Sofia Garcia feat: update index.ts (#142) 2026-01-19">
         <td><span class="ledger-tag">57d8be8</span></td>
         <td><span class="tag tag-feat">feat</span></td>
-        <td style="max-width:440px">feat: update index.ts (#142)</td>
+        <td style="max-width:27.5rem">feat: update index.ts (#142)</td>
         <td style="color:var(--text-secondary)">Sofia Garcia</td>
         <td class="num"><span class="ledger-tag">2026-01-19</span></td>
       </tr><tr data-commit-row data-category="refactor" data-search="a9d8686 Sofia Garcia refactor: update guide.md (#130) 2026-01-10">
         <td><span class="ledger-tag">a9d8686</span></td>
         <td><span class="tag">refactor</span></td>
-        <td style="max-width:440px">refactor: update guide.md (#130)</td>
+        <td style="max-width:27.5rem">refactor: update guide.md (#130)</td>
         <td style="color:var(--text-secondary)">Sofia Garcia</td>
         <td class="num"><span class="ledger-tag">2026-01-10</span></td>
       </tr><tr data-commit-row data-category="test" data-search="6140d37 Sofia Garcia test: update index.ts (#118) 2026-01-01">
         <td><span class="ledger-tag">6140d37</span></td>
         <td><span class="tag">test</span></td>
-        <td style="max-width:440px">test: update index.ts (#118)</td>
+        <td style="max-width:27.5rem">test: update index.ts (#118)</td>
         <td style="color:var(--text-secondary)">Sofia Garcia</td>
         <td class="num"><span class="ledger-tag">2026-01-01</span></td>
       </tr><tr data-commit-row data-category="perf" data-search="e6b6377 Sofia Garcia perf: update guide.md (#154) 2026-01-01">
         <td><span class="ledger-tag">e6b6377</span></td>
         <td><span class="tag">perf</span></td>
-        <td style="max-width:440px">perf: update guide.md (#154)</td>
+        <td style="max-width:27.5rem">perf: update guide.md (#154)</td>
         <td style="color:var(--text-secondary)">Sofia Garcia</td>
         <td class="num"><span class="ledger-tag">2026-01-01</span></td>
       </tr><tr data-commit-row data-category="test" data-search="1494a8d Noah Kim test: update html.ts (#111) 2025-12-07">
         <td><span class="ledger-tag">1494a8d</span></td>
         <td><span class="tag">test</span></td>
-        <td style="max-width:440px">test: update html.ts (#111)</td>
+        <td style="max-width:27.5rem">test: update html.ts (#111)</td>
         <td style="color:var(--text-secondary)">Noah Kim</td>
         <td class="num"><span class="ledger-tag">2025-12-07</span></td>
       </tr><tr data-commit-row data-category="docs" data-search="d1875f0 Sofia Garcia docs: update index.ts (#110) 2025-11-04">
         <td><span class="ledger-tag">d1875f0</span></td>
         <td><span class="tag tag-docs">docs</span></td>
-        <td style="max-width:440px">docs: update index.ts (#110)</td>
+        <td style="max-width:27.5rem">docs: update index.ts (#110)</td>
         <td style="color:var(--text-secondary)">Sofia Garcia</td>
         <td class="num"><span class="ledger-tag">2025-11-04</span></td>
       </tr><tr data-commit-row data-category="refactor" data-search="4d03a8e Liam Chen refactor: update analyzer.ts (#109) 2025-10-01">
         <td><span class="ledger-tag">4d03a8e</span></td>
         <td><span class="tag">refactor</span></td>
-        <td style="max-width:440px">refactor: update analyzer.ts (#109)</td>
+        <td style="max-width:27.5rem">refactor: update analyzer.ts (#109)</td>
         <td style="color:var(--text-secondary)">Liam Chen</td>
         <td class="num"><span class="ledger-tag">2025-10-01</span></td>
       </tr><tr data-commit-row data-category="fix" data-search="a8986c4 Maya Patel fix: update parser.ts (#108) 2025-09-25">
         <td><span class="ledger-tag">a8986c4</span></td>
         <td><span class="tag tag-fix">fix</span></td>
-        <td style="max-width:440px">fix: update parser.ts (#108)</td>
+        <td style="max-width:27.5rem">fix: update parser.ts (#108)</td>
         <td style="color:var(--text-secondary)">Maya Patel</td>
         <td class="num"><span class="ledger-tag">2025-09-25</span></td>
       </tr><tr data-commit-row data-category="feat" data-search="e2dbc97 Noah Kim feat: update package.json (#107) 2025-08-22">
         <td><span class="ledger-tag">e2dbc97</span></td>
         <td><span class="tag tag-feat">feat</span></td>
-        <td style="max-width:440px">feat: update package.json (#107)</td>
+        <td style="max-width:27.5rem">feat: update package.json (#107)</td>
         <td style="color:var(--text-secondary)">Noah Kim</td>
         <td class="num"><span class="ledger-tag">2025-08-22</span></td>
       </tr><tr data-commit-row data-category="chore" data-search="d58aaf4 Sofia Garcia chore: update guide.md (#106) 2025-07-19">
         <td><span class="ledger-tag">d58aaf4</span></td>
         <td><span class="tag">chore</span></td>
-        <td style="max-width:440px">chore: update guide.md (#106)</td>
+        <td style="max-width:27.5rem">chore: update guide.md (#106)</td>
         <td style="color:var(--text-secondary)">Sofia Garcia</td>
         <td class="num"><span class="ledger-tag">2025-07-19</span></td>
       </tr><tr data-commit-row data-category="docs" data-search="1e807a1 Liam Chen docs: update analyzer.ts (#117) 2025-06-25">
         <td><span class="ledger-tag">1e807a1</span></td>
         <td><span class="tag tag-docs">docs</span></td>
-        <td style="max-width:440px">docs: update analyzer.ts (#117)</td>
+        <td style="max-width:27.5rem">docs: update analyzer.ts (#117)</td>
         <td style="color:var(--text-secondary)">Liam Chen</td>
         <td class="num"><span class="ledger-tag">2025-06-25</span></td>
       </tr><tr data-commit-row data-category="perf" data-search="1d2d255 Liam Chen perf: update engine.test.ts (#105) 2025-06-16">
         <td><span class="ledger-tag">1d2d255</span></td>
         <td><span class="tag">perf</span></td>
-        <td style="max-width:440px">perf: update engine.test.ts (#105)</td>
+        <td style="max-width:27.5rem">perf: update engine.test.ts (#105)</td>
         <td style="color:var(--text-secondary)">Liam Chen</td>
         <td class="num"><span class="ledger-tag">2025-06-16</span></td>
       </tr><tr data-commit-row data-category="refactor" data-search="33d32c6 Maya Patel refactor: update parser.ts (#116) 2025-05-22">
         <td><span class="ledger-tag">33d32c6</span></td>
         <td><span class="tag">refactor</span></td>
-        <td style="max-width:440px">refactor: update parser.ts (#116)</td>
+        <td style="max-width:27.5rem">refactor: update parser.ts (#116)</td>
         <td style="color:var(--text-secondary)">Maya Patel</td>
         <td class="num"><span class="ledger-tag">2025-05-22</span></td>
       </tr><tr data-commit-row data-category="test" data-search="46ca1b2 Maya Patel test: update charts.ts (#104) 2025-05-13">
         <td><span class="ledger-tag">46ca1b2</span></td>
         <td><span class="tag">test</span></td>
-        <td style="max-width:440px">test: update charts.ts (#104)</td>
+        <td style="max-width:27.5rem">test: update charts.ts (#104)</td>
         <td style="color:var(--text-secondary)">Maya Patel</td>
         <td class="num"><span class="ledger-tag">2025-05-13</span></td>
       </tr><tr data-commit-row data-category="fix" data-search="6cd9312 Noah Kim fix: update package.json (#115) 2025-04-19">
         <td><span class="ledger-tag">6cd9312</span></td>
         <td><span class="tag tag-fix">fix</span></td>
-        <td style="max-width:440px">fix: update package.json (#115)</td>
+        <td style="max-width:27.5rem">fix: update package.json (#115)</td>
         <td style="color:var(--text-secondary)">Noah Kim</td>
         <td class="num"><span class="ledger-tag">2025-04-19</span></td>
       </tr><tr data-commit-row data-category="docs" data-search="42958d8 Noah Kim docs: update html.ts (#103) 2025-04-10">
         <td><span class="ledger-tag">42958d8</span></td>
         <td><span class="tag tag-docs">docs</span></td>
-        <td style="max-width:440px">docs: update html.ts (#103)</td>
+        <td style="max-width:27.5rem">docs: update html.ts (#103)</td>
         <td style="color:var(--text-secondary)">Noah Kim</td>
         <td class="num"><span class="ledger-tag">2025-04-10</span></td>
       </tr><tr data-commit-row data-category="feat" data-search="45576b3 Sofia Garcia feat: update guide.md (#114) 2025-03-16">
         <td><span class="ledger-tag">45576b3</span></td>
         <td><span class="tag tag-feat">feat</span></td>
-        <td style="max-width:440px">feat: update guide.md (#114)</td>
+        <td style="max-width:27.5rem">feat: update guide.md (#114)</td>
         <td style="color:var(--text-secondary)">Sofia Garcia</td>
         <td class="num"><span class="ledger-tag">2025-03-16</span></td>
       </tr>
@@ -1924,7 +1996,7 @@ tr:last-child td {
   </div>
 
   <div id="gs-tooltip" role="tooltip"></div>
-  <script type="text/plain" id="gs-export-svg">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+  <textarea id="gs-export-svg" hidden>&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
 &lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; width=&quot;920&quot; height=&quot;432&quot; viewBox=&quot;0 0 920 432&quot;&gt;
   &lt;rect width=&quot;920&quot; height=&quot;432&quot; rx=&quot;12&quot; fill=&quot;#141415&quot; stroke=&quot;#2a2a2e&quot; stroke-width=&quot;1&quot;/&gt;
   &lt;rect x=&quot;40&quot; y=&quot;36&quot; width=&quot;8&quot; height=&quot;8&quot; rx=&quot;2&quot; fill=&quot;#d97742&quot;/&gt;
@@ -1989,7 +2061,7 @@ tr:last-child td {
 
   &lt;text x=&quot;40&quot; y=&quot;408&quot; fill=&quot;#85858b&quot; font-family=&quot;ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif&quot; font-size=&quot;12&quot;&gt;Generated locally with git-story · Commit activity is not a measure of productivity&lt;/text&gt;
   &lt;text x=&quot;880&quot; y=&quot;408&quot; text-anchor=&quot;end&quot; fill=&quot;#85858b&quot; font-family=&quot;ui-monospace, SFMono-Regular, Menlo, Consolas, monospace&quot; font-size=&quot;12&quot;&gt;2026-12-28&lt;/text&gt;
-&lt;/svg&gt;</script>
+&lt;/svg&gt;</textarea>
   <script type="application/json" id="gs-report-data">{"schemaVersion":"1.0.0","repository":"acme-analytics-YAiyWl","period":"All time","totalCommits":65,"totalContributors":4}</script>
   <script>
 (function () {
@@ -2022,8 +2094,8 @@ tr:last-child td {
   if (tooltip) {
     const show = (text, x, y) => {
       tooltip.textContent = text;
-      tooltip.style.left = x + 'px';
-      tooltip.style.top = y + 'px';
+      tooltip.style.left = (x / window.innerWidth) * 100 + '%';
+      tooltip.style.top = (y / window.innerHeight) * 100 + '%';
       tooltip.classList.add('visible');
     };
     const hide = () => tooltip.classList.remove('visible');
@@ -2083,7 +2155,7 @@ tr:last-child td {
   // Download helper for embedded shareable SVG & PNG export
   const getExportSvgString = () => {
     const el = document.getElementById('gs-export-svg');
-    return el ? el.textContent : null;
+    return el instanceof HTMLTextAreaElement ? el.value : null;
   };
 
   const triggerDownload = (url, filename) => {
@@ -2095,15 +2167,63 @@ tr:last-child td {
     a.remove();
   };
 
+  const shareStatus = document.getElementById('share-status');
+  const setShareStatus = (message) => {
+    if (shareStatus) shareStatus.textContent = message;
+  };
+
+  const shareSvgBtn = document.getElementById('share-svg');
+  if (shareSvgBtn) {
+    shareSvgBtn.addEventListener('click', async () => {
+      const svg = getExportSvgString();
+      if (!svg) {
+        setShareStatus('The report SVG could not be found.');
+        return;
+      }
+
+      const filename = shareSvgBtn.getAttribute('data-filename') || 'git-story-report.svg';
+      if (typeof File !== 'undefined' && navigator.share && navigator.canShare) {
+        try {
+          const file = new File([svg], filename, { type: 'image/svg+xml' });
+          const shareData = {
+            files: [file],
+            title: document.title,
+            text: 'Made with Git Story: https://github.com/Baibhavos/git-story',
+          };
+          if (navigator.canShare(shareData)) {
+            await navigator.share(shareData);
+            setShareStatus('Your SVG was shared.');
+            return;
+          }
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+          const message = err instanceof Error ? err.message : String(err);
+          setShareStatus('Could not share the SVG: ' + message);
+          return;
+        }
+      }
+
+      const blob = new Blob([svg], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      triggerDownload(url, filename);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      setShareStatus('Your SVG was downloaded. Attach it to a social post; the links below share the Git Story project.');
+    });
+  }
+
   const svgBtn = document.getElementById('export-svg');
   if (svgBtn) {
     svgBtn.addEventListener('click', () => {
       const svg = getExportSvgString();
-      if (!svg) return;
+      if (!svg) {
+        setShareStatus('The report SVG could not be found.');
+        return;
+      }
       const blob = new Blob([svg], { type: 'image/svg+xml;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       triggerDownload(url, svgBtn.getAttribute('data-filename') || 'git-story-report.svg');
       setTimeout(() => URL.revokeObjectURL(url), 1000);
+      setShareStatus('SVG exported.');
     });
   }
 
@@ -2111,27 +2231,40 @@ tr:last-child td {
   if (pngBtn) {
     pngBtn.addEventListener('click', () => {
       const svg = getExportSvgString();
-      if (!svg) return;
+      if (!svg) {
+        setShareStatus('The report SVG could not be found.');
+        return;
+      }
       const img = new Image();
       const blob = new Blob([svg], { type: 'image/svg+xml;charset=utf-8' });
       const url = URL.createObjectURL(blob);
+      img.onerror = () => {
+        URL.revokeObjectURL(url);
+        setShareStatus('PNG export could not load the report SVG.');
+      };
       img.onload = () => {
         const scale = 2;
         const canvas = document.createElement('canvas');
         canvas.width = (img.naturalWidth || 920) * scale;
         canvas.height = (img.naturalHeight || 430) * scale;
         const ctx = canvas.getContext('2d');
-        if (ctx) {
-          ctx.scale(scale, scale);
-          ctx.drawImage(img, 0, 0);
-          canvas.toBlob((pngBlob) => {
-            if (pngBlob) {
-              const pngUrl = URL.createObjectURL(pngBlob);
-              triggerDownload(pngUrl, pngBtn.getAttribute('data-filename') || 'git-story-report.png');
-              setTimeout(() => URL.revokeObjectURL(pngUrl), 1000);
-            }
-          }, 'image/png');
+        if (!ctx) {
+          URL.revokeObjectURL(url);
+          setShareStatus('PNG export is unavailable because this browser could not create a canvas.');
+          return;
         }
+        ctx.scale(scale, scale);
+        ctx.drawImage(img, 0, 0);
+        canvas.toBlob((pngBlob) => {
+          if (!pngBlob) {
+            setShareStatus('PNG export could not create an image from the report SVG.');
+            return;
+          }
+          const pngUrl = URL.createObjectURL(pngBlob);
+          triggerDownload(pngUrl, pngBtn.getAttribute('data-filename') || 'git-story-report.png');
+          setTimeout(() => URL.revokeObjectURL(pngUrl), 1000);
+          setShareStatus('PNG exported.');
+        }, 'image/png');
         URL.revokeObjectURL(url);
       };
       img.src = url;

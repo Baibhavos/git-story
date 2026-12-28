@@ -119,8 +119,10 @@ export function renderWrappedHtml(report: GitStoryReport): string {
       </div>
       <div class="actions">
         <button class="btn" id="theme-toggle" type="button">Light mode</button>
+        <button class="btn" id="share-svg" data-filename="${safeBaseName}-wrapped.svg" type="button">Share SVG</button>
         <button class="btn" id="export-svg" data-filename="${safeBaseName}-wrapped.svg" type="button">Export SVG</button>
         <button class="btn btn-primary" id="export-png" data-filename="${safeBaseName}-wrapped.png" type="button">Export PNG</button>
+        <span class="header-share-status" id="share-status" role="status" aria-live="polite"></span>
       </div>
     </header>
 
@@ -137,7 +139,7 @@ export function renderWrappedHtml(report: GitStoryReport): string {
       </div>
       <div class="story-card">
         <div class="story-label">Most active day</div>
-        <div class="story-value mono" style="font-size:24px">${escapeHtml(w.mostActiveDay?.date ?? '—')}</div>
+        <div class="story-value mono" style="font-size:1.5rem">${escapeHtml(w.mostActiveDay?.date ?? '—')}</div>
         <div class="story-note">${w.mostActiveDay ? `${formatNumber(w.mostActiveDay.commits)} commits in one day` : 'No daily data'}</div>
       </div>
       <div class="story-card">
@@ -147,17 +149,17 @@ export function renderWrappedHtml(report: GitStoryReport): string {
       </div>
       <div class="story-card">
         <div class="story-label">Most active contributor</div>
-        <div class="story-value" style="font-size:22px">${escapeHtml(w.mostActiveContributor?.name ?? '—')}</div>
+        <div class="story-value" style="font-size:1.375rem">${escapeHtml(w.mostActiveContributor?.name ?? '—')}</div>
         <div class="story-note">${w.mostActiveContributor ? `${formatNumber(w.mostActiveContributor.commits)} commits (${w.mostActiveContributor.percentage}%)` : 'No contributors'}</div>
       </div>
       <div class="story-card">
         <div class="story-label">Most active directory</div>
-        <div class="story-value mono" style="font-size:18px">${escapeHtml(w.mostActiveDirectory?.directory ?? '—')}</div>
+        <div class="story-value mono" style="font-size:1.125rem">${escapeHtml(w.mostActiveDirectory?.directory ?? '—')}</div>
         <div class="story-note">${w.mostActiveDirectory ? `${formatNumber(w.mostActiveDirectory.commits)} commits · ${formatNumber(w.mostActiveDirectory.filesCount)} files` : 'No directories'}</div>
       </div>
       <div class="story-card">
         <div class="story-label">Most changed file</div>
-        <div class="story-value mono" style="font-size:15px">${escapeHtml(w.mostChangedFile?.path ?? '—')}</div>
+        <div class="story-value mono" style="font-size:0.9375rem">${escapeHtml(w.mostChangedFile?.path ?? '—')}</div>
         <div class="story-note">${w.mostChangedFile ? `${formatNumber(w.mostChangedFile.commits)} commits (+${formatNumber(w.mostChangedFile.additions)} / -${formatNumber(w.mostChangedFile.deletions)})` : 'No file changes'}</div>
       </div>
       <div class="story-card">
@@ -208,7 +210,7 @@ export function renderWrappedHtml(report: GitStoryReport): string {
   </div>
 
   <div id="gs-tooltip" role="tooltip"></div>
-  <script type="text/plain" id="gs-export-svg">${escapeHtml(wrappedSvg)}</script>
+  <textarea id="gs-export-svg" hidden>${escapeHtml(wrappedSvg)}</textarea>
   <script>${REPORT_CLIENT_SCRIPT}</script>
 </body>
 </html>`;

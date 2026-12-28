@@ -23,6 +23,7 @@ Generated reports are **offline, single-file HTML dashboards** inspired by Linea
 - Interactive hover tooltips on every heatmap cell, bar, donut slice, and data point
 - Tabbed **Daily / Weekly / Monthly** trends and **By Hour / By Weekday** activity rhythm
 - Searchable, category-filterable **Commit Timeline**
+- Fixed-height, independently scrollable data tables with sticky headers
 - Built-in **Export SVG** and **Export PNG** buttons directly inside the browser
 
 *(See sample reports generated under [`examples/sample-reports/`](examples/sample-reports/) after building.)*

@@ -39,6 +39,17 @@ describe('renderer outputs', () => {
     expect(html).toContain('id="theme-toggle"');
     expect(html).toContain('id="export-svg"');
     expect(html).toContain('id="export-png"');
+    expect(html).toContain('id="share-svg"');
+    expect(html.match(/id="share-svg"/g)).toHaveLength(1);
+    expect(html).not.toContain('class="share-panel card"');
+    expect(html).toContain('<textarea id="gs-export-svg" hidden>');
+    expect(html).not.toContain('type="text/plain" id="gs-export-svg"');
+    expect(html).toContain('font-size: 100%;');
+    expect(html).toContain('@media (max-width: 32.5rem)');
+    expect(html).toContain('height: 20rem;');
+    expect(html).toContain('position: sticky;');
+    expect(html).toContain('appearance: none;');
+    expect(html).not.toMatch(/\d+(?:\.\d+)?px\b/);
     // Offline guarantee: no external CDN script/font/stylesheet links
     expect(html).not.toMatch(/<script[^>]+src=/i);
     expect(html).not.toMatch(/<link[^>]+href="https?:/i);
@@ -66,6 +77,7 @@ describe('renderer outputs', () => {
     expect(wrappedHtml).toContain('Most active month');
     expect(wrappedHtml).toContain('not a measure of coding hours');
     expect(wrappedHtml).toContain('id="gs-export-svg"');
+    expect(wrappedHtml).toContain('<textarea id="gs-export-svg" hidden>');
   });
 
   it('renders valid standalone SVG reports and JSON', async () => {

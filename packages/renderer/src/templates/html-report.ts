@@ -68,11 +68,11 @@ export function renderHtmlReport(report: GitStoryReport): string {
         </td>
         <td class="num mono">${formatNumber(c.commits)}</td>
         <td class="num mono" style="color:var(--text-secondary)">${c.percentage.toFixed(1)}%</td>
-        <td style="min-width:104px;padding-left:12px">
+        <td style="min-width:6.5rem;padding-left:0.75rem">
           <div class="progress-track"><div class="progress-fill" style="width:${Math.min(100, c.percentage)}%"></div></div>
         </td>
         <td class="num mono">${formatNumber(c.activeDays)}</td>
-        <td style="padding-left:12px">${spark}</td>
+        <td style="padding-left:0.75rem">${spark}</td>
         <td class="num"><span class="ledger-tag">${escapeHtml(c.latestContributionDate)}</span></td>
       </tr>`;
     })
@@ -153,7 +153,7 @@ export function renderHtmlReport(report: GitStoryReport): string {
       return `<tr data-commit-row data-category="${escapeHtml(c.category)}" data-search="${escapeHtml(searchBlob)}">
         <td><span class="ledger-tag">${escapeHtml(c.shortHash)}</span></td>
         <td><span class="${tagClass(c.category)}">${escapeHtml(c.category)}</span></td>
-        <td style="max-width:440px">${escapeHtml(c.subject)}</td>
+        <td style="max-width:27.5rem">${escapeHtml(c.subject)}</td>
         <td style="color:var(--text-secondary)">${escapeHtml(c.authorName)}</td>
         <td class="num"><span class="ledger-tag">${escapeHtml(c.date)}</span></td>
       </tr>`;
@@ -197,8 +197,10 @@ export function renderHtmlReport(report: GitStoryReport): string {
       </div>
       <div class="actions">
         <button class="btn" id="theme-toggle" type="button">Light mode</button>
+        <button class="btn" id="share-svg" data-filename="${safeBaseName}-git-story.svg" type="button">Share SVG</button>
         <button class="btn" id="export-svg" data-filename="${safeBaseName}-git-story.svg" type="button">Export SVG</button>
         <button class="btn btn-primary" id="export-png" data-filename="${safeBaseName}-git-story.png" type="button">Export PNG</button>
+        <span class="header-share-status" id="share-status" role="status" aria-live="polite"></span>
       </div>
     </header>
 
@@ -343,9 +345,9 @@ export function renderHtmlReport(report: GitStoryReport): string {
               <th>Contributor</th>
               <th class="num">Commits</th>
               <th class="num">Share</th>
-              <th style="padding-left:12px">Distribution</th>
+              <th style="padding-left:0.75rem">Distribution</th>
               <th class="num">Active days</th>
-              <th style="padding-left:12px">Trend</th>
+              <th style="padding-left:0.75rem">Trend</th>
               <th class="num">Latest</th>
             </tr>
           </thead>
@@ -461,7 +463,7 @@ export function renderHtmlReport(report: GitStoryReport): string {
   </div>
 
   <div id="gs-tooltip" role="tooltip"></div>
-  <script type="text/plain" id="gs-export-svg">${escapeHtml(exportSvg)}</script>
+  <textarea id="gs-export-svg" hidden>${escapeHtml(exportSvg)}</textarea>
   <script type="application/json" id="gs-report-data">${safeJsonForScript({
     schemaVersion: report.schemaVersion,
     repository: report.repository.name,

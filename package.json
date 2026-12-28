@@ -19,7 +19,7 @@
     "lint": "eslint packages tests",
     "format": "prettier --write \"packages/**/*.{ts,js,json,yml,md}\" \"tests/**/*.ts\" \"docs/**/*.md\" \"examples/**/*.{yml,yaml,json,md}\" \"*.{json,js,md}\"",
     "format:check": "prettier --check \"packages/**/*.{ts,js,json,yml,md}\" \"tests/**/*.ts\"",
-    "clean": "node -e \"const fs=require('fs'); for (const p of ['packages/core/dist','packages/renderer/dist','packages/cli/dist','packages/github-action/dist']) fs.rmSync(p,{recursive:true,force:true});\""
+    "clean": "node -e \"const fs=require('fs'); for (const p of ['packages/core/dist','packages/core/tsconfig.tsbuildinfo','packages/renderer/dist','packages/renderer/tsconfig.tsbuildinfo','packages/cli/dist','packages/cli/tsconfig.tsbuildinfo','packages/github-action/dist','packages/github-action/tsconfig.tsbuildinfo']) fs.rmSync(p,{recursive:true,force:true});\""
   },
   "devDependencies": {
     "@eslint/js": "^9.18.0",

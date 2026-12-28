@@ -1,0 +1,75 @@
+name: "Git Story"
+description: "Analyze local Git history and generate privacy-first HTML, SVG, JSON, or Developer Wrapped reports without external uploads."
+author: "Git Story Contributors"
+
+branding:
+  icon: "book-open"
+  color: "purple"
+
+inputs:
+  period:
+    description: "Reporting timeframe (7d, 30d, 90d, last-month, last-3-months, last-6-months, this-year, last-year, all)."
+    required: false
+    default: "last-month"
+  since:
+    description: "Optional inclusive start date (YYYY-MM-DD). Overrides period when set."
+    required: false
+    default: ""
+  until:
+    description: "Optional inclusive end date (YYYY-MM-DD)."
+    required: false
+    default: ""
+  branch:
+    description: "Branch or ref to analyze. Defaults to the checked-out HEAD branch."
+    required: false
+    default: ""
+  format:
+    description: "Output report format (html, svg, json)."
+    required: false
+    default: "html"
+  output:
+    description: "Output path for the generated report."
+    required: false
+    default: "git-story-report.html"
+  timezone:
+    description: "IANA timezone for date boundaries (e.g. UTC, America/New_York)."
+    required: false
+    default: "UTC"
+  anonymize-contributors:
+    description: "Anonymize contributor names and omit email addresses (true/false)."
+    required: false
+    default: "false"
+  exclude-commit-messages:
+    description: "Exclude commit messages from the generated report (true/false)."
+    required: false
+    default: "false"
+  exclude-paths:
+    description: "Comma-separated file paths or globs to exclude from analysis."
+    required: false
+    default: ""
+  wrapped:
+    description: "Generate a Developer Wrapped report instead of the standard dashboard (true/false)."
+    required: false
+    default: "false"
+  config:
+    description: "Optional path to a git-story config file."
+    required: false
+    default: ""
+  publish-branch:
+    description: "OPT-IN ONLY: dedicated branch name to publish generated reports to (requires contents: write). Leave empty to only write the artifact file."
+    required: false
+    default: ""
+
+outputs:
+  total-commits:
+    description: "Total number of commits recorded in the reporting period."
+  total-contributors:
+    description: "Number of unique contributors recorded in the reporting period."
+  active-days:
+    description: "Number of calendar days with at least one commit in the reporting period."
+  report-path:
+    description: "Absolute path to the generated report file."
+
+runs:
+  using: "node20"
+  main: "dist/index.js"

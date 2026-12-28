@@ -1,0 +1,13 @@
+node_modules/
+dist/
+coverage/
+*.log
+*.tsbuildinfo
+.DS_Store
+Thumbs.db
+git-story-report*.html
+git-story-report*.svg
+git-story-report*.json
+git-story-wrapped*.html
+git-story-wrapped*.svg
+.git-story-cache/

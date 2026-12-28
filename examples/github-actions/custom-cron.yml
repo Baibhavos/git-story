@@ -1,0 +1,49 @@
+name: Git Story — Custom Date Range & Privacy
+
+on:
+  workflow_dispatch:
+    inputs:
+      since:
+        description: "Inclusive start date (YYYY-MM-DD)"
+        required: true
+      until:
+        description: "Inclusive end date (YYYY-MM-DD)"
+        required: true
+      timezone:
+        description: "IANA timezone"
+        required: false
+        default: "UTC"
+      anonymize:
+        description: "Anonymize contributors"
+        required: false
+        default: "true"
+
+permissions:
+  contents: read
+
+jobs:
+  custom:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+
+      - name: Generate custom range report
+        uses: YOUR_GITHUB_USERNAME/git-story@v1
+        with:
+          since: ${{ inputs.since }}
+          until: ${{ inputs.until }}
+          timezone: ${{ inputs.timezone || 'UTC' }}
+          format: html
+          output: git-story-custom.html
+          anonymize-contributors: ${{ inputs.anonymize || 'true' }}
+          exclude-paths: "secrets/**,.env*,*.pem"
+
+      - name: Upload report artifact
+        uses: actions/upload-artifact@b4b15b8c7c6ac21ea08fcf658a2d2ee2cde75cf8 # v4.4.3
+        with:
+          name: git-story-custom-report
+          path: git-story-custom.html
+          retention-days: 90

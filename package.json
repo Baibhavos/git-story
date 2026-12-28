@@ -1,0 +1,34 @@
+{
+  "name": "git-story-monorepo",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Local-first Git analytics and developer storytelling toolkit.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build -w @git-story/core && npm run build -w @git-story/renderer && npm run build -w git-story && npm run build -w @git-story/github-action",
+    "typecheck": "tsc -b --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "eslint packages tests",
+    "format": "prettier --write \"packages/**/*.{ts,js,json,yml,md}\" \"tests/**/*.ts\" \"docs/**/*.md\" \"examples/**/*.{yml,yaml,json,md}\" \"*.{json,js,md}\"",
+    "format:check": "prettier --check \"packages/**/*.{ts,js,json,yml,md}\" \"tests/**/*.ts\"",
+    "clean": "node -e \"const fs=require('fs'); for (const p of ['packages/core/dist','packages/renderer/dist','packages/cli/dist','packages/github-action/dist']) fs.rmSync(p,{recursive:true,force:true});\""
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.18.0",
+    "@types/node": "^22.10.0",
+    "esbuild": "^0.24.2",
+    "eslint": "^9.18.0",
+    "prettier": "^3.4.2",
+    "typescript": "^5.7.3",
+    "typescript-eslint": "^8.20.0",
+    "vitest": "^2.1.8"
+  }
+}

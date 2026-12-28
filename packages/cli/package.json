@@ -1,0 +1,48 @@
+{
+  "name": "git-story",
+  "version": "0.1.0",
+  "description": "Transform local Git commit history into beautiful, interactive, shareable developer reports.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "git-story": "./dist/index.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "git",
+    "analytics",
+    "storytelling",
+    "developer-wrapped",
+    "cli",
+    "report",
+    "github-actions",
+    "commit-history",
+    "heatmap",
+    "privacy-first"
+  ],
+  "scripts": {
+    "build": "tsc -b",
+    "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\""
+  },
+  "dependencies": {
+    "@git-story/core": "0.1.0",
+    "@git-story/renderer": "0.1.0",
+    "commander": "^12.1.0",
+    "zod": "^3.24.1"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

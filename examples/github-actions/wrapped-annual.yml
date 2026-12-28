@@ -1,0 +1,49 @@
+name: Git Story — Annual Developer Wrapped
+
+on:
+  schedule:
+    # December 31 at 23:00 UTC
+    - cron: "0 23 31 12 *"
+  workflow_dispatch:
+    inputs:
+      period:
+        description: "Wrapped period (this-year or last-year)"
+        required: false
+        default: "this-year"
+
+permissions:
+  contents: read
+
+jobs:
+  wrapped:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+
+      - name: Generate Developer Wrapped HTML
+        uses: YOUR_GITHUB_USERNAME/git-story@v1
+        with:
+          period: ${{ inputs.period || 'this-year' }}
+          format: html
+          wrapped: "true"
+          output: git-story-wrapped.html
+          timezone: UTC
+
+      - name: Generate Developer Wrapped SVG card
+        uses: YOUR_GITHUB_USERNAME/git-story@v1
+        with:
+          period: ${{ inputs.period || 'this-year' }}
+          format: svg
+          wrapped: "true"
+          output: git-story-wrapped.svg
+          timezone: UTC
+
+      - name: Upload Wrapped artifacts
+        uses: actions/upload-artifact@b4b15b8c7c6ac21ea08fcf658a2d2ee2cde75cf8 # v4.4.3
+        with:
+          name: git-story-wrapped
+          path: git-story-wrapped.*
+          retention-days: 365

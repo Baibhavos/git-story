@@ -1,0 +1,31 @@
+name: Git Story — Opt-In Publish to Dedicated Branch
+
+on:
+  schedule:
+    - cron: "0 0 1 * *"
+  workflow_dispatch:
+
+# Write permission is only needed when explicitly opting in to publish-branch.
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+
+      - name: Generate and publish to git-story-reports branch
+        uses: YOUR_GITHUB_USERNAME/git-story@v1
+        with:
+          period: last-month
+          format: html
+          output: git-story-report.html
+          timezone: UTC
+          anonymize-contributors: "true"
+          exclude-commit-messages: "true"
+          # Explicitly opt-in to publishing to a separate orphan branch.
+          publish-branch: git-story-reports

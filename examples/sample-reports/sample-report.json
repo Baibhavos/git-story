@@ -1,0 +1,3763 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-12-27T16:38:54.511Z",
+  "repository": {
+    "name": "acme-analytics-VLRR36",
+    "rootPath": "C:\\Users\\Dell\\AppData\\Local\\Temp\\acme-analytics-VLRR36",
+    "currentBranch": "main",
+    "analyzedBranch": "main",
+    "isShallow": false,
+    "isEmpty": false,
+    "headHash": "25076a56578e66791539bc02181e82c36edc38dd",
+    "totalBranches": 1,
+    "branches": [
+      {
+        "name": "main",
+        "isCurrent": true,
+        "lastCommitHash": "25076a56578e66791539bc02181e82c36edc38dd",
+        "lastCommitDateIso": "2026-11-04T17:15:00Z",
+        "lastCommitTimestamp": 1793812500000
+      }
+    ],
+    "tagsCount": 3,
+    "shallowWarning": null
+  },
+  "timeRange": {
+    "label": "All time",
+    "period": "all",
+    "timezone": "UTC",
+    "sinceDate": null,
+    "untilDate": null,
+    "sinceMs": null,
+    "untilMs": null,
+    "boundaryNote": "Dates are inclusive in timezone UTC (00:00:00.000 on start date through 23:59:59.999 on end date)."
+  },
+  "privacy": {
+    "anonymizeContributors": false,
+    "excludeCommitMessages": false,
+    "excludedPathsCount": 0,
+    "excludedContributorsCount": 0,
+    "excludedBranchesCount": 0
+  },
+  "commits": {
+    "totalInHistory": 65,
+    "totalInPeriod": 65,
+    "mergeCommits": 0,
+    "activeDays": 54,
+    "totalDaysInRange": 724,
+    "averagePerActiveDay": 1.2,
+    "averagePerCalendarDay": 0.09,
+    "firstCommit": {
+      "hash": "8e0441778cb0aec2b1417f48b845078d26140435",
+      "shortHash": "8e04417",
+      "date": "2025-01-01",
+      "timestamp": 1735722900000,
+      "authorId": "c-1-1jshc0",
+      "authorName": "Maya Patel",
+      "subject": "feat: update parser.ts (#100)",
+      "category": "feat",
+      "isMerge": false,
+      "filesChanged": 1,
+      "additions": 2,
+      "deletions": 0
+    },
+    "latestCommit": {
+      "hash": "3148c2e5f6f0145a1aba165758668bf4b43f4aa9",
+      "shortHash": "3148c2e",
+      "date": "2026-12-25",
+      "timestamp": 1798226100000,
+      "authorId": "c-2-nuncqf",
+      "authorName": "Liam Chen",
+      "subject": "test: update engine.test.ts (#153)",
+      "category": "test",
+      "isMerge": false,
+      "filesChanged": 1,
+      "additions": 5,
+      "deletions": 2
+    },
+    "streak": {
+      "longestDays": 1,
+      "longestStart": "2025-01-01",
+      "longestEnd": "2025-01-01",
+      "currentDays": 1,
+      "currentStart": "2026-12-25",
+      "currentEnd": "2026-12-25"
+    },
+    "perDay": [
+      {
+        "date": "2025-01-01",
+        "commits": 1,
+        "additions": 2,
+        "deletions": 0,
+        "contributors": 1
+      },
+      {
+        "date": "2025-01-10",
+        "commits": 1,
+        "additions": 2,
+        "deletions": 4,
+        "contributors": 1
+      },
+      {
+        "date": "2025-02-04",
+        "commits": 1,
+        "additions": 3,
+        "deletions": 0,
+        "contributors": 1
+      },
+      {
+        "date": "2025-02-13",
+        "commits": 1,
+        "additions": 5,
+        "deletions": 2,
+        "contributors": 1
+      },
+      {
+        "date": "2025-03-07",
+        "commits": 1,
+        "additions": 4,
+        "deletions": 0,
+        "contributors": 1
+      },
+      {
+        "date": "2025-03-16",
+        "commits": 1,
+        "additions": 5,
+        "deletions": 2,
+        "contributors": 1
+      },
+      {
+        "date": "2025-04-10",
+        "commits": 1,
+        "additions": 5,
+        "deletions": 0,
+        "contributors": 1
+      },
+      {
+        "date": "2025-04-19",
+        "commits": 1,
+        "additions": 2,
+        "deletions": 4,
+        "contributors": 1
+      },
+      {
+        "date": "2025-05-13",
+        "commits": 1,
+        "additions": 6,
+        "deletions": 0,
+        "contributors": 1
+      },
+      {
+        "date": "2025-05-22",
+        "commits": 1,
+        "additions": 2,
+        "deletions": 4,
+        "contributors": 1
+      },
+      {
+        "date": "2025-06-16",
+        "commits": 1,
+        "additions": 2,
+        "deletions": 0,
+        "contributors": 1
+      },
+      {
+        "date": "2025-06-25",
+        "commits": 1,
+        "additions": 2,
+        "deletions": 4,
+        "contributors": 1
+      },
+      {
+        "date": "2025-07-19",
+        "commits": 1,
+        "additions": 3,
+        "deletions": 0,
+        "contributors": 1
+      },
+      {
+        "date": "2025-08-22",
+        "commits": 1,
+        "additions": 4,
+        "deletions": 0,
+        "contributors": 1
+      },
+      {
+        "date": "2025-09-25",
+        "commits": 1,
+        "additions": 5,
+        "deletions": 2,
+        "contributors": 1
+      },
+      {
+        "date": "2025-10-01",
+        "commits": 1,
+        "additions": 5,
+        "deletions": 2,
+        "contributors": 1
+      },
+      {
+        "date": "2025-11-04",
+        "commits": 1,
+        "additions": 2,
+        "deletions": 4,
+        "contributors": 1
+      },
+      {
+        "date": "2025-12-07",
+        "commits": 1,
+        "additions": 2,
+        "deletions": 4,
+        "contributors": 1
+      },
+      {
+        "date": "2026-01-01",
+        "commits": 2,
+        "additions": 10,
+        "deletions": 4,
+        "contributors": 1
+      },
+      {
+        "date": "2026-01-10",
+        "commits": 1,
+        "additions": 2,
+        "deletions": 4,
+        "contributors": 1
+      },
+      {
+        "date": "2026-01-19",
+        "commits": 1,
+        "additions": 2,
+        "deletions": 4,
+        "contributors": 1
+      },
+      {
+        "date": "2026-02-04",
+        "commits": 2,
+        "additions": 7,
+        "deletions": 6,
+        "contributors": 1
+      },
+      {
+        "date": "2026-02-13",
+        "commits": 1,
+        "additions": 2,
+        "deletions": 4,
+        "contributors": 1
+      },
+      {
+        "date": "2026-02-22",
+        "commits": 1,
+        "additions": 5,
+        "deletions": 2,
+        "contributors": 1
+      },
+      {
+        "date": "2026-03-07",
+        "commits": 2,
+        "additions": 4,
+        "deletions": 8,
+        "contributors": 1
+      },
+      {
+        "date": "2026-03-16",
+        "commits": 1,
+        "additions": 2,
+        "deletions": 4,
+        "contributors": 1
+      },
+      {
+        "date": "2026-03-25",
+        "commits": 1,
+        "additions": 5,
+        "deletions": 2,
+        "contributors": 1
+      },
+      {
+        "date": "2026-04-01",
+        "commits": 1,
+        "additions": 2,
+        "deletions": 4,
+        "contributors": 1
+      },
+      {
+        "date": "2026-04-10",
+        "commits": 2,
+        "additions": 4,
+        "deletions": 8,
+        "contributors": 1
+      },
+      {
+        "date": "2026-04-19",
+        "commits": 1,
+        "additions": 5,
+        "deletions": 2,
+        "contributors": 1
+      },
+      {
+        "date": "2026-05-04",
+        "commits": 1,
+        "additions": 2,
+        "deletions": 4,
+        "contributors": 1
+      },
+      {
+        "date": "2026-05-13",
+        "commits": 2,
+        "additions": 7,
+        "deletions": 6,
+        "contributors": 1
+      },
+      {
+        "date": "2026-05-22",
+        "commits": 1,
+        "additions": 5,
+        "deletions": 2,
+        "contributors": 1
+      },
+      {
+        "date": "2026-06-07",
+        "commits": 1,
+        "additions": 2,
+        "deletions": 4,
+        "contributors": 1
+      },
+      {
+        "date": "2026-06-16",
+        "commits": 2,
+        "additions": 10,
+        "deletions": 4,
+        "contributors": 1
+      },
+      {
+        "date": "2026-06-25",
+        "commits": 1,
+        "additions": 2,
+        "deletions": 4,
+        "contributors": 1
+      },
+      {
+        "date": "2026-07-01",
+        "commits": 1,
+        "additions": 2,
+        "deletions": 4,
+        "contributors": 1
+      },
+      {
+        "date": "2026-07-10",
+        "commits": 1,
+        "additions": 5,
+        "deletions": 2,
+        "contributors": 1
+      },
+      {
+        "date": "2026-07-19",
+        "commits": 2,
+        "additions": 7,
+        "deletions": 6,
+        "contributors": 1
+      },
+      {
+        "date": "2026-08-04",
+        "commits": 1,
+        "additions": 2,
+        "deletions": 4,
+        "contributors": 1
+      },
+      {
+        "date": "2026-08-13",
+        "commits": 1,
+        "additions": 5,
+        "deletions": 2,
+        "contributors": 1
+      },
+      {
+        "date": "2026-08-22",
+        "commits": 2,
+        "additions": 4,
+        "deletions": 8,
+        "contributors": 1
+      },
+      {
+        "date": "2026-09-07",
+        "commits": 1,
+        "additions": 5,
+        "deletions": 2,
+        "contributors": 1
+      },
+      {
+        "date": "2026-09-16",
+        "commits": 1,
+        "additions": 2,
+        "deletions": 4,
+        "contributors": 1
+      },
+      {
+        "date": "2026-09-25",
+        "commits": 2,
+        "additions": 4,
+        "deletions": 8,
+        "contributors": 1
+      },
+      {
+        "date": "2026-10-01",
+        "commits": 2,
+        "additions": 7,
+        "deletions": 6,
+        "contributors": 1
+      },
+      {
+        "date": "2026-10-10",
+        "commits": 1,
+        "additions": 5,
+        "deletions": 2,
+        "contributors": 1
+      },
+      {
+        "date": "2026-10-19",
+        "commits": 1,
+        "additions": 2,
+        "deletions": 4,
+        "contributors": 1
+      },
+      {
+        "date": "2026-11-04",
+        "commits": 2,
+        "additions": 10,
+        "deletions": 4,
+        "contributors": 1
+      },
+      {
+        "date": "2026-11-13",
+        "commits": 1,
+        "additions": 2,
+        "deletions": 4,
+        "contributors": 1
+      },
+      {
+        "date": "2026-11-22",
+        "commits": 1,
+        "additions": 2,
+        "deletions": 4,
+        "contributors": 1
+      },
+      {
+        "date": "2026-12-07",
+        "commits": 1,
+        "additions": 5,
+        "deletions": 2,
+        "contributors": 1
+      },
+      {
+        "date": "2026-12-16",
+        "commits": 1,
+        "additions": 2,
+        "deletions": 4,
+        "contributors": 1
+      },
+      {
+        "date": "2026-12-25",
+        "commits": 1,
+        "additions": 5,
+        "deletions": 2,
+        "contributors": 1
+      }
+    ],
+    "perWeek": [
+      {
+        "week": "2025-W01",
+        "startDate": "2024-12-30",
+        "commits": 1,
+        "additions": 2,
+        "deletions": 0
+      },
+      {
+        "week": "2025-W02",
+        "startDate": "2025-01-06",
+        "commits": 1,
+        "additions": 2,
+        "deletions": 4
+      },
+      {
+        "week": "2025-W06",
+        "startDate": "2025-02-03",
+        "commits": 1,
+        "additions": 3,
+        "deletions": 0
+      },
+      {
+        "week": "2025-W07",
+        "startDate": "2025-02-10",
+        "commits": 1,
+        "additions": 5,
+        "deletions": 2
+      },
+      {
+        "week": "2025-W10",
+        "startDate": "2025-03-03",
+        "commits": 1,
+        "additions": 4,
+        "deletions": 0
+      },
+      {
+        "week": "2025-W11",
+        "startDate": "2025-03-10",
+        "commits": 1,
+        "additions": 5,
+        "deletions": 2
+      },
+      {
+        "week": "2025-W15",
+        "startDate": "2025-04-07",
+        "commits": 1,
+        "additions": 5,
+        "deletions": 0
+      },
+      {
+        "week": "2025-W16",
+        "startDate": "2025-04-14",
+        "commits": 1,
+        "additions": 2,
+        "deletions": 4
+      },
+      {
+        "week": "2025-W20",
+        "startDate": "2025-05-12",
+        "commits": 1,
+        "additions": 6,
+        "deletions": 0
+      },
+      {
+        "week": "2025-W21",
+        "startDate": "2025-05-19",
+        "commits": 1,
+        "additions": 2,
+        "deletions": 4
+      },
+      {
+        "week": "2025-W25",
+        "startDate": "2025-06-16",
+        "commits": 1,
+        "additions": 2,
+        "deletions": 0
+      },
+      {
+        "week": "2025-W26",
+        "startDate": "2025-06-23",
+        "commits": 1,
+        "additions": 2,
+        "deletions": 4
+      },
+      {
+        "week": "2025-W29",
+        "startDate": "2025-07-14",
+        "commits": 1,
+        "additions": 3,
+        "deletions": 0
+      },
+      {
+        "week": "2025-W34",
+        "startDate": "2025-08-18",
+        "commits": 1,
+        "additions": 4,
+        "deletions": 0
+      },
+      {
+        "week": "2025-W39",
+        "startDate": "2025-09-22",
+        "commits": 1,
+        "additions": 5,
+        "deletions": 2
+      },
+      {
+        "week": "2025-W40",
+        "startDate": "2025-09-29",
+        "commits": 1,
+        "additions": 5,
+        "deletions": 2
+      },
+      {
+        "week": "2025-W45",
+        "startDate": "2025-11-03",
+        "commits": 1,
+        "additions": 2,
+        "deletions": 4
+      },
+      {
+        "week": "2025-W49",
+        "startDate": "2025-12-01",
+        "commits": 1,
+        "additions": 2,
+        "deletions": 4
+      },
+      {
+        "week": "2026-W01",
+        "startDate": "2025-12-29",
+        "commits": 2,
+        "additions": 10,
+        "deletions": 4
+      },
+      {
+        "week": "2026-W02",
+        "startDate": "2026-01-05",
+        "commits": 1,
+        "additions": 2,
+        "deletions": 4
+      },
+      {
+        "week": "2026-W04",
+        "startDate": "2026-01-19",
+        "commits": 1,
+        "additions": 2,
+        "deletions": 4
+      },
+      {
+        "week": "2026-W06",
+        "startDate": "2026-02-02",
+        "commits": 2,
+        "additions": 7,
+        "deletions": 6
+      },
+      {
+        "week": "2026-W07",
+        "startDate": "2026-02-09",
+        "commits": 1,
+        "additions": 2,
+        "deletions": 4
+      },
+      {
+        "week": "2026-W08",
+        "startDate": "2026-02-16",
+        "commits": 1,
+        "additions": 5,
+        "deletions": 2
+      },
+      {
+        "week": "2026-W10",
+        "startDate": "2026-03-02",
+        "commits": 2,
+        "additions": 4,
+        "deletions": 8
+      },
+      {
+        "week": "2026-W12",
+        "startDate": "2026-03-16",
+        "commits": 1,
+        "additions": 2,
+        "deletions": 4
+      },
+      {
+        "week": "2026-W13",
+        "startDate": "2026-03-23",
+        "commits": 1,
+        "additions": 5,
+        "deletions": 2
+      },
+      {
+        "week": "2026-W14",
+        "startDate": "2026-03-30",
+        "commits": 1,
+        "additions": 2,
+        "deletions": 4
+      },
+      {
+        "week": "2026-W15",
+        "startDate": "2026-04-06",
+        "commits": 2,
+        "additions": 4,
+        "deletions": 8
+      },
+      {
+        "week": "2026-W16",
+        "startDate": "2026-04-13",
+        "commits": 1,
+        "additions": 5,
+        "deletions": 2
+      },
+      {
+        "week": "2026-W19",
+        "startDate": "2026-05-04",
+        "commits": 1,
+        "additions": 2,
+        "deletions": 4
+      },
+      {
+        "week": "2026-W20",
+        "startDate": "2026-05-11",
+        "commits": 2,
+        "additions": 7,
+        "deletions": 6
+      },
+      {
+        "week": "2026-W21",
+        "startDate": "2026-05-18",
+        "commits": 1,
+        "additions": 5,
+        "deletions": 2
+      },
+      {
+        "week": "2026-W23",
+        "startDate": "2026-06-01",
+        "commits": 1,
+        "additions": 2,
+        "deletions": 4
+      },
+      {
+        "week": "2026-W25",
+        "startDate": "2026-06-15",
+        "commits": 2,
+        "additions": 10,
+        "deletions": 4
+      },
+      {
+        "week": "2026-W26",
+        "startDate": "2026-06-22",
+        "commits": 1,
+        "additions": 2,
+        "deletions": 4
+      },
+      {
+        "week": "2026-W27",
+        "startDate": "2026-06-29",
+        "commits": 1,
+        "additions": 2,
+        "deletions": 4
+      },
+      {
+        "week": "2026-W28",
+        "startDate": "2026-07-06",
+        "commits": 1,
+        "additions": 5,
+        "deletions": 2
+      },
+      {
+        "week": "2026-W29",
+        "startDate": "2026-07-13",
+        "commits": 2,
+        "additions": 7,
+        "deletions": 6
+      },
+      {
+        "week": "2026-W32",
+        "startDate": "2026-08-03",
+        "commits": 1,
+        "additions": 2,
+        "deletions": 4
+      },
+      {
+        "week": "2026-W33",
+        "startDate": "2026-08-10",
+        "commits": 1,
+        "additions": 5,
+        "deletions": 2
+      },
+      {
+        "week": "2026-W34",
+        "startDate": "2026-08-17",
+        "commits": 2,
+        "additions": 4,
+        "deletions": 8
+      },
+      {
+        "week": "2026-W37",
+        "startDate": "2026-09-07",
+        "commits": 1,
+        "additions": 5,
+        "deletions": 2
+      },
+      {
+        "week": "2026-W38",
+        "startDate": "2026-09-14",
+        "commits": 1,
+        "additions": 2,
+        "deletions": 4
+      },
+      {
+        "week": "2026-W39",
+        "startDate": "2026-09-21",
+        "commits": 2,
+        "additions": 4,
+        "deletions": 8
+      },
+      {
+        "week": "2026-W40",
+        "startDate": "2026-09-28",
+        "commits": 2,
+        "additions": 7,
+        "deletions": 6
+      },
+      {
+        "week": "2026-W41",
+        "startDate": "2026-10-05",
+        "commits": 1,
+        "additions": 5,
+        "deletions": 2
+      },
+      {
+        "week": "2026-W43",
+        "startDate": "2026-10-19",
+        "commits": 1,
+        "additions": 2,
+        "deletions": 4
+      },
+      {
+        "week": "2026-W45",
+        "startDate": "2026-11-02",
+        "commits": 2,
+        "additions": 10,
+        "deletions": 4
+      },
+      {
+        "week": "2026-W46",
+        "startDate": "2026-11-09",
+        "commits": 1,
+        "additions": 2,
+        "deletions": 4
+      },
+      {
+        "week": "2026-W47",
+        "startDate": "2026-11-16",
+        "commits": 1,
+        "additions": 2,
+        "deletions": 4
+      },
+      {
+        "week": "2026-W50",
+        "startDate": "2026-12-07",
+        "commits": 1,
+        "additions": 5,
+        "deletions": 2
+      },
+      {
+        "week": "2026-W51",
+        "startDate": "2026-12-14",
+        "commits": 1,
+        "additions": 2,
+        "deletions": 4
+      },
+      {
+        "week": "2026-W52",
+        "startDate": "2026-12-21",
+        "commits": 1,
+        "additions": 5,
+        "deletions": 2
+      }
+    ],
+    "perMonth": [
+      {
+        "month": "2025-01",
+        "commits": 2,
+        "additions": 4,
+        "deletions": 4,
+        "contributors": 1
+      },
+      {
+        "month": "2025-02",
+        "commits": 2,
+        "additions": 8,
+        "deletions": 2,
+        "contributors": 1
+      },
+      {
+        "month": "2025-03",
+        "commits": 2,
+        "additions": 9,
+        "deletions": 2,
+        "contributors": 1
+      },
+      {
+        "month": "2025-04",
+        "commits": 2,
+        "additions": 7,
+        "deletions": 4,
+        "contributors": 1
+      },
+      {
+        "month": "2025-05",
+        "commits": 2,
+        "additions": 8,
+        "deletions": 4,
+        "contributors": 1
+      },
+      {
+        "month": "2025-06",
+        "commits": 2,
+        "additions": 4,
+        "deletions": 4,
+        "contributors": 1
+      },
+      {
+        "month": "2025-07",
+        "commits": 1,
+        "additions": 3,
+        "deletions": 0,
+        "contributors": 1
+      },
+      {
+        "month": "2025-08",
+        "commits": 1,
+        "additions": 4,
+        "deletions": 0,
+        "contributors": 1
+      },
+      {
+        "month": "2025-09",
+        "commits": 1,
+        "additions": 5,
+        "deletions": 2,
+        "contributors": 1
+      },
+      {
+        "month": "2025-10",
+        "commits": 1,
+        "additions": 5,
+        "deletions": 2,
+        "contributors": 1
+      },
+      {
+        "month": "2025-11",
+        "commits": 1,
+        "additions": 2,
+        "deletions": 4,
+        "contributors": 1
+      },
+      {
+        "month": "2025-12",
+        "commits": 1,
+        "additions": 2,
+        "deletions": 4,
+        "contributors": 1
+      },
+      {
+        "month": "2026-01",
+        "commits": 4,
+        "additions": 14,
+        "deletions": 12,
+        "contributors": 1
+      },
+      {
+        "month": "2026-02",
+        "commits": 4,
+        "additions": 14,
+        "deletions": 12,
+        "contributors": 1
+      },
+      {
+        "month": "2026-03",
+        "commits": 4,
+        "additions": 11,
+        "deletions": 14,
+        "contributors": 1
+      },
+      {
+        "month": "2026-04",
+        "commits": 4,
+        "additions": 11,
+        "deletions": 14,
+        "contributors": 1
+      },
+      {
+        "month": "2026-05",
+        "commits": 4,
+        "additions": 14,
+        "deletions": 12,
+        "contributors": 1
+      },
+      {
+        "month": "2026-06",
+        "commits": 4,
+        "additions": 14,
+        "deletions": 12,
+        "contributors": 1
+      },
+      {
+        "month": "2026-07",
+        "commits": 4,
+        "additions": 14,
+        "deletions": 12,
+        "contributors": 1
+      },
+      {
+        "month": "2026-08",
+        "commits": 4,
+        "additions": 11,
+        "deletions": 14,
+        "contributors": 1
+      },
+      {
+        "month": "2026-09",
+        "commits": 4,
+        "additions": 11,
+        "deletions": 14,
+        "contributors": 1
+      },
+      {
+        "month": "2026-10",
+        "commits": 4,
+        "additions": 14,
+        "deletions": 12,
+        "contributors": 1
+      },
+      {
+        "month": "2026-11",
+        "commits": 4,
+        "additions": 14,
+        "deletions": 12,
+        "contributors": 1
+      },
+      {
+        "month": "2026-12",
+        "commits": 3,
+        "additions": 12,
+        "deletions": 8,
+        "contributors": 1
+      }
+    ],
+    "byHour": [
+      {
+        "hour": 0,
+        "commits": 0
+      },
+      {
+        "hour": 1,
+        "commits": 0
+      },
+      {
+        "hour": 2,
+        "commits": 0
+      },
+      {
+        "hour": 3,
+        "commits": 0
+      },
+      {
+        "hour": 4,
+        "commits": 0
+      },
+      {
+        "hour": 5,
+        "commits": 0
+      },
+      {
+        "hour": 6,
+        "commits": 0
+      },
+      {
+        "hour": 7,
+        "commits": 0
+      },
+      {
+        "hour": 8,
+        "commits": 0
+      },
+      {
+        "hour": 9,
+        "commits": 11
+      },
+      {
+        "hour": 10,
+        "commits": 0
+      },
+      {
+        "hour": 11,
+        "commits": 11
+      },
+      {
+        "hour": 12,
+        "commits": 0
+      },
+      {
+        "hour": 13,
+        "commits": 11
+      },
+      {
+        "hour": 14,
+        "commits": 0
+      },
+      {
+        "hour": 15,
+        "commits": 11
+      },
+      {
+        "hour": 16,
+        "commits": 0
+      },
+      {
+        "hour": 17,
+        "commits": 11
+      },
+      {
+        "hour": 18,
+        "commits": 0
+      },
+      {
+        "hour": 19,
+        "commits": 10
+      },
+      {
+        "hour": 20,
+        "commits": 0
+      },
+      {
+        "hour": 21,
+        "commits": 0
+      },
+      {
+        "hour": 22,
+        "commits": 0
+      },
+      {
+        "hour": 23,
+        "commits": 0
+      }
+    ],
+    "byWeekday": [
+      {
+        "weekday": 0,
+        "label": "Sun",
+        "commits": 8
+      },
+      {
+        "weekday": 1,
+        "label": "Mon",
+        "commits": 7
+      },
+      {
+        "weekday": 2,
+        "label": "Tue",
+        "commits": 6
+      },
+      {
+        "weekday": 3,
+        "label": "Wed",
+        "commits": 14
+      },
+      {
+        "weekday": 4,
+        "label": "Thu",
+        "commits": 10
+      },
+      {
+        "weekday": 5,
+        "label": "Fri",
+        "commits": 12
+      },
+      {
+        "weekday": 6,
+        "label": "Sat",
+        "commits": 8
+      }
+    ],
+    "byCategory": {
+      "feat": 10,
+      "fix": 10,
+      "refactor": 9,
+      "docs": 9,
+      "test": 9,
+      "chore": 9,
+      "perf": 9,
+      "style": 0,
+      "build": 0,
+      "ci": 0,
+      "revert": 0,
+      "other": 0
+    },
+    "mostActiveDay": {
+      "date": "2026-01-01",
+      "commits": 2,
+      "additions": 10,
+      "deletions": 4,
+      "contributors": 1
+    },
+    "mostActiveWeek": {
+      "week": "2026-W01",
+      "startDate": "2025-12-29",
+      "commits": 2,
+      "additions": 10,
+      "deletions": 4
+    },
+    "mostActiveMonth": {
+      "month": "2026-01",
+      "commits": 4,
+      "additions": 14,
+      "deletions": 12,
+      "contributors": 1
+    },
+    "trendDeltaPercent": null,
+    "recentCommits": [
+      {
+        "hash": "3148c2e5f6f0145a1aba165758668bf4b43f4aa9",
+        "shortHash": "3148c2e",
+        "date": "2026-12-25",
+        "timestamp": 1798226100000,
+        "authorId": "c-2-nuncqf",
+        "authorName": "Liam Chen",
+        "subject": "test: update engine.test.ts (#153)",
+        "category": "test",
+        "isMerge": false,
+        "filesChanged": 1,
+        "additions": 5,
+        "deletions": 2
+      },
+      {
+        "hash": "3d36b7243b1ecce7b5262f5e1f3487eb0600f82f",
+        "shortHash": "3d36b72",
+        "date": "2026-12-16",
+        "timestamp": 1797448500000,
+        "authorId": "c-2-nuncqf",
+        "authorName": "Liam Chen",
+        "subject": "chore: update analyzer.ts (#141)",
+        "category": "chore",
+        "isMerge": false,
+        "filesChanged": 1,
+        "additions": 2,
+        "deletions": 4
+      },
+      {
+        "hash": "66df791a3117e4def3b01d6f0848cb9559c60b21",
+        "shortHash": "66df791",
+        "date": "2026-12-07",
+        "timestamp": 1796670900000,
+        "authorId": "c-2-nuncqf",
+        "authorName": "Liam Chen",
+        "subject": "fix: update engine.test.ts (#129)",
+        "category": "fix",
+        "isMerge": false,
+        "filesChanged": 1,
+        "additions": 5,
+        "deletions": 2
+      },
+      {
+        "hash": "7e09793655957af62edea9bd32f836bd17fdc5e4",
+        "shortHash": "7e09793",
+        "date": "2026-11-22",
+        "timestamp": 1795367700000,
+        "authorId": "c-1-1jshc0",
+        "authorName": "Maya Patel",
+        "subject": "docs: update charts.ts (#152)",
+        "category": "docs",
+        "isMerge": false,
+        "filesChanged": 1,
+        "additions": 2,
+        "deletions": 4
+      },
+      {
+        "hash": "3556d398966499af2f4d6d5d21cf4e08bd1a558f",
+        "shortHash": "3556d39",
+        "date": "2026-11-13",
+        "timestamp": 1794590100000,
+        "authorId": "c-1-1jshc0",
+        "authorName": "Maya Patel",
+        "subject": "perf: update parser.ts (#140)",
+        "category": "perf",
+        "isMerge": false,
+        "filesChanged": 1,
+        "additions": 2,
+        "deletions": 4
+      },
+      {
+        "hash": "16bcc61eda9f5647983978f36e4152c1939d5bbd",
+        "shortHash": "16bcc61",
+        "date": "2026-11-04",
+        "timestamp": 1793812500000,
+        "authorId": "c-1-1jshc0",
+        "authorName": "Maya Patel",
+        "subject": "feat: update charts.ts (#128)",
+        "category": "feat",
+        "isMerge": false,
+        "filesChanged": 1,
+        "additions": 5,
+        "deletions": 2
+      },
+      {
+        "hash": "25076a56578e66791539bc02181e82c36edc38dd",
+        "shortHash": "25076a5",
+        "date": "2026-11-04",
+        "timestamp": 1793812500000,
+        "authorId": "c-1-1jshc0",
+        "authorName": "Maya Patel",
+        "subject": "fix: update parser.ts (#164)",
+        "category": "fix",
+        "isMerge": false,
+        "filesChanged": 1,
+        "additions": 5,
+        "deletions": 2
+      },
+      {
+        "hash": "d5aac819c881fd1129c0d78997a4276bd0387044",
+        "shortHash": "d5aac81",
+        "date": "2026-10-19",
+        "timestamp": 1792422900000,
+        "authorId": "c-3-umerpq",
+        "authorName": "Noah Kim",
+        "subject": "refactor: update html.ts (#151)",
+        "category": "refactor",
+        "isMerge": false,
+        "filesChanged": 1,
+        "additions": 2,
+        "deletions": 4
+      },
+      {
+        "hash": "68929b205e737a90f74da7d2d8b749911d9ea735",
+        "shortHash": "68929b2",
+        "date": "2026-10-10",
+        "timestamp": 1791645300000,
+        "authorId": "c-3-umerpq",
+        "authorName": "Noah Kim",
+        "subject": "test: update package.json (#139)",
+        "category": "test",
+        "isMerge": false,
+        "filesChanged": 1,
+        "additions": 5,
+        "deletions": 2
+      },
+      {
+        "hash": "f9df6f6310de22666b23fc9bbda10379feedfff9",
+        "shortHash": "f9df6f6",
+        "date": "2026-10-01",
+        "timestamp": 1790867700000,
+        "authorId": "c-3-umerpq",
+        "authorName": "Noah Kim",
+        "subject": "chore: update html.ts (#127)",
+        "category": "chore",
+        "isMerge": false,
+        "filesChanged": 1,
+        "additions": 2,
+        "deletions": 4
+      },
+      {
+        "hash": "f715ffded3b6a3c33f82de50ce9c6f993a5b821c",
+        "shortHash": "f715ffd",
+        "date": "2026-10-01",
+        "timestamp": 1790867700000,
+        "authorId": "c-3-umerpq",
+        "authorName": "Noah Kim",
+        "subject": "feat: update package.json (#163)",
+        "category": "feat",
+        "isMerge": false,
+        "filesChanged": 1,
+        "additions": 5,
+        "deletions": 2
+      },
+      {
+        "hash": "f535597456d549bca2cd77ecf4281b24878db580",
+        "shortHash": "f535597",
+        "date": "2026-09-25",
+        "timestamp": 1790342100000,
+        "authorId": "c-4-1lbb33",
+        "authorName": "Sofia Garcia",
+        "subject": "perf: update index.ts (#126)",
+        "category": "perf",
+        "isMerge": false,
+        "filesChanged": 1,
+        "additions": 2,
+        "deletions": 4
+      },
+      {
+        "hash": "8b066985c4043ba3f7a801c787094a90294b1de0",
+        "shortHash": "8b06698",
+        "date": "2026-09-25",
+        "timestamp": 1790342100000,
+        "authorId": "c-4-1lbb33",
+        "authorName": "Sofia Garcia",
+        "subject": "chore: update guide.md (#162)",
+        "category": "chore",
+        "isMerge": false,
+        "filesChanged": 1,
+        "additions": 2,
+        "deletions": 4
+      },
+      {
+        "hash": "d78fa2b80fa6613658e06e5746efba66cdfdfbb1",
+        "shortHash": "d78fa2b",
+        "date": "2026-09-16",
+        "timestamp": 1789564500000,
+        "authorId": "c-4-1lbb33",
+        "authorName": "Sofia Garcia",
+        "subject": "fix: update index.ts (#150)",
+        "category": "fix",
+        "isMerge": false,
+        "filesChanged": 1,
+        "additions": 2,
+        "deletions": 4
+      },
+      {
+        "hash": "c2de39ff3259439ba902b3f73de1449568ff7cdc",
+        "shortHash": "c2de39f",
+        "date": "2026-09-07",
+        "timestamp": 1788786900000,
+        "authorId": "c-4-1lbb33",
+        "authorName": "Sofia Garcia",
+        "subject": "docs: update guide.md (#138)",
+        "category": "docs",
+        "isMerge": false,
+        "filesChanged": 1,
+        "additions": 5,
+        "deletions": 2
+      },
+      {
+        "hash": "483ac99634ac2f3ffb71d01f695c66301163ef4e",
+        "shortHash": "483ac99",
+        "date": "2026-08-22",
+        "timestamp": 1787397300000,
+        "authorId": "c-2-nuncqf",
+        "authorName": "Liam Chen",
+        "subject": "test: update analyzer.ts (#125)",
+        "category": "test",
+        "isMerge": false,
+        "filesChanged": 1,
+        "additions": 2,
+        "deletions": 4
+      },
+      {
+        "hash": "0a103dd0ae61b93714d36aa85011c608abea9c58",
+        "shortHash": "0a103dd",
+        "date": "2026-08-22",
+        "timestamp": 1787397300000,
+        "authorId": "c-2-nuncqf",
+        "authorName": "Liam Chen",
+        "subject": "perf: update engine.test.ts (#161)",
+        "category": "perf",
+        "isMerge": false,
+        "filesChanged": 1,
+        "additions": 2,
+        "deletions": 4
+      },
+      {
+        "hash": "695fa1924127c8aae5d0fa7c85da2ee97af2696e",
+        "shortHash": "695fa19",
+        "date": "2026-08-13",
+        "timestamp": 1786619700000,
+        "authorId": "c-2-nuncqf",
+        "authorName": "Liam Chen",
+        "subject": "feat: update analyzer.ts (#149)",
+        "category": "feat",
+        "isMerge": false,
+        "filesChanged": 1,
+        "additions": 5,
+        "deletions": 2
+      },
+      {
+        "hash": "962eb5ce74910b63c98b83b9057215eb36a50798",
+        "shortHash": "962eb5c",
+        "date": "2026-08-04",
+        "timestamp": 1785842100000,
+        "authorId": "c-2-nuncqf",
+        "authorName": "Liam Chen",
+        "subject": "refactor: update engine.test.ts (#137)",
+        "category": "refactor",
+        "isMerge": false,
+        "filesChanged": 1,
+        "additions": 2,
+        "deletions": 4
+      },
+      {
+        "hash": "2a191bf7e34f9c025cb6b095247b2d55f0984d6a",
+        "shortHash": "2a191bf",
+        "date": "2026-07-19",
+        "timestamp": 1784452500000,
+        "authorId": "c-1-1jshc0",
+        "authorName": "Maya Patel",
+        "subject": "docs: update parser.ts (#124)",
+        "category": "docs",
+        "isMerge": false,
+        "filesChanged": 1,
+        "additions": 5,
+        "deletions": 2
+      },
+      {
+        "hash": "e1e5ff98b9f926df8b9c037b220cf34bfb5d8927",
+        "shortHash": "e1e5ff9",
+        "date": "2026-07-19",
+        "timestamp": 1784452500000,
+        "authorId": "c-1-1jshc0",
+        "authorName": "Maya Patel",
+        "subject": "test: update charts.ts (#160)",
+        "category": "test",
+        "isMerge": false,
+        "filesChanged": 1,
+        "additions": 2,
+        "deletions": 4
+      },
+      {
+        "hash": "b9e013031de446228da0f41771cdd7b31de2e806",
+        "shortHash": "b9e0130",
+        "date": "2026-07-10",
+        "timestamp": 1783674900000,
+        "authorId": "c-1-1jshc0",
+        "authorName": "Maya Patel",
+        "subject": "chore: update parser.ts (#148)",
+        "category": "chore",
+        "isMerge": false,
+        "filesChanged": 1,
+        "additions": 5,
+        "deletions": 2
+      },
+      {
+        "hash": "4e2521068cb30c27b202cc91e796706e2d515529",
+        "shortHash": "4e25210",
+        "date": "2026-07-01",
+        "timestamp": 1782897300000,
+        "authorId": "c-1-1jshc0",
+        "authorName": "Maya Patel",
+        "subject": "fix: update charts.ts (#136)",
+        "category": "fix",
+        "isMerge": false,
+        "filesChanged": 1,
+        "additions": 2,
+        "deletions": 4
+      },
+      {
+        "hash": "2c031d86ab2e885727701f740c50201d015e0c79",
+        "shortHash": "2c031d8",
+        "date": "2026-06-25",
+        "timestamp": 1782414900000,
+        "authorId": "c-3-umerpq",
+        "authorName": "Noah Kim",
+        "subject": "feat: update html.ts (#135)",
+        "category": "feat",
+        "isMerge": false,
+        "filesChanged": 1,
+        "additions": 2,
+        "deletions": 4
+      },
+      {
+        "hash": "88907b14acf48d8455ab9d07b0615db8d62d14f4",
+        "shortHash": "88907b1",
+        "date": "2026-06-16",
+        "timestamp": 1781637300000,
+        "authorId": "c-3-umerpq",
+        "authorName": "Noah Kim",
+        "subject": "refactor: update package.json (#123)",
+        "category": "refactor",
+        "isMerge": false,
+        "filesChanged": 1,
+        "additions": 5,
+        "deletions": 2
+      },
+      {
+        "hash": "88881f1def48aee6bf40123416695adcde5cf559",
+        "shortHash": "88881f1",
+        "date": "2026-06-16",
+        "timestamp": 1781637300000,
+        "authorId": "c-3-umerpq",
+        "authorName": "Noah Kim",
+        "subject": "docs: update html.ts (#159)",
+        "category": "docs",
+        "isMerge": false,
+        "filesChanged": 1,
+        "additions": 5,
+        "deletions": 2
+      },
+      {
+        "hash": "1d3ccae7f6ddbddaf9b9e5d9b5b4cd3d22ecc428",
+        "shortHash": "1d3ccae",
+        "date": "2026-06-07",
+        "timestamp": 1780859700000,
+        "authorId": "c-3-umerpq",
+        "authorName": "Noah Kim",
+        "subject": "perf: update package.json (#147)",
+        "category": "perf",
+        "isMerge": false,
+        "filesChanged": 1,
+        "additions": 2,
+        "deletions": 4
+      },
+      {
+        "hash": "2239bee17b2958afab0ddc5b75ce7ff657858b98",
+        "shortHash": "2239bee",
+        "date": "2026-05-22",
+        "timestamp": 1779470100000,
+        "authorId": "c-4-1lbb33",
+        "authorName": "Sofia Garcia",
+        "subject": "chore: update index.ts (#134)",
+        "category": "chore",
+        "isMerge": false,
+        "filesChanged": 1,
+        "additions": 5,
+        "deletions": 2
+      },
+      {
+        "hash": "a816426484e459ab8f0ef7874e0ec3fb62fe87f2",
+        "shortHash": "a816426",
+        "date": "2026-05-13",
+        "timestamp": 1778692500000,
+        "authorId": "c-4-1lbb33",
+        "authorName": "Sofia Garcia",
+        "subject": "fix: update guide.md (#122)",
+        "category": "fix",
+        "isMerge": false,
+        "filesChanged": 1,
+        "additions": 2,
+        "deletions": 4
+      },
+      {
+        "hash": "968beb6b7d9314322a4fe6c13f967d63d14432aa",
+        "shortHash": "968beb6",
+        "date": "2026-05-13",
+        "timestamp": 1778692500000,
+        "authorId": "c-4-1lbb33",
+        "authorName": "Sofia Garcia",
+        "subject": "refactor: update index.ts (#158)",
+        "category": "refactor",
+        "isMerge": false,
+        "filesChanged": 1,
+        "additions": 5,
+        "deletions": 2
+      },
+      {
+        "hash": "dcccff22ce310fdc2983b840c5108875bbe238f2",
+        "shortHash": "dcccff2",
+        "date": "2026-05-04",
+        "timestamp": 1777914900000,
+        "authorId": "c-4-1lbb33",
+        "authorName": "Sofia Garcia",
+        "subject": "test: update guide.md (#146)",
+        "category": "test",
+        "isMerge": false,
+        "filesChanged": 1,
+        "additions": 2,
+        "deletions": 4
+      },
+      {
+        "hash": "8b1e805d83c3ce70878b8cff9e72af94d2e4de94",
+        "shortHash": "8b1e805",
+        "date": "2026-04-19",
+        "timestamp": 1776611700000,
+        "authorId": "c-2-nuncqf",
+        "authorName": "Liam Chen",
+        "subject": "perf: update analyzer.ts (#133)",
+        "category": "perf",
+        "isMerge": false,
+        "filesChanged": 1,
+        "additions": 5,
+        "deletions": 2
+      },
+      {
+        "hash": "7278dfe3762dacf55d633104519ff53737b81cc9",
+        "shortHash": "7278dfe",
+        "date": "2026-04-10",
+        "timestamp": 1775834100000,
+        "authorId": "c-2-nuncqf",
+        "authorName": "Liam Chen",
+        "subject": "feat: update engine.test.ts (#121)",
+        "category": "feat",
+        "isMerge": false,
+        "filesChanged": 1,
+        "additions": 2,
+        "deletions": 4
+      },
+      {
+        "hash": "13dcef2992646fdf157632e121833aa4cb325df8",
+        "shortHash": "13dcef2",
+        "date": "2026-04-10",
+        "timestamp": 1775834100000,
+        "authorId": "c-2-nuncqf",
+        "authorName": "Liam Chen",
+        "subject": "fix: update analyzer.ts (#157)",
+        "category": "fix",
+        "isMerge": false,
+        "filesChanged": 1,
+        "additions": 2,
+        "deletions": 4
+      },
+      {
+        "hash": "1b62a63e36c0c4a241d6c63011c4506b40a3db74",
+        "shortHash": "1b62a63",
+        "date": "2026-04-01",
+        "timestamp": 1775056500000,
+        "authorId": "c-2-nuncqf",
+        "authorName": "Liam Chen",
+        "subject": "docs: update engine.test.ts (#145)",
+        "category": "docs",
+        "isMerge": false,
+        "filesChanged": 1,
+        "additions": 2,
+        "deletions": 4
+      },
+      {
+        "hash": "cf3138d1ba3f122870bd0a5183b6e6394ba0434f",
+        "shortHash": "cf3138d",
+        "date": "2026-03-25",
+        "timestamp": 1774444500000,
+        "authorId": "c-1-1jshc0",
+        "authorName": "Maya Patel",
+        "subject": "refactor: update charts.ts (#144)",
+        "category": "refactor",
+        "isMerge": false,
+        "filesChanged": 1,
+        "additions": 5,
+        "deletions": 2
+      },
+      {
+        "hash": "2379728ae02b3852dedc62688adf866732bd3d4b",
+        "shortHash": "2379728",
+        "date": "2026-03-16",
+        "timestamp": 1773666900000,
+        "authorId": "c-1-1jshc0",
+        "authorName": "Maya Patel",
+        "subject": "test: update parser.ts (#132)",
+        "category": "test",
+        "isMerge": false,
+        "filesChanged": 1,
+        "additions": 2,
+        "deletions": 4
+      },
+      {
+        "hash": "cef210a832ef5ba6d3ee8d9454e72c09bf35bb96",
+        "shortHash": "cef210a",
+        "date": "2026-03-07",
+        "timestamp": 1772889300000,
+        "authorId": "c-1-1jshc0",
+        "authorName": "Maya Patel",
+        "subject": "chore: update charts.ts (#120)",
+        "category": "chore",
+        "isMerge": false,
+        "filesChanged": 1,
+        "additions": 2,
+        "deletions": 4
+      },
+      {
+        "hash": "ab94df5d5ee5de20f48849dc2b1c00803ff618c7",
+        "shortHash": "ab94df5",
+        "date": "2026-03-07",
+        "timestamp": 1772889300000,
+        "authorId": "c-1-1jshc0",
+        "authorName": "Maya Patel",
+        "subject": "feat: update parser.ts (#156)",
+        "category": "feat",
+        "isMerge": false,
+        "filesChanged": 1,
+        "additions": 2,
+        "deletions": 4
+      },
+      {
+        "hash": "19e17ff04b38fce872ca1eeff22229f04df98bde",
+        "shortHash": "19e17ff",
+        "date": "2026-02-22",
+        "timestamp": 1771758900000,
+        "authorId": "c-3-umerpq",
+        "authorName": "Noah Kim",
+        "subject": "fix: update html.ts (#143)",
+        "category": "fix",
+        "isMerge": false,
+        "filesChanged": 1,
+        "additions": 5,
+        "deletions": 2
+      },
+      {
+        "hash": "5e871e55d77f0896802a1f3af3587d69a3c25122",
+        "shortHash": "5e871e5",
+        "date": "2026-02-13",
+        "timestamp": 1770981300000,
+        "authorId": "c-3-umerpq",
+        "authorName": "Noah Kim",
+        "subject": "docs: update package.json (#131)",
+        "category": "docs",
+        "isMerge": false,
+        "filesChanged": 1,
+        "additions": 2,
+        "deletions": 4
+      },
+      {
+        "hash": "d0c02bf7383f0341c5154cd4b8eaec295ae6894e",
+        "shortHash": "d0c02bf",
+        "date": "2026-02-04",
+        "timestamp": 1770203700000,
+        "authorId": "c-3-umerpq",
+        "authorName": "Noah Kim",
+        "subject": "perf: update html.ts (#119)",
+        "category": "perf",
+        "isMerge": false,
+        "filesChanged": 1,
+        "additions": 5,
+        "deletions": 2
+      },
+      {
+        "hash": "60d2e1d0e5e96d6216a56e6a76402c9203c50257",
+        "shortHash": "60d2e1d",
+        "date": "2026-02-04",
+        "timestamp": 1770203700000,
+        "authorId": "c-3-umerpq",
+        "authorName": "Noah Kim",
+        "subject": "chore: update package.json (#155)",
+        "category": "chore",
+        "isMerge": false,
+        "filesChanged": 1,
+        "additions": 2,
+        "deletions": 4
+      },
+      {
+        "hash": "57d8be8976bce4310d550e28f2089c59f87239ef",
+        "shortHash": "57d8be8",
+        "date": "2026-01-19",
+        "timestamp": 1768814100000,
+        "authorId": "c-4-1lbb33",
+        "authorName": "Sofia Garcia",
+        "subject": "feat: update index.ts (#142)",
+        "category": "feat",
+        "isMerge": false,
+        "filesChanged": 1,
+        "additions": 2,
+        "deletions": 4
+      },
+      {
+        "hash": "a9d86867ab9cf12de28bac0eddd1487a73701c9e",
+        "shortHash": "a9d8686",
+        "date": "2026-01-10",
+        "timestamp": 1768036500000,
+        "authorId": "c-4-1lbb33",
+        "authorName": "Sofia Garcia",
+        "subject": "refactor: update guide.md (#130)",
+        "category": "refactor",
+        "isMerge": false,
+        "filesChanged": 1,
+        "additions": 2,
+        "deletions": 4
+      },
+      {
+        "hash": "6140d37a1b1685df2913c50670c266cc454c9e0c",
+        "shortHash": "6140d37",
+        "date": "2026-01-01",
+        "timestamp": 1767258900000,
+        "authorId": "c-4-1lbb33",
+        "authorName": "Sofia Garcia",
+        "subject": "test: update index.ts (#118)",
+        "category": "test",
+        "isMerge": false,
+        "filesChanged": 1,
+        "additions": 5,
+        "deletions": 2
+      },
+      {
+        "hash": "e6b6377040a3df0f973aedc924ff35e45099d12a",
+        "shortHash": "e6b6377",
+        "date": "2026-01-01",
+        "timestamp": 1767258900000,
+        "authorId": "c-4-1lbb33",
+        "authorName": "Sofia Garcia",
+        "subject": "perf: update guide.md (#154)",
+        "category": "perf",
+        "isMerge": false,
+        "filesChanged": 1,
+        "additions": 5,
+        "deletions": 2
+      },
+      {
+        "hash": "1494a8dcdbc996fdcfedacfb523e5a6fe95cf37f",
+        "shortHash": "1494a8d",
+        "date": "2025-12-07",
+        "timestamp": 1765134900000,
+        "authorId": "c-3-umerpq",
+        "authorName": "Noah Kim",
+        "subject": "test: update html.ts (#111)",
+        "category": "test",
+        "isMerge": false,
+        "filesChanged": 1,
+        "additions": 2,
+        "deletions": 4
+      },
+      {
+        "hash": "d1875f029ff8daf43d34f15757e1b8931852062c",
+        "shortHash": "d1875f0",
+        "date": "2025-11-04",
+        "timestamp": 1762276500000,
+        "authorId": "c-4-1lbb33",
+        "authorName": "Sofia Garcia",
+        "subject": "docs: update index.ts (#110)",
+        "category": "docs",
+        "isMerge": false,
+        "filesChanged": 1,
+        "additions": 2,
+        "deletions": 4
+      },
+      {
+        "hash": "4d03a8ead40cf066fb64602560313cefff64e55a",
+        "shortHash": "4d03a8e",
+        "date": "2025-10-01",
+        "timestamp": 1759331700000,
+        "authorId": "c-2-nuncqf",
+        "authorName": "Liam Chen",
+        "subject": "refactor: update analyzer.ts (#109)",
+        "category": "refactor",
+        "isMerge": false,
+        "filesChanged": 1,
+        "additions": 5,
+        "deletions": 2
+      },
+      {
+        "hash": "a8986c43260faffec5ad649a91193a384c5a550f",
+        "shortHash": "a8986c4",
+        "date": "2025-09-25",
+        "timestamp": 1758806100000,
+        "authorId": "c-1-1jshc0",
+        "authorName": "Maya Patel",
+        "subject": "fix: update parser.ts (#108)",
+        "category": "fix",
+        "isMerge": false,
+        "filesChanged": 1,
+        "additions": 5,
+        "deletions": 2
+      },
+      {
+        "hash": "e2dbc9735c2295e45c3eac2f09911fd8371f0532",
+        "shortHash": "e2dbc97",
+        "date": "2025-08-22",
+        "timestamp": 1755861300000,
+        "authorId": "c-3-umerpq",
+        "authorName": "Noah Kim",
+        "subject": "feat: update package.json (#107)",
+        "category": "feat",
+        "isMerge": false,
+        "filesChanged": 1,
+        "additions": 4,
+        "deletions": 0
+      },
+      {
+        "hash": "d58aaf4f6a3472f24c8a567dc46c5ec77be97869",
+        "shortHash": "d58aaf4",
+        "date": "2025-07-19",
+        "timestamp": 1752916500000,
+        "authorId": "c-4-1lbb33",
+        "authorName": "Sofia Garcia",
+        "subject": "chore: update guide.md (#106)",
+        "category": "chore",
+        "isMerge": false,
+        "filesChanged": 1,
+        "additions": 3,
+        "deletions": 0
+      },
+      {
+        "hash": "1e807a1ace031a229ef21bb741e7f3875cc0fd07",
+        "shortHash": "1e807a1",
+        "date": "2025-06-25",
+        "timestamp": 1750878900000,
+        "authorId": "c-2-nuncqf",
+        "authorName": "Liam Chen",
+        "subject": "docs: update analyzer.ts (#117)",
+        "category": "docs",
+        "isMerge": false,
+        "filesChanged": 1,
+        "additions": 2,
+        "deletions": 4
+      },
+      {
+        "hash": "1d2d25542f8b144bfca9740775b56c2bc1543e61",
+        "shortHash": "1d2d255",
+        "date": "2025-06-16",
+        "timestamp": 1750101300000,
+        "authorId": "c-2-nuncqf",
+        "authorName": "Liam Chen",
+        "subject": "perf: update engine.test.ts (#105)",
+        "category": "perf",
+        "isMerge": false,
+        "filesChanged": 1,
+        "additions": 2,
+        "deletions": 0
+      },
+      {
+        "hash": "33d32c60b963fcbc005118402c4efbb5823b31f3",
+        "shortHash": "33d32c6",
+        "date": "2025-05-22",
+        "timestamp": 1747934100000,
+        "authorId": "c-1-1jshc0",
+        "authorName": "Maya Patel",
+        "subject": "refactor: update parser.ts (#116)",
+        "category": "refactor",
+        "isMerge": false,
+        "filesChanged": 1,
+        "additions": 2,
+        "deletions": 4
+      },
+      {
+        "hash": "46ca1b21ea397afe923d23c3d060381f8b48cf99",
+        "shortHash": "46ca1b2",
+        "date": "2025-05-13",
+        "timestamp": 1747156500000,
+        "authorId": "c-1-1jshc0",
+        "authorName": "Maya Patel",
+        "subject": "test: update charts.ts (#104)",
+        "category": "test",
+        "isMerge": false,
+        "filesChanged": 1,
+        "additions": 6,
+        "deletions": 0
+      },
+      {
+        "hash": "6cd93125fc8e0f11ee81e735b9faad37713bdd54",
+        "shortHash": "6cd9312",
+        "date": "2025-04-19",
+        "timestamp": 1745075700000,
+        "authorId": "c-3-umerpq",
+        "authorName": "Noah Kim",
+        "subject": "fix: update package.json (#115)",
+        "category": "fix",
+        "isMerge": false,
+        "filesChanged": 1,
+        "additions": 2,
+        "deletions": 4
+      },
+      {
+        "hash": "42958d8b884d18c930f3f61aced74f18aec0d6a1",
+        "shortHash": "42958d8",
+        "date": "2025-04-10",
+        "timestamp": 1744298100000,
+        "authorId": "c-3-umerpq",
+        "authorName": "Noah Kim",
+        "subject": "docs: update html.ts (#103)",
+        "category": "docs",
+        "isMerge": false,
+        "filesChanged": 1,
+        "additions": 5,
+        "deletions": 0
+      },
+      {
+        "hash": "45576b3213dbc66f08c8c61743e52d5be62fe705",
+        "shortHash": "45576b3",
+        "date": "2025-03-16",
+        "timestamp": 1742130900000,
+        "authorId": "c-4-1lbb33",
+        "authorName": "Sofia Garcia",
+        "subject": "feat: update guide.md (#114)",
+        "category": "feat",
+        "isMerge": false,
+        "filesChanged": 1,
+        "additions": 5,
+        "deletions": 2
+      },
+      {
+        "hash": "6e7bdb10d16184ddb1f292930d9bb94d07189141",
+        "shortHash": "6e7bdb1",
+        "date": "2025-03-07",
+        "timestamp": 1741353300000,
+        "authorId": "c-4-1lbb33",
+        "authorName": "Sofia Garcia",
+        "subject": "refactor: update index.ts (#102)",
+        "category": "refactor",
+        "isMerge": false,
+        "filesChanged": 1,
+        "additions": 4,
+        "deletions": 0
+      },
+      {
+        "hash": "403fc86d4a6a88b77db23839397e5e032a6481c9",
+        "shortHash": "403fc86",
+        "date": "2025-02-13",
+        "timestamp": 1739445300000,
+        "authorId": "c-2-nuncqf",
+        "authorName": "Liam Chen",
+        "subject": "chore: update engine.test.ts (#113)",
+        "category": "chore",
+        "isMerge": false,
+        "filesChanged": 1,
+        "additions": 5,
+        "deletions": 2
+      },
+      {
+        "hash": "22e59bcfa88089ef441009357b548b248b1a0eac",
+        "shortHash": "22e59bc",
+        "date": "2025-02-04",
+        "timestamp": 1738667700000,
+        "authorId": "c-2-nuncqf",
+        "authorName": "Liam Chen",
+        "subject": "fix: update analyzer.ts (#101)",
+        "category": "fix",
+        "isMerge": false,
+        "filesChanged": 1,
+        "additions": 3,
+        "deletions": 0
+      },
+      {
+        "hash": "bb2ecd7291d28b574afc4055bf04137292dc5dc8",
+        "shortHash": "bb2ecd7",
+        "date": "2025-01-10",
+        "timestamp": 1736500500000,
+        "authorId": "c-1-1jshc0",
+        "authorName": "Maya Patel",
+        "subject": "perf: update charts.ts (#112)",
+        "category": "perf",
+        "isMerge": false,
+        "filesChanged": 1,
+        "additions": 2,
+        "deletions": 4
+      },
+      {
+        "hash": "8e0441778cb0aec2b1417f48b845078d26140435",
+        "shortHash": "8e04417",
+        "date": "2025-01-01",
+        "timestamp": 1735722900000,
+        "authorId": "c-1-1jshc0",
+        "authorName": "Maya Patel",
+        "subject": "feat: update parser.ts (#100)",
+        "category": "feat",
+        "isMerge": false,
+        "filesChanged": 1,
+        "additions": 2,
+        "deletions": 0
+      }
+    ]
+  },
+  "contributors": {
+    "totalUnique": 4,
+    "topContributors": [
+      {
+        "id": "c-1-1jshc0",
+        "name": "Maya Patel",
+        "email": "maya@acme.dev",
+        "commits": 17,
+        "percentage": 26.2,
+        "additions": 56,
+        "deletions": 48,
+        "filesChanged": 17,
+        "activeDays": 14,
+        "firstContributionDate": "2025-01-01",
+        "latestContributionDate": "2026-11-22",
+        "aliasesMerged": 0,
+        "monthlyTimeline": [
+          {
+            "month": "2025-01",
+            "commits": 2
+          },
+          {
+            "month": "2025-02",
+            "commits": 0
+          },
+          {
+            "month": "2025-03",
+            "commits": 0
+          },
+          {
+            "month": "2025-04",
+            "commits": 0
+          },
+          {
+            "month": "2025-05",
+            "commits": 2
+          },
+          {
+            "month": "2025-06",
+            "commits": 0
+          },
+          {
+            "month": "2025-07",
+            "commits": 0
+          },
+          {
+            "month": "2025-08",
+            "commits": 0
+          },
+          {
+            "month": "2025-09",
+            "commits": 1
+          },
+          {
+            "month": "2025-10",
+            "commits": 0
+          },
+          {
+            "month": "2025-11",
+            "commits": 0
+          },
+          {
+            "month": "2025-12",
+            "commits": 0
+          },
+          {
+            "month": "2026-01",
+            "commits": 0
+          },
+          {
+            "month": "2026-02",
+            "commits": 0
+          },
+          {
+            "month": "2026-03",
+            "commits": 4
+          },
+          {
+            "month": "2026-04",
+            "commits": 0
+          },
+          {
+            "month": "2026-05",
+            "commits": 0
+          },
+          {
+            "month": "2026-06",
+            "commits": 0
+          },
+          {
+            "month": "2026-07",
+            "commits": 4
+          },
+          {
+            "month": "2026-08",
+            "commits": 0
+          },
+          {
+            "month": "2026-09",
+            "commits": 0
+          },
+          {
+            "month": "2026-10",
+            "commits": 0
+          },
+          {
+            "month": "2026-11",
+            "commits": 4
+          },
+          {
+            "month": "2026-12",
+            "commits": 0
+          }
+        ]
+      },
+      {
+        "id": "c-2-nuncqf",
+        "name": "Liam Chen",
+        "email": "liam@acme.dev",
+        "commits": 16,
+        "percentage": 24.6,
+        "additions": 51,
+        "deletions": 44,
+        "filesChanged": 16,
+        "activeDays": 14,
+        "firstContributionDate": "2025-02-04",
+        "latestContributionDate": "2026-12-25",
+        "aliasesMerged": 0,
+        "monthlyTimeline": [
+          {
+            "month": "2025-01",
+            "commits": 0
+          },
+          {
+            "month": "2025-02",
+            "commits": 2
+          },
+          {
+            "month": "2025-03",
+            "commits": 0
+          },
+          {
+            "month": "2025-04",
+            "commits": 0
+          },
+          {
+            "month": "2025-05",
+            "commits": 0
+          },
+          {
+            "month": "2025-06",
+            "commits": 2
+          },
+          {
+            "month": "2025-07",
+            "commits": 0
+          },
+          {
+            "month": "2025-08",
+            "commits": 0
+          },
+          {
+            "month": "2025-09",
+            "commits": 0
+          },
+          {
+            "month": "2025-10",
+            "commits": 1
+          },
+          {
+            "month": "2025-11",
+            "commits": 0
+          },
+          {
+            "month": "2025-12",
+            "commits": 0
+          },
+          {
+            "month": "2026-01",
+            "commits": 0
+          },
+          {
+            "month": "2026-02",
+            "commits": 0
+          },
+          {
+            "month": "2026-03",
+            "commits": 0
+          },
+          {
+            "month": "2026-04",
+            "commits": 4
+          },
+          {
+            "month": "2026-05",
+            "commits": 0
+          },
+          {
+            "month": "2026-06",
+            "commits": 0
+          },
+          {
+            "month": "2026-07",
+            "commits": 0
+          },
+          {
+            "month": "2026-08",
+            "commits": 4
+          },
+          {
+            "month": "2026-09",
+            "commits": 0
+          },
+          {
+            "month": "2026-10",
+            "commits": 0
+          },
+          {
+            "month": "2026-11",
+            "commits": 0
+          },
+          {
+            "month": "2026-12",
+            "commits": 3
+          }
+        ]
+      },
+      {
+        "id": "c-3-umerpq",
+        "name": "Noah Kim",
+        "email": "noah@acme.dev",
+        "commits": 16,
+        "percentage": 24.6,
+        "additions": 55,
+        "deletions": 44,
+        "filesChanged": 16,
+        "activeDays": 13,
+        "firstContributionDate": "2025-04-10",
+        "latestContributionDate": "2026-10-19",
+        "aliasesMerged": 0,
+        "monthlyTimeline": [
+          {
+            "month": "2025-01",
+            "commits": 0
+          },
+          {
+            "month": "2025-02",
+            "commits": 0
+          },
+          {
+            "month": "2025-03",
+            "commits": 0
+          },
+          {
+            "month": "2025-04",
+            "commits": 2
+          },
+          {
+            "month": "2025-05",
+            "commits": 0
+          },
+          {
+            "month": "2025-06",
+            "commits": 0
+          },
+          {
+            "month": "2025-07",
+            "commits": 0
+          },
+          {
+            "month": "2025-08",
+            "commits": 1
+          },
+          {
+            "month": "2025-09",
+            "commits": 0
+          },
+          {
+            "month": "2025-10",
+            "commits": 0
+          },
+          {
+            "month": "2025-11",
+            "commits": 0
+          },
+          {
+            "month": "2025-12",
+            "commits": 1
+          },
+          {
+            "month": "2026-01",
+            "commits": 0
+          },
+          {
+            "month": "2026-02",
+            "commits": 4
+          },
+          {
+            "month": "2026-03",
+            "commits": 0
+          },
+          {
+            "month": "2026-04",
+            "commits": 0
+          },
+          {
+            "month": "2026-05",
+            "commits": 0
+          },
+          {
+            "month": "2026-06",
+            "commits": 4
+          },
+          {
+            "month": "2026-07",
+            "commits": 0
+          },
+          {
+            "month": "2026-08",
+            "commits": 0
+          },
+          {
+            "month": "2026-09",
+            "commits": 0
+          },
+          {
+            "month": "2026-10",
+            "commits": 4
+          },
+          {
+            "month": "2026-11",
+            "commits": 0
+          },
+          {
+            "month": "2026-12",
+            "commits": 0
+          }
+        ]
+      },
+      {
+        "id": "c-4-1lbb33",
+        "name": "Sofia Garcia",
+        "email": "sofia@acme.dev",
+        "commits": 16,
+        "percentage": 24.6,
+        "additions": 53,
+        "deletions": 44,
+        "filesChanged": 16,
+        "activeDays": 13,
+        "firstContributionDate": "2025-03-07",
+        "latestContributionDate": "2026-09-25",
+        "aliasesMerged": 0,
+        "monthlyTimeline": [
+          {
+            "month": "2025-01",
+            "commits": 0
+          },
+          {
+            "month": "2025-02",
+            "commits": 0
+          },
+          {
+            "month": "2025-03",
+            "commits": 2
+          },
+          {
+            "month": "2025-04",
+            "commits": 0
+          },
+          {
+            "month": "2025-05",
+            "commits": 0
+          },
+          {
+            "month": "2025-06",
+            "commits": 0
+          },
+          {
+            "month": "2025-07",
+            "commits": 1
+          },
+          {
+            "month": "2025-08",
+            "commits": 0
+          },
+          {
+            "month": "2025-09",
+            "commits": 0
+          },
+          {
+            "month": "2025-10",
+            "commits": 0
+          },
+          {
+            "month": "2025-11",
+            "commits": 1
+          },
+          {
+            "month": "2025-12",
+            "commits": 0
+          },
+          {
+            "month": "2026-01",
+            "commits": 4
+          },
+          {
+            "month": "2026-02",
+            "commits": 0
+          },
+          {
+            "month": "2026-03",
+            "commits": 0
+          },
+          {
+            "month": "2026-04",
+            "commits": 0
+          },
+          {
+            "month": "2026-05",
+            "commits": 4
+          },
+          {
+            "month": "2026-06",
+            "commits": 0
+          },
+          {
+            "month": "2026-07",
+            "commits": 0
+          },
+          {
+            "month": "2026-08",
+            "commits": 0
+          },
+          {
+            "month": "2026-09",
+            "commits": 4
+          },
+          {
+            "month": "2026-10",
+            "commits": 0
+          },
+          {
+            "month": "2026-11",
+            "commits": 0
+          },
+          {
+            "month": "2026-12",
+            "commits": 0
+          }
+        ]
+      }
+    ],
+    "allContributors": [
+      {
+        "id": "c-1-1jshc0",
+        "name": "Maya Patel",
+        "email": "maya@acme.dev",
+        "commits": 17,
+        "percentage": 26.2,
+        "additions": 56,
+        "deletions": 48,
+        "filesChanged": 17,
+        "activeDays": 14,
+        "firstContributionDate": "2025-01-01",
+        "latestContributionDate": "2026-11-22",
+        "aliasesMerged": 0,
+        "monthlyTimeline": [
+          {
+            "month": "2025-01",
+            "commits": 2
+          },
+          {
+            "month": "2025-02",
+            "commits": 0
+          },
+          {
+            "month": "2025-03",
+            "commits": 0
+          },
+          {
+            "month": "2025-04",
+            "commits": 0
+          },
+          {
+            "month": "2025-05",
+            "commits": 2
+          },
+          {
+            "month": "2025-06",
+            "commits": 0
+          },
+          {
+            "month": "2025-07",
+            "commits": 0
+          },
+          {
+            "month": "2025-08",
+            "commits": 0
+          },
+          {
+            "month": "2025-09",
+            "commits": 1
+          },
+          {
+            "month": "2025-10",
+            "commits": 0
+          },
+          {
+            "month": "2025-11",
+            "commits": 0
+          },
+          {
+            "month": "2025-12",
+            "commits": 0
+          },
+          {
+            "month": "2026-01",
+            "commits": 0
+          },
+          {
+            "month": "2026-02",
+            "commits": 0
+          },
+          {
+            "month": "2026-03",
+            "commits": 4
+          },
+          {
+            "month": "2026-04",
+            "commits": 0
+          },
+          {
+            "month": "2026-05",
+            "commits": 0
+          },
+          {
+            "month": "2026-06",
+            "commits": 0
+          },
+          {
+            "month": "2026-07",
+            "commits": 4
+          },
+          {
+            "month": "2026-08",
+            "commits": 0
+          },
+          {
+            "month": "2026-09",
+            "commits": 0
+          },
+          {
+            "month": "2026-10",
+            "commits": 0
+          },
+          {
+            "month": "2026-11",
+            "commits": 4
+          },
+          {
+            "month": "2026-12",
+            "commits": 0
+          }
+        ]
+      },
+      {
+        "id": "c-2-nuncqf",
+        "name": "Liam Chen",
+        "email": "liam@acme.dev",
+        "commits": 16,
+        "percentage": 24.6,
+        "additions": 51,
+        "deletions": 44,
+        "filesChanged": 16,
+        "activeDays": 14,
+        "firstContributionDate": "2025-02-04",
+        "latestContributionDate": "2026-12-25",
+        "aliasesMerged": 0,
+        "monthlyTimeline": [
+          {
+            "month": "2025-01",
+            "commits": 0
+          },
+          {
+            "month": "2025-02",
+            "commits": 2
+          },
+          {
+            "month": "2025-03",
+            "commits": 0
+          },
+          {
+            "month": "2025-04",
+            "commits": 0
+          },
+          {
+            "month": "2025-05",
+            "commits": 0
+          },
+          {
+            "month": "2025-06",
+            "commits": 2
+          },
+          {
+            "month": "2025-07",
+            "commits": 0
+          },
+          {
+            "month": "2025-08",
+            "commits": 0
+          },
+          {
+            "month": "2025-09",
+            "commits": 0
+          },
+          {
+            "month": "2025-10",
+            "commits": 1
+          },
+          {
+            "month": "2025-11",
+            "commits": 0
+          },
+          {
+            "month": "2025-12",
+            "commits": 0
+          },
+          {
+            "month": "2026-01",
+            "commits": 0
+          },
+          {
+            "month": "2026-02",
+            "commits": 0
+          },
+          {
+            "month": "2026-03",
+            "commits": 0
+          },
+          {
+            "month": "2026-04",
+            "commits": 4
+          },
+          {
+            "month": "2026-05",
+            "commits": 0
+          },
+          {
+            "month": "2026-06",
+            "commits": 0
+          },
+          {
+            "month": "2026-07",
+            "commits": 0
+          },
+          {
+            "month": "2026-08",
+            "commits": 4
+          },
+          {
+            "month": "2026-09",
+            "commits": 0
+          },
+          {
+            "month": "2026-10",
+            "commits": 0
+          },
+          {
+            "month": "2026-11",
+            "commits": 0
+          },
+          {
+            "month": "2026-12",
+            "commits": 3
+          }
+        ]
+      },
+      {
+        "id": "c-3-umerpq",
+        "name": "Noah Kim",
+        "email": "noah@acme.dev",
+        "commits": 16,
+        "percentage": 24.6,
+        "additions": 55,
+        "deletions": 44,
+        "filesChanged": 16,
+        "activeDays": 13,
+        "firstContributionDate": "2025-04-10",
+        "latestContributionDate": "2026-10-19",
+        "aliasesMerged": 0,
+        "monthlyTimeline": [
+          {
+            "month": "2025-01",
+            "commits": 0
+          },
+          {
+            "month": "2025-02",
+            "commits": 0
+          },
+          {
+            "month": "2025-03",
+            "commits": 0
+          },
+          {
+            "month": "2025-04",
+            "commits": 2
+          },
+          {
+            "month": "2025-05",
+            "commits": 0
+          },
+          {
+            "month": "2025-06",
+            "commits": 0
+          },
+          {
+            "month": "2025-07",
+            "commits": 0
+          },
+          {
+            "month": "2025-08",
+            "commits": 1
+          },
+          {
+            "month": "2025-09",
+            "commits": 0
+          },
+          {
+            "month": "2025-10",
+            "commits": 0
+          },
+          {
+            "month": "2025-11",
+            "commits": 0
+          },
+          {
+            "month": "2025-12",
+            "commits": 1
+          },
+          {
+            "month": "2026-01",
+            "commits": 0
+          },
+          {
+            "month": "2026-02",
+            "commits": 4
+          },
+          {
+            "month": "2026-03",
+            "commits": 0
+          },
+          {
+            "month": "2026-04",
+            "commits": 0
+          },
+          {
+            "month": "2026-05",
+            "commits": 0
+          },
+          {
+            "month": "2026-06",
+            "commits": 4
+          },
+          {
+            "month": "2026-07",
+            "commits": 0
+          },
+          {
+            "month": "2026-08",
+            "commits": 0
+          },
+          {
+            "month": "2026-09",
+            "commits": 0
+          },
+          {
+            "month": "2026-10",
+            "commits": 4
+          },
+          {
+            "month": "2026-11",
+            "commits": 0
+          },
+          {
+            "month": "2026-12",
+            "commits": 0
+          }
+        ]
+      },
+      {
+        "id": "c-4-1lbb33",
+        "name": "Sofia Garcia",
+        "email": "sofia@acme.dev",
+        "commits": 16,
+        "percentage": 24.6,
+        "additions": 53,
+        "deletions": 44,
+        "filesChanged": 16,
+        "activeDays": 13,
+        "firstContributionDate": "2025-03-07",
+        "latestContributionDate": "2026-09-25",
+        "aliasesMerged": 0,
+        "monthlyTimeline": [
+          {
+            "month": "2025-01",
+            "commits": 0
+          },
+          {
+            "month": "2025-02",
+            "commits": 0
+          },
+          {
+            "month": "2025-03",
+            "commits": 2
+          },
+          {
+            "month": "2025-04",
+            "commits": 0
+          },
+          {
+            "month": "2025-05",
+            "commits": 0
+          },
+          {
+            "month": "2025-06",
+            "commits": 0
+          },
+          {
+            "month": "2025-07",
+            "commits": 1
+          },
+          {
+            "month": "2025-08",
+            "commits": 0
+          },
+          {
+            "month": "2025-09",
+            "commits": 0
+          },
+          {
+            "month": "2025-10",
+            "commits": 0
+          },
+          {
+            "month": "2025-11",
+            "commits": 1
+          },
+          {
+            "month": "2025-12",
+            "commits": 0
+          },
+          {
+            "month": "2026-01",
+            "commits": 4
+          },
+          {
+            "month": "2026-02",
+            "commits": 0
+          },
+          {
+            "month": "2026-03",
+            "commits": 0
+          },
+          {
+            "month": "2026-04",
+            "commits": 0
+          },
+          {
+            "month": "2026-05",
+            "commits": 4
+          },
+          {
+            "month": "2026-06",
+            "commits": 0
+          },
+          {
+            "month": "2026-07",
+            "commits": 0
+          },
+          {
+            "month": "2026-08",
+            "commits": 0
+          },
+          {
+            "month": "2026-09",
+            "commits": 4
+          },
+          {
+            "month": "2026-10",
+            "commits": 0
+          },
+          {
+            "month": "2026-11",
+            "commits": 0
+          },
+          {
+            "month": "2026-12",
+            "commits": 0
+          }
+        ]
+      }
+    ],
+    "anonymized": false
+  },
+  "files": {
+    "totalFilesChanged": 8,
+    "filesCreated": 8,
+    "filesDeleted": 0,
+    "filesModified": 57,
+    "totalAdditions": 215,
+    "totalDeletions": 180,
+    "topFiles": [
+      {
+        "path": "src/engine/parser.ts",
+        "commits": 9,
+        "additions": 30,
+        "deletions": 24,
+        "created": 1,
+        "modified": 8,
+        "deleted": 0,
+        "extension": ".ts",
+        "directory": "src/engine"
+      },
+      {
+        "path": "src/renderer/charts.ts",
+        "commits": 8,
+        "additions": 26,
+        "deletions": 24,
+        "created": 1,
+        "modified": 7,
+        "deleted": 0,
+        "extension": ".ts",
+        "directory": "src/renderer"
+      },
+      {
+        "path": "src/renderer/html.ts",
+        "commits": 8,
+        "additions": 28,
+        "deletions": 22,
+        "created": 1,
+        "modified": 7,
+        "deleted": 0,
+        "extension": ".ts",
+        "directory": "src/renderer"
+      },
+      {
+        "path": "src/cli/index.ts",
+        "commits": 8,
+        "additions": 27,
+        "deletions": 22,
+        "created": 1,
+        "modified": 7,
+        "deleted": 0,
+        "extension": ".ts",
+        "directory": "src/cli"
+      },
+      {
+        "path": "package.json",
+        "commits": 8,
+        "additions": 27,
+        "deletions": 22,
+        "created": 1,
+        "modified": 7,
+        "deleted": 0,
+        "extension": ".json",
+        "directory": "(root)"
+      },
+      {
+        "path": "src/engine/analyzer.ts",
+        "commits": 8,
+        "additions": 26,
+        "deletions": 22,
+        "created": 1,
+        "modified": 7,
+        "deleted": 0,
+        "extension": ".ts",
+        "directory": "src/engine"
+      },
+      {
+        "path": "docs/guide.md",
+        "commits": 8,
+        "additions": 26,
+        "deletions": 22,
+        "created": 1,
+        "modified": 7,
+        "deleted": 0,
+        "extension": ".md",
+        "directory": "docs"
+      },
+      {
+        "path": "tests/engine.test.ts",
+        "commits": 8,
+        "additions": 25,
+        "deletions": 22,
+        "created": 1,
+        "modified": 7,
+        "deleted": 0,
+        "extension": ".ts",
+        "directory": "tests"
+      }
+    ],
+    "topDirectories": [
+      {
+        "directory": "src/engine",
+        "commits": 17,
+        "filesCount": 2,
+        "additions": 56,
+        "deletions": 46
+      },
+      {
+        "directory": "src/renderer",
+        "commits": 16,
+        "filesCount": 2,
+        "additions": 54,
+        "deletions": 46
+      },
+      {
+        "directory": "src/cli",
+        "commits": 8,
+        "filesCount": 1,
+        "additions": 27,
+        "deletions": 22
+      },
+      {
+        "directory": "(root)",
+        "commits": 8,
+        "filesCount": 1,
+        "additions": 27,
+        "deletions": 22
+      },
+      {
+        "directory": "docs",
+        "commits": 8,
+        "filesCount": 1,
+        "additions": 26,
+        "deletions": 22
+      },
+      {
+        "directory": "tests",
+        "commits": 8,
+        "filesCount": 1,
+        "additions": 25,
+        "deletions": 22
+      }
+    ],
+    "extensions": [
+      {
+        "extension": ".ts",
+        "filesCount": 6,
+        "commits": 49,
+        "percentage": 75
+      },
+      {
+        "extension": ".md",
+        "filesCount": 1,
+        "commits": 8,
+        "percentage": 12.5
+      },
+      {
+        "extension": ".json",
+        "filesCount": 1,
+        "commits": 8,
+        "percentage": 12.5
+      }
+    ]
+  },
+  "growth": [
+    {
+      "date": "2025-01-01",
+      "cumulativeCommits": 1,
+      "cumulativeNetLines": 2
+    },
+    {
+      "date": "2025-01-10",
+      "cumulativeCommits": 2,
+      "cumulativeNetLines": 0
+    },
+    {
+      "date": "2025-02-04",
+      "cumulativeCommits": 3,
+      "cumulativeNetLines": 3
+    },
+    {
+      "date": "2025-02-13",
+      "cumulativeCommits": 4,
+      "cumulativeNetLines": 6
+    },
+    {
+      "date": "2025-03-07",
+      "cumulativeCommits": 5,
+      "cumulativeNetLines": 10
+    },
+    {
+      "date": "2025-03-16",
+      "cumulativeCommits": 6,
+      "cumulativeNetLines": 13
+    },
+    {
+      "date": "2025-04-10",
+      "cumulativeCommits": 7,
+      "cumulativeNetLines": 18
+    },
+    {
+      "date": "2025-04-19",
+      "cumulativeCommits": 8,
+      "cumulativeNetLines": 16
+    },
+    {
+      "date": "2025-05-13",
+      "cumulativeCommits": 9,
+      "cumulativeNetLines": 22
+    },
+    {
+      "date": "2025-05-22",
+      "cumulativeCommits": 10,
+      "cumulativeNetLines": 20
+    },
+    {
+      "date": "2025-06-16",
+      "cumulativeCommits": 11,
+      "cumulativeNetLines": 22
+    },
+    {
+      "date": "2025-06-25",
+      "cumulativeCommits": 12,
+      "cumulativeNetLines": 20
+    },
+    {
+      "date": "2025-07-19",
+      "cumulativeCommits": 13,
+      "cumulativeNetLines": 23
+    },
+    {
+      "date": "2025-08-22",
+      "cumulativeCommits": 14,
+      "cumulativeNetLines": 27
+    },
+    {
+      "date": "2025-09-25",
+      "cumulativeCommits": 15,
+      "cumulativeNetLines": 30
+    },
+    {
+      "date": "2025-10-01",
+      "cumulativeCommits": 16,
+      "cumulativeNetLines": 33
+    },
+    {
+      "date": "2025-11-04",
+      "cumulativeCommits": 17,
+      "cumulativeNetLines": 31
+    },
+    {
+      "date": "2025-12-07",
+      "cumulativeCommits": 18,
+      "cumulativeNetLines": 29
+    },
+    {
+      "date": "2026-01-01",
+      "cumulativeCommits": 20,
+      "cumulativeNetLines": 35
+    },
+    {
+      "date": "2026-01-10",
+      "cumulativeCommits": 21,
+      "cumulativeNetLines": 33
+    },
+    {
+      "date": "2026-01-19",
+      "cumulativeCommits": 22,
+      "cumulativeNetLines": 31
+    },
+    {
+      "date": "2026-02-04",
+      "cumulativeCommits": 24,
+      "cumulativeNetLines": 32
+    },
+    {
+      "date": "2026-02-13",
+      "cumulativeCommits": 25,
+      "cumulativeNetLines": 30
+    },
+    {
+      "date": "2026-02-22",
+      "cumulativeCommits": 26,
+      "cumulativeNetLines": 33
+    },
+    {
+      "date": "2026-03-07",
+      "cumulativeCommits": 28,
+      "cumulativeNetLines": 29
+    },
+    {
+      "date": "2026-03-16",
+      "cumulativeCommits": 29,
+      "cumulativeNetLines": 27
+    },
+    {
+      "date": "2026-03-25",
+      "cumulativeCommits": 30,
+      "cumulativeNetLines": 30
+    },
+    {
+      "date": "2026-04-01",
+      "cumulativeCommits": 31,
+      "cumulativeNetLines": 28
+    },
+    {
+      "date": "2026-04-10",
+      "cumulativeCommits": 33,
+      "cumulativeNetLines": 24
+    },
+    {
+      "date": "2026-04-19",
+      "cumulativeCommits": 34,
+      "cumulativeNetLines": 27
+    },
+    {
+      "date": "2026-05-04",
+      "cumulativeCommits": 35,
+      "cumulativeNetLines": 25
+    },
+    {
+      "date": "2026-05-13",
+      "cumulativeCommits": 37,
+      "cumulativeNetLines": 26
+    },
+    {
+      "date": "2026-05-22",
+      "cumulativeCommits": 38,
+      "cumulativeNetLines": 29
+    },
+    {
+      "date": "2026-06-07",
+      "cumulativeCommits": 39,
+      "cumulativeNetLines": 27
+    },
+    {
+      "date": "2026-06-16",
+      "cumulativeCommits": 41,
+      "cumulativeNetLines": 33
+    },
+    {
+      "date": "2026-06-25",
+      "cumulativeCommits": 42,
+      "cumulativeNetLines": 31
+    },
+    {
+      "date": "2026-07-01",
+      "cumulativeCommits": 43,
+      "cumulativeNetLines": 29
+    },
+    {
+      "date": "2026-07-10",
+      "cumulativeCommits": 44,
+      "cumulativeNetLines": 32
+    },
+    {
+      "date": "2026-07-19",
+      "cumulativeCommits": 46,
+      "cumulativeNetLines": 33
+    },
+    {
+      "date": "2026-08-04",
+      "cumulativeCommits": 47,
+      "cumulativeNetLines": 31
+    },
+    {
+      "date": "2026-08-13",
+      "cumulativeCommits": 48,
+      "cumulativeNetLines": 34
+    },
+    {
+      "date": "2026-08-22",
+      "cumulativeCommits": 50,
+      "cumulativeNetLines": 30
+    },
+    {
+      "date": "2026-09-07",
+      "cumulativeCommits": 51,
+      "cumulativeNetLines": 33
+    },
+    {
+      "date": "2026-09-16",
+      "cumulativeCommits": 52,
+      "cumulativeNetLines": 31
+    },
+    {
+      "date": "2026-09-25",
+      "cumulativeCommits": 54,
+      "cumulativeNetLines": 27
+    },
+    {
+      "date": "2026-10-01",
+      "cumulativeCommits": 56,
+      "cumulativeNetLines": 28
+    },
+    {
+      "date": "2026-10-10",
+      "cumulativeCommits": 57,
+      "cumulativeNetLines": 31
+    },
+    {
+      "date": "2026-10-19",
+      "cumulativeCommits": 58,
+      "cumulativeNetLines": 29
+    },
+    {
+      "date": "2026-11-04",
+      "cumulativeCommits": 60,
+      "cumulativeNetLines": 35
+    },
+    {
+      "date": "2026-11-13",
+      "cumulativeCommits": 61,
+      "cumulativeNetLines": 33
+    },
+    {
+      "date": "2026-11-22",
+      "cumulativeCommits": 62,
+      "cumulativeNetLines": 31
+    },
+    {
+      "date": "2026-12-07",
+      "cumulativeCommits": 63,
+      "cumulativeNetLines": 34
+    },
+    {
+      "date": "2026-12-16",
+      "cumulativeCommits": 64,
+      "cumulativeNetLines": 32
+    },
+    {
+      "date": "2026-12-25",
+      "cumulativeCommits": 65,
+      "cumulativeNetLines": 35
+    }
+  ],
+  "milestones": [
+    {
+      "id": "first-commit-8e04417",
+      "type": "first-commit",
+      "date": "2025-01-01",
+      "timestamp": 1735722900000,
+      "title": "First commit recorded",
+      "description": "Initial commit 8e04417 started the repository history.",
+      "commitHash": "8e04417"
+    },
+    {
+      "id": "new-contrib-22e59bc",
+      "type": "new-contributor",
+      "date": "2025-02-04",
+      "timestamp": 1738667700000,
+      "title": "New contributor: Liam Chen",
+      "description": "First commit observed from Liam Chen (22e59bc).",
+      "commitHash": "22e59bc"
+    },
+    {
+      "id": "new-contrib-6e7bdb1",
+      "type": "new-contributor",
+      "date": "2025-03-07",
+      "timestamp": 1741353300000,
+      "title": "New contributor: Sofia Garcia",
+      "description": "First commit observed from Sofia Garcia (6e7bdb1).",
+      "commitHash": "6e7bdb1"
+    },
+    {
+      "id": "new-contrib-42958d8",
+      "type": "new-contributor",
+      "date": "2025-04-10",
+      "timestamp": 1744298100000,
+      "title": "New contributor: Noah Kim",
+      "description": "First commit observed from Noah Kim (42958d8).",
+      "commitHash": "42958d8"
+    },
+    {
+      "id": "tag-v0.1.0",
+      "type": "release-tag",
+      "date": "2025-06-25",
+      "timestamp": 1750878900000,
+      "title": "First release tag: v0.1.0",
+      "description": "Git tag v0.1.0 (Initial preview).",
+      "tag": "v0.1.0",
+      "commitHash": "1e807a1"
+    },
+    {
+      "id": "dep-e2dbc97",
+      "type": "dependency-change",
+      "date": "2025-08-22",
+      "timestamp": 1755861300000,
+      "title": "Dependency file updated: package.json",
+      "description": "Commit e2dbc97 changed package.json (+4 / -0 lines).",
+      "commitHash": "e2dbc97"
+    },
+    {
+      "id": "tag-v1.2.0",
+      "type": "release-tag",
+      "date": "2026-11-04",
+      "timestamp": 1793812500000,
+      "title": "Tag created: v1.2.0",
+      "description": "Git tag v1.2.0 (Wrapped edition).",
+      "tag": "v1.2.0",
+      "commitHash": "25076a5"
+    },
+    {
+      "id": "tag-v1.0.0",
+      "type": "release-tag",
+      "date": "2026-11-13",
+      "timestamp": 1794590100000,
+      "title": "Tag created: v1.0.0",
+      "description": "Git tag v1.0.0 (First stable release).",
+      "tag": "v1.0.0",
+      "commitHash": "3556d39"
+    }
+  ],
+  "wrapped": {
+    "periodLabel": "All time",
+    "totalCommits": 65,
+    "totalContributors": 4,
+    "activeDays": 54,
+    "mostActiveMonth": {
+      "month": "2026-01",
+      "commits": 4,
+      "additions": 14,
+      "deletions": 12,
+      "contributors": 1
+    },
+    "mostActiveDay": {
+      "date": "2026-01-01",
+      "commits": 2,
+      "additions": 10,
+      "deletions": 4,
+      "contributors": 1
+    },
+    "mostActiveContributor": {
+      "id": "c-1-1jshc0",
+      "name": "Maya Patel",
+      "email": "maya@acme.dev",
+      "commits": 17,
+      "percentage": 26.2,
+      "additions": 56,
+      "deletions": 48,
+      "filesChanged": 17,
+      "activeDays": 14,
+      "firstContributionDate": "2025-01-01",
+      "latestContributionDate": "2026-11-22",
+      "aliasesMerged": 0,
+      "monthlyTimeline": [
+        {
+          "month": "2025-01",
+          "commits": 2
+        },
+        {
+          "month": "2025-02",
+          "commits": 0
+        },
+        {
+          "month": "2025-03",
+          "commits": 0
+        },
+        {
+          "month": "2025-04",
+          "commits": 0
+        },
+        {
+          "month": "2025-05",
+          "commits": 2
+        },
+        {
+          "month": "2025-06",
+          "commits": 0
+        },
+        {
+          "month": "2025-07",
+          "commits": 0
+        },
+        {
+          "month": "2025-08",
+          "commits": 0
+        },
+        {
+          "month": "2025-09",
+          "commits": 1
+        },
+        {
+          "month": "2025-10",
+          "commits": 0
+        },
+        {
+          "month": "2025-11",
+          "commits": 0
+        },
+        {
+          "month": "2025-12",
+          "commits": 0
+        },
+        {
+          "month": "2026-01",
+          "commits": 0
+        },
+        {
+          "month": "2026-02",
+          "commits": 0
+        },
+        {
+          "month": "2026-03",
+          "commits": 4
+        },
+        {
+          "month": "2026-04",
+          "commits": 0
+        },
+        {
+          "month": "2026-05",
+          "commits": 0
+        },
+        {
+          "month": "2026-06",
+          "commits": 0
+        },
+        {
+          "month": "2026-07",
+          "commits": 4
+        },
+        {
+          "month": "2026-08",
+          "commits": 0
+        },
+        {
+          "month": "2026-09",
+          "commits": 0
+        },
+        {
+          "month": "2026-10",
+          "commits": 0
+        },
+        {
+          "month": "2026-11",
+          "commits": 4
+        },
+        {
+          "month": "2026-12",
+          "commits": 0
+        }
+      ]
+    },
+    "mostChangedFile": {
+      "path": "src/engine/parser.ts",
+      "commits": 9,
+      "additions": 30,
+      "deletions": 24,
+      "created": 1,
+      "modified": 8,
+      "deleted": 0,
+      "extension": ".ts",
+      "directory": "src/engine"
+    },
+    "mostActiveDirectory": {
+      "directory": "src/engine",
+      "commits": 17,
+      "filesCount": 2,
+      "additions": 56,
+      "deletions": 46
+    },
+    "longestStreak": {
+      "longestDays": 1,
+      "longestStart": "2025-01-01",
+      "longestEnd": "2025-01-01",
+      "currentDays": 1,
+      "currentStart": "2026-12-25",
+      "currentEnd": "2026-12-25"
+    },
+    "topCategory": {
+      "category": "feat",
+      "count": 10,
+      "percentage": 15.4
+    },
+    "highlights": [
+      "65 commits recorded across 54 active days.",
+      "Peak month was 2026-01 with 4 commits.",
+      "Most frequently updated directory was \"src/engine\" (17 commits)."
+    ],
+    "milestones": [
+      {
+        "id": "first-commit-8e04417",
+        "type": "first-commit",
+        "date": "2025-01-01",
+        "timestamp": 1735722900000,
+        "title": "First commit recorded",
+        "description": "Initial commit 8e04417 started the repository history.",
+        "commitHash": "8e04417"
+      },
+      {
+        "id": "new-contrib-22e59bc",
+        "type": "new-contributor",
+        "date": "2025-02-04",
+        "timestamp": 1738667700000,
+        "title": "New contributor: Liam Chen",
+        "description": "First commit observed from Liam Chen (22e59bc).",
+        "commitHash": "22e59bc"
+      },
+      {
+        "id": "new-contrib-6e7bdb1",
+        "type": "new-contributor",
+        "date": "2025-03-07",
+        "timestamp": 1741353300000,
+        "title": "New contributor: Sofia Garcia",
+        "description": "First commit observed from Sofia Garcia (6e7bdb1).",
+        "commitHash": "6e7bdb1"
+      },
+      {
+        "id": "new-contrib-42958d8",
+        "type": "new-contributor",
+        "date": "2025-04-10",
+        "timestamp": 1744298100000,
+        "title": "New contributor: Noah Kim",
+        "description": "First commit observed from Noah Kim (42958d8).",
+        "commitHash": "42958d8"
+      },
+      {
+        "id": "tag-v0.1.0",
+        "type": "release-tag",
+        "date": "2025-06-25",
+        "timestamp": 1750878900000,
+        "title": "First release tag: v0.1.0",
+        "description": "Git tag v0.1.0 (Initial preview).",
+        "tag": "v0.1.0",
+        "commitHash": "1e807a1"
+      },
+      {
+        "id": "dep-e2dbc97",
+        "type": "dependency-change",
+        "date": "2025-08-22",
+        "timestamp": 1755861300000,
+        "title": "Dependency file updated: package.json",
+        "description": "Commit e2dbc97 changed package.json (+4 / -0 lines).",
+        "commitHash": "e2dbc97"
+      },
+      {
+        "id": "tag-v1.2.0",
+        "type": "release-tag",
+        "date": "2026-11-04",
+        "timestamp": 1793812500000,
+        "title": "Tag created: v1.2.0",
+        "description": "Git tag v1.2.0 (Wrapped edition).",
+        "tag": "v1.2.0",
+        "commitHash": "25076a5"
+      },
+      {
+        "id": "tag-v1.0.0",
+        "type": "release-tag",
+        "date": "2026-11-13",
+        "timestamp": 1794590100000,
+        "title": "Tag created: v1.0.0",
+        "description": "Git tag v1.0.0 (First stable release).",
+        "tag": "v1.0.0",
+        "commitHash": "3556d39"
+      }
+    ],
+    "yearOverYear": null,
+    "disclaimer": "Commit-based activity reflects recorded Git history only. It is not a measure of coding hours, effort, code quality, or individual productivity."
+  },
+  "warnings": []
+}

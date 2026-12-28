@@ -10,17 +10,18 @@ import type {
 } from '@git-story/core';
 import { escapeXml, formatCompact, formatNumber, truncateText } from '../escape.js';
 
-const CHART_PALETTE = [
-  '#8b5cf6',
-  '#38bdf8',
-  '#34d399',
-  '#f59e0b',
-  '#f472b6',
-  '#a78bfa',
-  '#60a5fa',
-  '#4ade80',
-  '#fb923c',
-  '#94a3b8',
+/**
+ * Restrained extension palette: copper accent leads the primary series,
+ * followed by quiet neutral graphite steps so one color leads and the rest support.
+ */
+const EXTENSION_PALETTE = [
+  '#d97742',
+  '#a1a1a6',
+  '#71717a',
+  '#52525b',
+  '#3f3f46',
+  '#85858b',
+  '#b4532a',
 ];
 
 function addDays(dateKey: string, days: number): string {
@@ -48,19 +49,21 @@ export function renderHeatmapSvg(perDay: readonly DateBucket[], untilDate?: stri
     untilDate ??
     (perDay.length > 0 ? perDay[perDay.length - 1]!.date : new Date().toISOString().slice(0, 10));
 
-  // Show up to 53 weeks (standard GitHub-style yearly grid)
   const endWeekday = getWeekday(endKey);
   const gridEnd = addDays(endKey, 6 - endWeekday);
-  const totalWeeks = perDay.length > 0 ? Math.min(53, Math.max(12, Math.ceil(spanDays(perDay[0]!.date, gridEnd) / 7))) : 26;
+  const totalWeeks =
+    perDay.length > 0
+      ? Math.min(53, Math.max(12, Math.ceil(spanDays(perDay[0]!.date, gridEnd) / 7)))
+      : 26;
   const gridStart = addDays(gridEnd, -(totalWeeks * 7 - 1));
 
-  const cell = 11;
-  const gap = 3;
+  const cell = 12;
+  const gap = 4;
   const step = cell + gap;
-  const padLeft = 28;
-  const padTop = 20;
-  const width = padLeft + totalWeeks * step + 6;
-  const height = padTop + 7 * step + 8;
+  const padLeft = 32;
+  const padTop = 24;
+  const width = padLeft + totalWeeks * step + 4;
+  const height = padTop + 7 * step + 4;
 
   const rects: string[] = [];
   const monthLabels: string[] = [];
@@ -85,7 +88,7 @@ export function renderHeatmapSvg(perDay: readonly DateBucket[], untilDate?: stri
       const y = padTop + dow * step;
       const label = `${dateKey}: ${count} commit${count === 1 ? '' : 's'}`;
       rects.push(
-        `<rect x="${x}" y="${y}" width="${cell}" height="${cell}" rx="2.5" class="hm-cell hm-l${level}" data-tooltip="${escapeXml(label)}"/>`,
+        `<rect x="${x}" y="${y}" width="${cell}" height="${cell}" rx="2" class="hm-cell hm-l${level}" data-tooltip="${escapeXml(label)}"/>`,
       );
     }
   }
@@ -97,7 +100,7 @@ export function renderHeatmapSvg(perDay: readonly DateBucket[], untilDate?: stri
   ]
     .map(
       (d) =>
-        `<text x="0" y="${padTop + d.row * step + 9}" class="chart-axis-text">${d.label}</text>`,
+        `<text x="0" y="${padTop + d.row * step + 10}" class="chart-axis-text">${d.label}</text>`,
     )
     .join('');
 
@@ -129,13 +132,16 @@ export interface BarDatum {
   tooltip: string;
 }
 
+/**
+ * Single-accent bar chart: the peak value receives the accent color,
+ * while all other bars stay in neutral graphite steps.
+ */
 export function renderBarChartSvg(
   data: readonly BarDatum[],
-  options?: { width?: number; height?: number; color?: string; showEvery?: number; ariaLabel?: string },
+  options?: { width?: number; height?: number; showEvery?: number; ariaLabel?: string },
 ): string {
-  const width = options?.width ?? 640;
-  const height = options?.height ?? 200;
-  const color = options?.color ?? '#8b5cf6';
+  const width = options?.width ?? 680;
+  const height = options?.height ?? 240;
   const ariaLabel = options?.ariaLabel ?? 'Activity bar chart';
 
   if (data.length === 0) {
@@ -146,7 +152,7 @@ export function renderBarChartSvg(
 
   const padLeft = 36;
   const padRight = 12;
-  const padTop = 14;
+  const padTop = 16;
   const padBottom = 28;
   const plotW = width - padLeft - padRight;
   const plotH = height - padTop - padBottom;
@@ -159,12 +165,12 @@ export function renderBarChartSvg(
     const y = padTop + plotH - (plotH * i) / yTicks;
     gridLines.push(
       `<line x1="${padLeft}" y1="${y}" x2="${width - padRight}" y2="${y}" class="chart-grid-line"/>`,
-      `<text x="${padLeft - 6}" y="${y + 3}" text-anchor="end" class="chart-axis-text">${formatCompact(val)}</text>`,
+      `<text x="${padLeft - 8}" y="${y + 4}" text-anchor="end" class="chart-axis-text">${formatCompact(val)}</text>`,
     );
   }
 
   const slot = plotW / data.length;
-  const barW = Math.max(2, Math.min(28, slot * 0.68));
+  const barW = Math.max(3, Math.min(28, slot * 0.64));
   const every = options?.showEvery ?? Math.max(1, Math.ceil(data.length / 8));
 
   const bars: string[] = [];
@@ -173,8 +179,9 @@ export function renderBarChartSvg(
     const h = (d.value / maxVal) * plotH;
     const x = padLeft + idx * slot + (slot - barW) / 2;
     const y = padTop + plotH - h;
+    const fill = d.value > 0 && d.value === maxVal ? 'var(--chart-bar-accent)' : 'var(--chart-bar-muted)';
     bars.push(
-      `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${Math.max(d.value > 0 ? 2 : 0, h).toFixed(1)}" rx="3" fill="${color}" class="chart-bar" data-tooltip="${escapeXml(d.tooltip)}"/>`,
+      `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${Math.max(d.value > 0 ? 2 : 0, h).toFixed(1)}" rx="2" fill="${fill}" class="chart-bar" data-tooltip="${escapeXml(d.tooltip)}"/>`,
     );
     if (idx % every === 0 || idx === data.length - 1) {
       labels.push(
@@ -191,16 +198,16 @@ export function renderBarChartSvg(
 }
 
 export function renderGrowthAreaSvg(growth: readonly GrowthPoint[]): string {
-  const width = 640;
-  const height = 200;
+  const width = 680;
+  const height = 220;
   if (growth.length === 0) {
     return `<svg viewBox="0 0 ${width} ${height}" class="chart-svg" role="img" aria-label="Cumulative growth chart">
       <text x="${width / 2}" y="${height / 2}" text-anchor="middle" class="chart-empty-text">No growth data for this period</text>
     </svg>`;
   }
 
-  const padLeft = 42;
-  const padRight = 14;
+  const padLeft = 40;
+  const padRight = 16;
   const padTop = 16;
   const padBottom = 28;
   const plotW = width - padLeft - padRight;
@@ -223,17 +230,19 @@ export function renderGrowthAreaSvg(growth: readonly GrowthPoint[]): string {
     const y = padTop + plotH - (plotH * i) / yTicks;
     grids.push(
       `<line x1="${padLeft}" y1="${y}" x2="${width - padRight}" y2="${y}" class="chart-grid-line"/>`,
-      `<text x="${padLeft - 6}" y="${y + 3}" text-anchor="end" class="chart-axis-text">${formatCompact(val)}</text>`,
+      `<text x="${padLeft - 8}" y="${y + 4}" text-anchor="end" class="chart-axis-text">${formatCompact(val)}</text>`,
     );
   }
 
-  const step = Math.max(1, Math.ceil(pts.length / 24));
+  const step = Math.max(1, Math.ceil(pts.length / 20));
   const dots = pts
     .filter((_, i) => i % step === 0 || i === pts.length - 1)
-    .map(
-      (p) =>
-        `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3.2" fill="#38bdf8" class="chart-dot" data-tooltip="${escapeXml(`${p.point.date}: ${formatNumber(p.point.cumulativeCommits)} cumulative commits`)}"/>`,
-    )
+    .map((p, idx, arr) => {
+      const isLast = idx === arr.length - 1;
+      const fill = isLast ? 'var(--accent)' : 'var(--text-secondary)';
+      const r = isLast ? '3.5' : '2.5';
+      return `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${r}" fill="${fill}" class="chart-dot" data-tooltip="${escapeXml(`${p.point.date}: ${formatNumber(p.point.cumulativeCommits)} cumulative commits`)}"/>`;
+    })
     .join('');
 
   const xLabels = [pts[0]!, pts[pts.length - 1]!]
@@ -245,31 +254,25 @@ export function renderGrowthAreaSvg(growth: readonly GrowthPoint[]): string {
     .join('');
 
   return `<svg viewBox="0 0 ${width} ${height}" class="chart-svg" role="img" aria-label="Cumulative commit growth chart">
-    <defs>
-      <linearGradient id="growthGrad" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.35"/>
-        <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.02"/>
-      </linearGradient>
-    </defs>
     ${grids.join('')}
-    <path d="${areaD}" fill="url(#growthGrad)"/>
-    <path d="${lineD}" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="${areaD}" fill="var(--accent)" fill-opacity="0.08"/>
+    <path d="${lineD}" fill="none" stroke="var(--text)" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"/>
     ${dots}
     ${xLabels}
   </svg>`;
 }
 
 export function renderDonutSvg(extensions: readonly ExtensionStat[]): string {
-  const size = 180;
+  const size = 164;
   const cx = size / 2;
   const cy = size / 2;
-  const r = 64;
-  const strokeW = 22;
+  const r = 60;
+  const strokeW = 16;
   const circumference = 2 * Math.PI * r;
 
   if (extensions.length === 0) {
     return `<svg viewBox="0 0 ${size} ${size}" class="donut-svg" role="img" aria-label="File extension distribution">
-      <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="rgba(148,163,184,0.2)" stroke-width="${strokeW}"/>
+      <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--hm-0)" stroke-width="${strokeW}"/>
       <text x="${cx}" y="${cy + 4}" text-anchor="middle" class="chart-empty-text">No files</text>
     </svg>`;
   }
@@ -281,7 +284,7 @@ export function renderDonutSvg(extensions: readonly ExtensionStat[]): string {
   const segments = top.map((ext, i) => {
     const frac = ext.filesCount / total;
     const len = frac * circumference;
-    const color = CHART_PALETTE[i % CHART_PALETTE.length]!;
+    const color = EXTENSION_PALETTE[i % EXTENSION_PALETTE.length]!;
     const seg = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${color}" stroke-width="${strokeW}" stroke-dasharray="${len.toFixed(2)} ${circumference.toFixed(2)}" stroke-dashoffset="${(-offset).toFixed(2)}" transform="rotate(-90 ${cx} ${cy})" data-tooltip="${escapeXml(`${ext.extension}: ${ext.filesCount} files (${ext.percentage}%)`)}" class="chart-bar"/>`;
     offset += len;
     return seg;
@@ -290,19 +293,19 @@ export function renderDonutSvg(extensions: readonly ExtensionStat[]): string {
   return `<svg viewBox="0 0 ${size} ${size}" class="donut-svg" role="img" aria-label="File extension distribution">
     ${segments.join('')}
     <text x="${cx}" y="${cy - 2}" text-anchor="middle" class="donut-center-value">${formatNumber(total)}</text>
-    <text x="${cx}" y="${cy + 14}" text-anchor="middle" class="donut-center-label">files</text>
+    <text x="${cx}" y="${cy + 16}" text-anchor="middle" class="donut-center-label">files</text>
   </svg>`;
 }
 
-export function renderSparklineSvg(values: readonly number[], color = '#8b5cf6'): string {
-  const width = 96;
-  const height = 24;
+export function renderSparklineSvg(values: readonly number[], color = '#85858b'): string {
+  const width = 88;
+  const height = 20;
   if (values.length === 0) {
     return `<svg viewBox="0 0 ${width} ${height}" width="${width}" height="${height}"></svg>`;
   }
   if (values.length === 1) {
     return `<svg viewBox="0 0 ${width} ${height}" width="${width}" height="${height}">
-      <line x1="2" y1="${height / 2}" x2="${width - 2}" y2="${height / 2}" stroke="${color}" stroke-width="2" stroke-linecap="round"/>
+      <line x1="2" y1="${height / 2}" x2="${width - 2}" y2="${height / 2}" stroke="${color}" stroke-width="1.5" stroke-linecap="round"/>
     </svg>`;
   }
   const max = Math.max(1, ...values);
@@ -317,7 +320,7 @@ export function renderSparklineSvg(values: readonly number[], color = '#8b5cf6')
     })
     .join(' ');
   return `<svg viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" class="sparkline-svg" aria-hidden="true">
-    <polyline fill="none" stroke="${color}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" points="${pts}"/>
+    <polyline fill="none" stroke="${color}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" points="${pts}"/>
   </svg>`;
 }
 
@@ -349,7 +352,7 @@ export function toHourlyBars(byHour: readonly HourBucket[]): BarDatum[] {
   return byHour.map((h) => ({
     label: `${String(h.hour).padStart(2, '0')}`,
     value: h.commits,
-    tooltip: `${String(h.hour).padStart(2, '0')}:00 – ${String(h.hour).padStart(2, '0')}:59: ${h.commits} commits`,
+    tooltip: `${String(h.hour).padStart(2, '0')}:00–${String(h.hour).padStart(2, '0')}:59: ${h.commits} commits`,
   }));
 }
 
@@ -362,112 +365,100 @@ export function toWeekdayBars(byWeekday: readonly WeekdayBucket[]): BarDatum[] {
 }
 
 export function getExtensionColor(index: number): string {
-  return CHART_PALETTE[index % CHART_PALETTE.length]!;
+  return EXTENSION_PALETTE[index % EXTENSION_PALETTE.length]!;
 }
 
 /**
- * Generates a standalone shareable SVG summary card suitable for GitHub READMEs, social posts, and docs.
+ * Generates a quiet, flat, graphite-and-copper standalone SVG summary card
+ * with zero hue gradients or glows.
  */
 export function renderSvgReport(report: GitStoryReport): string {
   const width = 920;
-  const height = 430;
+  const height = 432;
   const repoName = escapeXml(truncateText(report.repository.name, 42));
   const periodLabel = escapeXml(truncateText(report.timeRange.label, 48));
   const branchLabel = escapeXml(truncateText(report.repository.analyzedBranch, 24));
+  const fontSans = 'ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif';
+  const fontMono = 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
 
   const stats = [
-    { label: 'COMMITS', value: formatNumber(report.commits.totalInPeriod) },
-    { label: 'CONTRIBUTORS', value: formatNumber(report.contributors.totalUnique) },
-    { label: 'ACTIVE DAYS', value: formatNumber(report.commits.activeDays) },
-    { label: 'FILES CHANGED', value: formatNumber(report.files.totalFilesChanged) },
+    { label: 'Commits', value: formatNumber(report.commits.totalInPeriod) },
+    { label: 'Contributors', value: formatNumber(report.contributors.totalUnique) },
+    { label: 'Active days', value: formatNumber(report.commits.activeDays) },
+    { label: 'Files changed', value: formatNumber(report.files.totalFilesChanged) },
   ];
 
   const statCards = stats
     .map((s, i) => {
-      const x = 40 + i * 214;
+      const x = 40 + i * 212;
       return `
-      <rect x="${x}" y="114" width="198" height="82" rx="12" fill="#131722" stroke="#232a3b" stroke-width="1"/>
-      <text x="${x + 18}" y="142" fill="#8b95a7" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" letter-spacing="0.08em">${s.label}</text>
-      <text x="${x + 18}" y="176" fill="#f8fafc" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="28" font-weight="700">${escapeXml(s.value)}</text>`;
+      <rect x="${x}" y="116" width="200" height="84" rx="10" fill="#19191b" stroke="#2a2a2e" stroke-width="1"/>
+      <text x="${x + 20}" y="146" fill="#a1a1a6" font-family="${fontSans}" font-size="13" font-weight="400">${s.label}</text>
+      <text x="${x + 20}" y="182" fill="#ededed" font-family="${fontMono}" font-size="26" font-weight="500">${escapeXml(s.value)}</text>`;
     })
     .join('');
 
-  // Mini bar chart for monthly or daily activity
   const series =
     report.commits.perMonth.length >= 2
       ? report.commits.perMonth.slice(-12).map((m) => ({ label: m.month.slice(5), value: m.commits }))
       : report.commits.perDay.slice(-24).map((d) => ({ label: d.date.slice(8), value: d.commits }));
 
-  const chartX = 40;
-  const chartY = 236;
-  const chartW = 540;
-  const chartH = 128;
+  const chartX = 48;
+  const chartY = 248;
+  const chartW = 524;
+  const chartH = 120;
   const maxVal = Math.max(1, ...series.map((s) => s.value));
   const barSlot = series.length > 0 ? chartW / series.length : chartW;
-  const barW = Math.max(4, Math.min(28, barSlot * 0.65));
+  const barW = Math.max(4, Math.min(28, barSlot * 0.64));
 
   const chartBars = series
     .map((s, i) => {
-      const bh = (s.value / maxVal) * (chartH - 22);
+      const bh = (s.value / maxVal) * (chartH - 24);
       const bx = chartX + i * barSlot + (barSlot - barW) / 2;
-      const by = chartY + chartH - 18 - bh;
+      const by = chartY + chartH - 20 - bh;
+      const fill = s.value > 0 && s.value === maxVal ? '#d97742' : '#38383c';
       return `
-      <rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${barW.toFixed(1)}" height="${Math.max(s.value > 0 ? 3 : 0, bh).toFixed(1)}" rx="3" fill="url(#barGrad)"/>
-      <text x="${(bx + barW / 2).toFixed(1)}" y="${chartY + chartH - 2}" text-anchor="middle" fill="#64748b" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10">${escapeXml(s.label)}</text>`;
+      <rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${barW.toFixed(1)}" height="${Math.max(s.value > 0 ? 2 : 0, bh).toFixed(1)}" rx="2" fill="${fill}"/>
+      <text x="${(bx + barW / 2).toFixed(1)}" y="${chartY + chartH - 2}" text-anchor="middle" fill="#85858b" font-family="${fontMono}" font-size="10">${escapeXml(s.label)}</text>`;
     })
     .join('');
 
   const topContribs = report.contributors.topContributors.slice(0, 4);
   const contribRows = topContribs
     .map((c, i) => {
-      const y = 266 + i * 28;
+      const y = 276 + i * 28;
       return `
-      <text x="616" y="${y}" fill="#e2e8f0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="500">${escapeXml(truncateText(c.name, 20))}</text>
-      <text x="876" y="${y}" text-anchor="end" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">${formatNumber(c.commits)} (${c.percentage}%)</text>`;
+      <text x="616" y="${y}" fill="#ededed" font-family="${fontSans}" font-size="13" font-weight="400">${escapeXml(truncateText(c.name, 20))}</text>
+      <text x="860" y="${y}" text-anchor="end" fill="#a1a1a6" font-family="${fontMono}" font-size="12">${formatNumber(c.commits)} (${c.percentage}%)</text>`;
     })
     .join('');
 
   return `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">
-  <defs>
-    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0a0d14"/>
-      <stop offset="100%" stop-color="#0f172a"/>
-    </linearGradient>
-    <linearGradient id="accentGrad" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#8b5cf6"/>
-      <stop offset="100%" stop-color="#38bdf8"/>
-    </linearGradient>
-    <linearGradient id="barGrad" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#a78bfa"/>
-      <stop offset="100%" stop-color="#38bdf8"/>
-    </linearGradient>
-  </defs>
-  <rect width="${width}" height="${height}" rx="20" fill="url(#bgGrad)" stroke="#1e293b" stroke-width="1.5"/>
-  <rect x="0" y="0" width="${width}" height="4" rx="2" fill="url(#accentGrad)"/>
-
-  <text x="40" y="48" fill="#a78bfa" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="0.12em">GIT STORY REPORT</text>
-  <text x="40" y="84" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="30" font-weight="700">${repoName}</text>
-  <text x="880" y="48" text-anchor="end" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">${periodLabel}</text>
-  <text x="880" y="74" text-anchor="end" fill="#64748b" font-family="ui-monospace, SFMono-Regular, monospace" font-size="12">branch: ${branchLabel}</text>
+  <rect width="${width}" height="${height}" rx="12" fill="#141415" stroke="#2a2a2e" stroke-width="1"/>
+  <rect x="40" y="36" width="8" height="8" rx="2" fill="#d97742"/>
+  <text x="56" y="44" fill="#a1a1a6" font-family="${fontSans}" font-size="13" font-weight="500">Git Story report</text>
+  <text x="40" y="84" fill="#ededed" font-family="${fontSans}" font-size="30" font-weight="500" letter-spacing="-0.02em">${repoName}</text>
+  <text x="880" y="44" text-anchor="end" fill="#a1a1a6" font-family="${fontSans}" font-size="13">${periodLabel}</text>
+  <text x="880" y="76" text-anchor="end" fill="#85858b" font-family="${fontMono}" font-size="12">branch: ${branchLabel}</text>
 
   ${statCards}
 
-  <rect x="40" y="216" width="556" height="164" rx="12" fill="#131722" stroke="#232a3b" stroke-width="1"/>
-  <text x="58" y="240" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="600" letter-spacing="0.08em">COMMIT ACTIVITY</text>
-  ${series.length > 0 ? chartBars : `<text x="318" y="308" text-anchor="middle" fill="#64748b" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">No commits in selected period</text>`}
+  <rect x="40" y="216" width="540" height="164" rx="10" fill="#19191b" stroke="#2a2a2e" stroke-width="1"/>
+  <text x="56" y="242" fill="#a1a1a6" font-family="${fontSans}" font-size="13" font-weight="500">Commit activity</text>
+  ${series.length > 0 ? chartBars : `<text x="310" y="308" text-anchor="middle" fill="#85858b" font-family="${fontSans}" font-size="13">No commits in selected period</text>`}
 
-  <rect x="606" y="216" width="274" height="164" rx="12" fill="#131722" stroke="#232a3b" stroke-width="1"/>
-  <text x="616" y="240" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="600" letter-spacing="0.08em">TOP CONTRIBUTORS</text>
-  ${contribRows || `<text x="743" y="308" text-anchor="middle" fill="#64748b" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">No contributors</text>`}
+  <rect x="596" y="216" width="284" height="164" rx="10" fill="#19191b" stroke="#2a2a2e" stroke-width="1"/>
+  <text x="616" y="242" fill="#a1a1a6" font-family="${fontSans}" font-size="13" font-weight="500">Top contributors</text>
+  ${contribRows || `<text x="738" y="308" text-anchor="middle" fill="#85858b" font-family="${fontSans}" font-size="12">No contributors</text>`}
 
-  <text x="40" y="405" fill="#64748b" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">Generated locally with git-story · Privacy-first · Commit activity ≠ productivity</text>
-  <text x="880" y="405" text-anchor="end" fill="#64748b" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11">${escapeXml(report.generatedAt.slice(0, 10))}</text>
+  <text x="40" y="408" fill="#85858b" font-family="${fontSans}" font-size="12">Generated locally with git-story · Commit activity is not a measure of productivity</text>
+  <text x="880" y="408" text-anchor="end" fill="#85858b" font-family="${fontMono}" font-size="12">${escapeXml(report.generatedAt.slice(0, 10))}</text>
 </svg>`;
 }
 
 /**
- * Generates a shareable 1200x630 OpenGraph-sized SVG card for Developer Wrapped.
+ * Generates a calm, flat, 1200x630 Developer Wrapped SVG share card.
  */
 export function renderWrappedSvg(report: GitStoryReport): string {
   const width = 1200;
@@ -475,50 +466,43 @@ export function renderWrappedSvg(report: GitStoryReport): string {
   const w = report.wrapped;
   const repoName = escapeXml(truncateText(report.repository.name, 38));
   const periodLabel = escapeXml(truncateText(w.periodLabel, 40));
+  const fontSans = 'ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif';
+  const fontMono = 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
 
   const cards = [
-    { label: 'TOTAL COMMITS', value: formatNumber(w.totalCommits), sub: `${formatNumber(w.activeDays)} active days` },
-    { label: 'PEAK MONTH', value: w.mostActiveMonth?.month ?? '—', sub: w.mostActiveMonth ? `${formatNumber(w.mostActiveMonth.commits)} commits` : 'No data' },
-    { label: 'LONGEST STREAK', value: `${w.longestStreak.longestDays}d`, sub: w.longestStreak.longestStart ? `${w.longestStreak.longestStart}` : 'No streak' },
-    { label: 'TOP DIRECTORY', value: truncateText(w.mostActiveDirectory?.directory ?? '—', 14), sub: w.mostActiveDirectory ? `${formatNumber(w.mostActiveDirectory.commits)} commits` : 'No data' },
+    { label: 'Total commits', value: formatNumber(w.totalCommits), sub: `${formatNumber(w.activeDays)} active days`, accent: true },
+    { label: 'Most active month', value: w.mostActiveMonth?.month ?? '—', sub: w.mostActiveMonth ? `${formatNumber(w.mostActiveMonth.commits)} commits` : 'No data', accent: false },
+    { label: 'Longest streak', value: `${w.longestStreak.longestDays} days`, sub: w.longestStreak.longestStart ?? 'No streak', accent: false },
+    { label: 'Most active directory', value: truncateText(w.mostActiveDirectory?.directory ?? '—', 16), sub: w.mostActiveDirectory ? `${formatNumber(w.mostActiveDirectory.commits)} commits` : 'No data', accent: false },
   ];
 
   const cardEls = cards
     .map((c, i) => {
       const col = i % 2;
       const row = Math.floor(i / 2);
-      const x = 68 + col * 540;
-      const y = 210 + row * 150;
+      const x = 64 + col * 544;
+      const y = 216 + row * 148;
+      const valueColor = c.accent ? '#e89262' : '#ededed';
       return `
-      <rect x="${x}" y="${y}" width="520" height="128" rx="18" fill="rgba(17,24,39,0.85)" stroke="rgba(148,163,184,0.18)" stroke-width="1.5"/>
-      <text x="${x + 28}" y="${y + 42}" fill="#a5b4fc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing="0.1em">${c.label}</text>
-      <text x="${x + 28}" y="${y + 92}" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="42" font-weight="800">${escapeXml(c.value)}</text>
-      <text x="${x + 492}" y="${y + 92}" text-anchor="end" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16">${escapeXml(c.sub)}</text>`;
+      <rect x="${x}" y="${y}" width="528" height="128" rx="12" fill="#19191b" stroke="#2a2a2e" stroke-width="1"/>
+      <text x="${x + 28}" y="${y + 42}" fill="#a1a1a6" font-family="${fontSans}" font-size="15" font-weight="400">${c.label}</text>
+      <text x="${x + 28}" y="${y + 94}" fill="${valueColor}" font-family="${fontMono}" font-size="38" font-weight="500">${escapeXml(c.value)}</text>
+      <text x="${x + 500}" y="${y + 94}" text-anchor="end" fill="#85858b" font-family="${fontMono}" font-size="15">${escapeXml(c.sub)}</text>`;
     })
     .join('');
 
   return `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">
-  <defs>
-    <radialGradient id="glow1" cx="15%" cy="15%" r="55%">
-      <stop offset="0%" stop-color="#7c3aed" stop-opacity="0.45"/>
-      <stop offset="100%" stop-color="#090b12" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="glow2" cx="85%" cy="85%" r="55%">
-      <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.4"/>
-      <stop offset="100%" stop-color="#090b12" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
-  <rect width="${width}" height="${height}" fill="#090b12"/>
-  <rect width="${width}" height="${height}" fill="url(#glow1)"/>
-  <rect width="${width}" height="${height}" fill="url(#glow2)"/>
-
-  <text x="68" y="84" fill="#c4b5fd" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" font-weight="700" letter-spacing="0.14em">DEVELOPER WRAPPED · ${periodLabel.toUpperCase()}</text>
-  <text x="68" y="154" fill="#ffffff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="60" font-weight="800">${repoName}</text>
+  <rect width="${width}" height="${height}" fill="#141415"/>
+  <line x1="64" y1="64" x2="1136" y2="64" stroke="#2a2a2e" stroke-width="1"/>
+  <rect x="64" y="88" width="10" height="10" rx="2" fill="#d97742"/>
+  <text x="84" y="98" fill="#a1a1a6" font-family="${fontSans}" font-size="16" font-weight="500">Developer Wrapped · ${periodLabel}</text>
+  <text x="64" y="164" fill="#ededed" font-family="${fontSans}" font-size="56" font-weight="500" letter-spacing="-0.03em">${repoName}</text>
 
   ${cardEls}
 
-  <text x="68" y="566" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16">Most active contributor: ${escapeXml(truncateText(w.mostActiveContributor?.name ?? '—', 32))} · Most changed file: ${escapeXml(truncateText(w.mostChangedFile?.path ?? '—', 42))}</text>
-  <text x="68" y="598" fill="#64748b" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">Generated locally by git-story · Commit activity is not a measure of coding hours or individual productivity</text>
+  <line x1="64" y1="532" x2="1136" y2="532" stroke="#2a2a2e" stroke-width="1"/>
+  <text x="64" y="566" fill="#a1a1a6" font-family="${fontSans}" font-size="15">Most active contributor: ${escapeXml(truncateText(w.mostActiveContributor?.name ?? '—', 32))} · Most changed file: ${escapeXml(truncateText(w.mostChangedFile?.path ?? '—', 42))}</text>
+  <text x="64" y="596" fill="#85858b" font-family="${fontSans}" font-size="13">Generated locally with git-story · Commit activity is not a measure of coding hours or individual productivity</text>
 </svg>`;
 }

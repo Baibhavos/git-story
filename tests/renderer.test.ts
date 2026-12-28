@@ -63,7 +63,7 @@ describe('renderer outputs', () => {
     const report = await analyzeRepository({ repoPath: repo.dir, period: 'all' });
     const wrappedHtml = renderWrappedHtml(report);
     expect(wrappedHtml).toContain('Developer Wrapped');
-    expect(wrappedHtml).toContain('Most Active Month');
+    expect(wrappedHtml).toContain('Most active month');
     expect(wrappedHtml).toContain('not a measure of coding hours');
     expect(wrappedHtml).toContain('id="gs-export-svg"');
   });
@@ -88,7 +88,7 @@ describe('renderer outputs', () => {
     expect(svg).toContain('</svg>');
 
     const wrappedSvg = renderWrappedSvg(report);
-    expect(wrappedSvg).toContain('DEVELOPER WRAPPED');
+    expect(wrappedSvg).toContain('Developer Wrapped');
     expect(wrappedSvg).toContain('viewBox="0 0 1200 630"');
 
     const json = JSON.parse(renderJsonReport(report)) as { schemaVersion: string };

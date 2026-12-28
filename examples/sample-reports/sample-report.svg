@@ -1,81 +1,66 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="920" height="430" viewBox="0 0 920 430">
-  <defs>
-    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0a0d14"/>
-      <stop offset="100%" stop-color="#0f172a"/>
-    </linearGradient>
-    <linearGradient id="accentGrad" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#8b5cf6"/>
-      <stop offset="100%" stop-color="#38bdf8"/>
-    </linearGradient>
-    <linearGradient id="barGrad" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#a78bfa"/>
-      <stop offset="100%" stop-color="#38bdf8"/>
-    </linearGradient>
-  </defs>
-  <rect width="920" height="430" rx="20" fill="url(#bgGrad)" stroke="#1e293b" stroke-width="1.5"/>
-  <rect x="0" y="0" width="920" height="4" rx="2" fill="url(#accentGrad)"/>
-
-  <text x="40" y="48" fill="#a78bfa" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="0.12em">GIT STORY REPORT</text>
-  <text x="40" y="84" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="30" font-weight="700">acme-analytics-VLRR36</text>
-  <text x="880" y="48" text-anchor="end" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">All time</text>
-  <text x="880" y="74" text-anchor="end" fill="#64748b" font-family="ui-monospace, SFMono-Regular, monospace" font-size="12">branch: main</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="432" viewBox="0 0 920 432">
+  <rect width="920" height="432" rx="12" fill="#141415" stroke="#2a2a2e" stroke-width="1"/>
+  <rect x="40" y="36" width="8" height="8" rx="2" fill="#d97742"/>
+  <text x="56" y="44" fill="#a1a1a6" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="13" font-weight="500">Git Story report</text>
+  <text x="40" y="84" fill="#ededed" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="30" font-weight="500" letter-spacing="-0.02em">acme-analytics-YAiyWl</text>
+  <text x="880" y="44" text-anchor="end" fill="#a1a1a6" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="13">All time</text>
+  <text x="880" y="76" text-anchor="end" fill="#85858b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">branch: main</text>
 
   
-      <rect x="40" y="114" width="198" height="82" rx="12" fill="#131722" stroke="#232a3b" stroke-width="1"/>
-      <text x="58" y="142" fill="#8b95a7" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" letter-spacing="0.08em">COMMITS</text>
-      <text x="58" y="176" fill="#f8fafc" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="28" font-weight="700">65</text>
-      <rect x="254" y="114" width="198" height="82" rx="12" fill="#131722" stroke="#232a3b" stroke-width="1"/>
-      <text x="272" y="142" fill="#8b95a7" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" letter-spacing="0.08em">CONTRIBUTORS</text>
-      <text x="272" y="176" fill="#f8fafc" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="28" font-weight="700">4</text>
-      <rect x="468" y="114" width="198" height="82" rx="12" fill="#131722" stroke="#232a3b" stroke-width="1"/>
-      <text x="486" y="142" fill="#8b95a7" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" letter-spacing="0.08em">ACTIVE DAYS</text>
-      <text x="486" y="176" fill="#f8fafc" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="28" font-weight="700">54</text>
-      <rect x="682" y="114" width="198" height="82" rx="12" fill="#131722" stroke="#232a3b" stroke-width="1"/>
-      <text x="700" y="142" fill="#8b95a7" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" letter-spacing="0.08em">FILES CHANGED</text>
-      <text x="700" y="176" fill="#f8fafc" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="28" font-weight="700">8</text>
+      <rect x="40" y="116" width="200" height="84" rx="10" fill="#19191b" stroke="#2a2a2e" stroke-width="1"/>
+      <text x="60" y="146" fill="#a1a1a6" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="13" font-weight="400">Commits</text>
+      <text x="60" y="182" fill="#ededed" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="26" font-weight="500">65</text>
+      <rect x="252" y="116" width="200" height="84" rx="10" fill="#19191b" stroke="#2a2a2e" stroke-width="1"/>
+      <text x="272" y="146" fill="#a1a1a6" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="13" font-weight="400">Contributors</text>
+      <text x="272" y="182" fill="#ededed" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="26" font-weight="500">4</text>
+      <rect x="464" y="116" width="200" height="84" rx="10" fill="#19191b" stroke="#2a2a2e" stroke-width="1"/>
+      <text x="484" y="146" fill="#a1a1a6" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="13" font-weight="400">Active days</text>
+      <text x="484" y="182" fill="#ededed" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="26" font-weight="500">54</text>
+      <rect x="676" y="116" width="200" height="84" rx="10" fill="#19191b" stroke="#2a2a2e" stroke-width="1"/>
+      <text x="696" y="146" fill="#a1a1a6" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="13" font-weight="400">Files changed</text>
+      <text x="696" y="182" fill="#ededed" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="26" font-weight="500">8</text>
 
-  <rect x="40" y="216" width="556" height="164" rx="12" fill="#131722" stroke="#232a3b" stroke-width="1"/>
-  <text x="58" y="240" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="600" letter-spacing="0.08em">COMMIT ACTIVITY</text>
+  <rect x="40" y="216" width="540" height="164" rx="10" fill="#19191b" stroke="#2a2a2e" stroke-width="1"/>
+  <text x="56" y="242" fill="#a1a1a6" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="13" font-weight="500">Commit activity</text>
   
-      <rect x="48.5" y="240.0" width="28.0" height="106.0" rx="3" fill="url(#barGrad)"/>
-      <text x="62.5" y="362" text-anchor="middle" fill="#64748b" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10">01</text>
-      <rect x="93.5" y="240.0" width="28.0" height="106.0" rx="3" fill="url(#barGrad)"/>
-      <text x="107.5" y="362" text-anchor="middle" fill="#64748b" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10">02</text>
-      <rect x="138.5" y="240.0" width="28.0" height="106.0" rx="3" fill="url(#barGrad)"/>
-      <text x="152.5" y="362" text-anchor="middle" fill="#64748b" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10">03</text>
-      <rect x="183.5" y="240.0" width="28.0" height="106.0" rx="3" fill="url(#barGrad)"/>
-      <text x="197.5" y="362" text-anchor="middle" fill="#64748b" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10">04</text>
-      <rect x="228.5" y="240.0" width="28.0" height="106.0" rx="3" fill="url(#barGrad)"/>
-      <text x="242.5" y="362" text-anchor="middle" fill="#64748b" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10">05</text>
-      <rect x="273.5" y="240.0" width="28.0" height="106.0" rx="3" fill="url(#barGrad)"/>
-      <text x="287.5" y="362" text-anchor="middle" fill="#64748b" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10">06</text>
-      <rect x="318.5" y="240.0" width="28.0" height="106.0" rx="3" fill="url(#barGrad)"/>
-      <text x="332.5" y="362" text-anchor="middle" fill="#64748b" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10">07</text>
-      <rect x="363.5" y="240.0" width="28.0" height="106.0" rx="3" fill="url(#barGrad)"/>
-      <text x="377.5" y="362" text-anchor="middle" fill="#64748b" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10">08</text>
-      <rect x="408.5" y="240.0" width="28.0" height="106.0" rx="3" fill="url(#barGrad)"/>
-      <text x="422.5" y="362" text-anchor="middle" fill="#64748b" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10">09</text>
-      <rect x="453.5" y="240.0" width="28.0" height="106.0" rx="3" fill="url(#barGrad)"/>
-      <text x="467.5" y="362" text-anchor="middle" fill="#64748b" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10">10</text>
-      <rect x="498.5" y="240.0" width="28.0" height="106.0" rx="3" fill="url(#barGrad)"/>
-      <text x="512.5" y="362" text-anchor="middle" fill="#64748b" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10">11</text>
-      <rect x="543.5" y="266.5" width="28.0" height="79.5" rx="3" fill="url(#barGrad)"/>
-      <text x="557.5" y="362" text-anchor="middle" fill="#64748b" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10">12</text>
+      <rect x="55.9" y="252.0" width="27.9" height="96.0" rx="2" fill="#d97742"/>
+      <text x="69.8" y="366" text-anchor="middle" fill="#85858b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">01</text>
+      <rect x="99.5" y="252.0" width="27.9" height="96.0" rx="2" fill="#d97742"/>
+      <text x="113.5" y="366" text-anchor="middle" fill="#85858b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">02</text>
+      <rect x="143.2" y="252.0" width="27.9" height="96.0" rx="2" fill="#d97742"/>
+      <text x="157.2" y="366" text-anchor="middle" fill="#85858b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">03</text>
+      <rect x="186.9" y="252.0" width="27.9" height="96.0" rx="2" fill="#d97742"/>
+      <text x="200.8" y="366" text-anchor="middle" fill="#85858b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">04</text>
+      <rect x="230.5" y="252.0" width="27.9" height="96.0" rx="2" fill="#d97742"/>
+      <text x="244.5" y="366" text-anchor="middle" fill="#85858b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">05</text>
+      <rect x="274.2" y="252.0" width="27.9" height="96.0" rx="2" fill="#d97742"/>
+      <text x="288.2" y="366" text-anchor="middle" fill="#85858b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">06</text>
+      <rect x="317.9" y="252.0" width="27.9" height="96.0" rx="2" fill="#d97742"/>
+      <text x="331.8" y="366" text-anchor="middle" fill="#85858b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">07</text>
+      <rect x="361.5" y="252.0" width="27.9" height="96.0" rx="2" fill="#d97742"/>
+      <text x="375.5" y="366" text-anchor="middle" fill="#85858b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">08</text>
+      <rect x="405.2" y="252.0" width="27.9" height="96.0" rx="2" fill="#d97742"/>
+      <text x="419.2" y="366" text-anchor="middle" fill="#85858b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">09</text>
+      <rect x="448.9" y="252.0" width="27.9" height="96.0" rx="2" fill="#d97742"/>
+      <text x="462.8" y="366" text-anchor="middle" fill="#85858b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">10</text>
+      <rect x="492.5" y="252.0" width="27.9" height="96.0" rx="2" fill="#d97742"/>
+      <text x="506.5" y="366" text-anchor="middle" fill="#85858b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">11</text>
+      <rect x="536.2" y="276.0" width="27.9" height="72.0" rx="2" fill="#38383c"/>
+      <text x="550.2" y="366" text-anchor="middle" fill="#85858b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">12</text>
 
-  <rect x="606" y="216" width="274" height="164" rx="12" fill="#131722" stroke="#232a3b" stroke-width="1"/>
-  <text x="616" y="240" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="600" letter-spacing="0.08em">TOP CONTRIBUTORS</text>
+  <rect x="596" y="216" width="284" height="164" rx="10" fill="#19191b" stroke="#2a2a2e" stroke-width="1"/>
+  <text x="616" y="242" fill="#a1a1a6" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="13" font-weight="500">Top contributors</text>
   
-      <text x="616" y="266" fill="#e2e8f0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="500">Maya Patel</text>
-      <text x="876" y="266" text-anchor="end" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">17 (26.2%)</text>
-      <text x="616" y="294" fill="#e2e8f0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="500">Liam Chen</text>
-      <text x="876" y="294" text-anchor="end" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">16 (24.6%)</text>
-      <text x="616" y="322" fill="#e2e8f0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="500">Noah Kim</text>
-      <text x="876" y="322" text-anchor="end" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">16 (24.6%)</text>
-      <text x="616" y="350" fill="#e2e8f0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="500">Sofia Garcia</text>
-      <text x="876" y="350" text-anchor="end" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">16 (24.6%)</text>
+      <text x="616" y="276" fill="#ededed" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="13" font-weight="400">Maya Patel</text>
+      <text x="860" y="276" text-anchor="end" fill="#a1a1a6" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">17 (26.2%)</text>
+      <text x="616" y="304" fill="#ededed" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="13" font-weight="400">Liam Chen</text>
+      <text x="860" y="304" text-anchor="end" fill="#a1a1a6" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">16 (24.6%)</text>
+      <text x="616" y="332" fill="#ededed" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="13" font-weight="400">Noah Kim</text>
+      <text x="860" y="332" text-anchor="end" fill="#a1a1a6" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">16 (24.6%)</text>
+      <text x="616" y="360" fill="#ededed" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="13" font-weight="400">Sofia Garcia</text>
+      <text x="860" y="360" text-anchor="end" fill="#a1a1a6" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">16 (24.6%)</text>
 
-  <text x="40" y="405" fill="#64748b" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">Generated locally with git-story · Privacy-first · Commit activity ≠ productivity</text>
-  <text x="880" y="405" text-anchor="end" fill="#64748b" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11">2026-12-27</text>
+  <text x="40" y="408" fill="#85858b" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12">Generated locally with git-story · Commit activity is not a measure of productivity</text>
+  <text x="880" y="408" text-anchor="end" fill="#85858b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">2026-12-28</text>
 </svg>

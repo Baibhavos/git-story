@@ -19,6 +19,8 @@ describe('github-action integration', () => {
     expect(defaults.period).toBe('last-month');
     expect(defaults.format).toBe('html');
     expect(defaults.output).toBe('git-story-report.html');
+    expect(readActionInputs({ INPUT_FORMAT: 'svg' }).output).toBe('git-story-report.svg');
+    expect(readActionInputs({ INPUT_FORMAT: 'json' }).output).toBe('git-story-report.json');
 
     const inputs = readActionInputs({
       INPUT_PERIOD: 'last-month',

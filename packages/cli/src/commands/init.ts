@@ -53,7 +53,7 @@ jobs:
 
       - name: Generate Git Story report
         run: |
-          npx --yes git-wrapped generate \\
+          npx --yes @baibhav.kumar/git-wrapped@latest generate \\
             --period "\${{ inputs.period || 'last-month' }}" \\
             --format "\${{ inputs.format || 'html' }}" \\
             --output git-story-report.\${{ inputs.format || 'html' }}

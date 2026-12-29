@@ -28,9 +28,9 @@ inputs:
     required: false
     default: "html"
   output:
-    description: "Output path for the generated report."
+    description: "Output path for the generated report (defaults to git-story-report.<format>)."
     required: false
-    default: "git-story-report.html"
+    default: ""
   timezone:
     description: "IANA timezone for date boundaries (e.g. UTC, America/New_York)."
     required: false

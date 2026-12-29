@@ -19,7 +19,7 @@ jobs:
           fetch-depth: 0
 
       - name: Generate and publish to git-story-reports branch
-        uses: YOUR_GITHUB_USERNAME/git-story@v1
+        uses: Baibhavos/git-story/packages/github-action@v1
         with:
           period: last-month
           format: html

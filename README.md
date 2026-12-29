@@ -44,18 +44,36 @@ Generated reports are **offline, single-file HTML dashboards** inspired by Linea
 
 ## Installation
 
+### Run directly with npx
+
+Run these commands from the root of the Git repository you want to analyze:
+
 ```bash
-# Run without installing globally
-npx "@baibhav.kumar/git-wrapped"
+# Generate an HTML report for the previous calendar month
+npx --yes @baibhav.kumar/git-wrapped@latest generate --period last-month
 
-# Or install globally
-npm install -g "@baibhav.kumar/git-wrapped"
+# Generate this repository's annual Wrapped report
+npx --yes @baibhav.kumar/git-wrapped@latest wrapped --period this-year
 
-# Or as a project devDependency
-npm install -D "@baibhav.kumar/git-wrapped"
+# Export a shareable SVG report
+npx --yes @baibhav.kumar/git-wrapped@latest generate --period this-year --format svg --output ./git-story.svg
+```
+
+### Install with npm
+
+```bash
+# Install globally, then use the git-wrapped command from any repository
+npm install --global @baibhav.kumar/git-wrapped@latest
+git-wrapped wrapped --period this-year
+
+# Or install in a project and run it through npm exec
+npm install --save-dev @baibhav.kumar/git-wrapped@latest
+npm exec -- git-wrapped generate --period last-month
 ```
 
 ## CLI Usage
+
+The commands below assume a global installation. With a project-local installation, invoke the CLI through `npm exec -- git-wrapped ...` or `npx git-wrapped ...`; local npm executables are not automatically added to your shell's `PATH`.
 
 ```bash
 # Generate report for the current repository (default: last 30 days HTML)

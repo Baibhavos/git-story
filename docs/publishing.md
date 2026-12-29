@@ -6,13 +6,13 @@
 git init -b main
 git add .
 git commit -m "feat: initial git-story monorepo"
-git remote add origin https://github.com/YOUR_GITHUB_USERNAME/git-story.git
+git remote add origin https://github.com/Baibhavos/git-story.git
 git push -u origin main
 ```
 
-To release the GitHub Action so others can reference `YOUR_GITHUB_USERNAME/git-story@v1`:
+To release the GitHub Action so others can reference `Baibhavos/git-story/packages/github-action@v1`:
 
-1. Make sure `packages/github-action/dist/index.js` and `packages/github-action/git-wrapped.jpg` are built and committed (or published to a dedicated action tag/repo containing `action.yml`, `dist/index.js`, and `git-wrapped.jpg`).
+1. Build the Action bundle with `npm run build`, then commit `packages/github-action/dist/index.js` and `packages/github-action/git-wrapped.jpg` with `packages/github-action/action.yml`.
 2. Tag the release:
    ```bash
    git tag -a v1.0.0 -m "Release v1.0.0"

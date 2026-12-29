@@ -4,13 +4,13 @@ Git Story treats GitHub Actions as a first-class workflow. All analysis runs loc
 
 ## Quick Start
 
-Copy one of the ready-to-use workflows from [`examples/github-actions/`](../examples/github-actions/) or run:
+Run the CLI setup command to create a workflow that downloads the published npm package:
 
 ```bash
-git-story init --github-actions
+npx --yes @baibhav.kumar/git-wrapped@latest init --github-actions
 ```
 
-This creates `.github/workflows/git-story.yml` with pinned action SHAs and read-only permissions (`contents: read`).
+This creates `.github/workflows/git-story.yml` with pinned checkout/upload action SHAs and read-only permissions (`contents: read`). The workflows in [`examples/github-actions/`](../examples/github-actions/) use this repository's reusable Action and require its `v1` release to be published first; see [`docs/publishing.md`](publishing.md).
 
 ## Action Inputs
 
@@ -21,7 +21,7 @@ This creates `.github/workflows/git-story.yml` with pinned action SHAs and read-
 | `until` | `""` | Optional inclusive end date (`YYYY-MM-DD`). |
 | `branch` | `""` | Branch or ref to analyze. Defaults to checked-out `HEAD`. |
 | `format` | `html` | `html`, `svg`, or `json`. |
-| `output` | `git-story-report.html` | Output file path relative to `GITHUB_WORKSPACE`. |
+| `output` | `git-story-report.<format>` | Output file path relative to `GITHUB_WORKSPACE`. |
 | `timezone` | `UTC` | IANA timezone used for date boundaries and bucketing. |
 | `anonymize-contributors` | `false` | Replace names with `Contributor 1`, `Contributor 2`, etc. and omit emails. |
 | `exclude-commit-messages` | `false` | Omit commit subjects from the generated report. |

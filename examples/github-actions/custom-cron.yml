@@ -31,7 +31,7 @@ jobs:
           fetch-depth: 0
 
       - name: Generate custom range report
-        uses: YOUR_GITHUB_USERNAME/git-story@v1
+        uses: Baibhavos/git-story/packages/github-action@v1
         with:
           since: ${{ inputs.since }}
           until: ${{ inputs.until }}

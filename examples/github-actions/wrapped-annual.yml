@@ -24,7 +24,7 @@ jobs:
           fetch-depth: 0
 
       - name: Generate Repository Wrapped HTML
-        uses: YOUR_GITHUB_USERNAME/git-story@v1
+        uses: Baibhavos/git-story/packages/github-action@v1
         with:
           period: ${{ inputs.period || 'this-year' }}
           format: html
@@ -33,7 +33,7 @@ jobs:
           timezone: UTC
 
       - name: Generate Repository Wrapped SVG card
-        uses: YOUR_GITHUB_USERNAME/git-story@v1
+        uses: Baibhavos/git-story/packages/github-action@v1
         with:
           period: ${{ inputs.period || 'this-year' }}
           format: svg

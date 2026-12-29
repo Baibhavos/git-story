@@ -84,7 +84,7 @@ describe('git-wrapped CLI', () => {
     expect(workflow).toContain('fetch-depth: 0');
     expect(workflow).toContain('contents: read');
     expect(workflow).toContain('actions/upload-artifact@');
-    expect(workflow).toContain('npx --yes git-wrapped generate');
+    expect(workflow).toContain('npx --yes @baibhav.kumar/git-wrapped@latest generate');
   });
 
   it('exits non-zero with a clear message on invalid period or branch flag injection', () => {

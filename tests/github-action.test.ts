@@ -15,6 +15,11 @@ afterEach(() => {
 
 describe('github-action integration', () => {
   it('validates action inputs and rejects unsafe values', () => {
+    const defaults = readActionInputs({});
+    expect(defaults.period).toBe('last-month');
+    expect(defaults.format).toBe('html');
+    expect(defaults.output).toBe('git-story-report.html');
+
     const inputs = readActionInputs({
       INPUT_PERIOD: 'last-month',
       INPUT_FORMAT: 'html',
@@ -27,6 +32,13 @@ describe('github-action integration', () => {
     expect(inputs.anonymizeContributors).toBe(true);
     expect(inputs.excludePaths).toEqual(['secrets/**', '.env*']);
 
+    expect(() => readActionInputs({ INPUT_PERIOD: 'invalid-period' })).toThrow(
+      /period: Expected one of/,
+    );
+    expect(() => readActionInputs({ INPUT_FORMAT: 'xml' })).toThrow(/format: Expected one of/);
+    expect(() => readActionInputs({ INPUT_WRAPPED: 'sometimes' })).toThrow(
+      /Invalid boolean input/,
+    );
     expect(() =>
       readActionInputs({
         INPUT_PERIOD: 'last-month',

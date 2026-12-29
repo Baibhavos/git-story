@@ -336,6 +336,31 @@ describe('config validation and security hardening', () => {
     expect(() => validateConfig({ period: 'invalid-period' })).toThrow(/Invalid git-story configuration/);
   });
 
+  it('applies native config defaults and validates nested values and keys', () => {
+    const config = validateConfig({
+      contributors: {
+        aliases: {
+          Alice: ['alice@work.example', 'alice@home.example'],
+          Bob: 'bob@example.com',
+        },
+      },
+      privacy: { excludePaths: ['secrets/**'] },
+    });
+
+    expect(config.period).toBe('30d');
+    expect(config.format).toBe('html');
+    expect(config.contributors.aliases.Alice).toEqual(['alice@work.example', 'alice@home.example']);
+    expect(config.privacy.excludePaths).toEqual(['secrets/**']);
+    expect(() => validateConfig({ unknownOption: true })).toThrow(/unknownOption: Unrecognized key/);
+    expect(() =>
+      validateConfig({ privacy: { anonymizeContributors: 'false' } }),
+    ).toThrow(/privacy\.anonymizeContributors: Expected a boolean/);
+    expect(() =>
+      validateConfig({ contributors: { aliases: { Alice: [''] } } }),
+    ).toThrow(/contributors\.aliases\.Alice\.0: Must not be empty/);
+    expect(() => validateConfig({ since: '2026-02-30' })).toThrow(/Invalid since date/);
+  });
+
   it('rejects flag-injection git refs and directory traversal output paths', () => {
     expect(() => assertSafeGitRef('--exec=whoami')).toThrow(/must not start with/);
     expect(() => assertSafeGitRef('-n')).toThrow(/must not start with/);

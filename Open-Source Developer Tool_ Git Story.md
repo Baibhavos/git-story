@@ -49,7 +49,7 @@ Use the following technologies:
 * npm.  
 * Commander.js or another lightweight CLI framework.  
 * Simple Git integration using Git CLI or a reliable Git library.  
-* Zod for configuration validation.  
+* Native TypeScript validation for configuration.
 * React for report UI only if needed.  
 * Vite for building the report frontend.  
 * Tailwind CSS for report styling.  

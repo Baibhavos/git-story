@@ -53,8 +53,7 @@
   "dependencies": {
     "@baibhav.kumar/git-story-core": "0.1.0",
     "@baibhav.kumar/git-story-renderer": "0.1.0",
-    "commander": "^12.1.0",
-    "zod": "^3.24.1"
+    "commander": "^12.1.0"
   },
   "engines": {
     "node": ">=20.0.0"

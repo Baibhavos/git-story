@@ -1,7 +1,6 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { z } from 'zod';
 import {
   analyzeRepository,
   assertSafeGitRef,
@@ -31,23 +30,23 @@ function parseBool(value: string | undefined, fallback = false): boolean {
   throw new Error(`Invalid boolean input "${value}". Expected "true" or "false".`);
 }
 
-export const actionInputsSchema = z.object({
-  period: z.enum(REPORT_PERIODS as [string, ...string[]]).default('last-month'),
-  since: z.string().optional(),
-  until: z.string().optional(),
-  branch: z.string().optional(),
-  format: z.enum(['html', 'svg', 'json']).default('html'),
-  output: z.string().min(1).default('git-story-report.html'),
-  timezone: z.string().default('UTC'),
-  anonymizeContributors: z.boolean().default(false),
-  excludeCommitMessages: z.boolean().default(false),
-  excludePaths: z.array(z.string()).default([]),
-  wrapped: z.boolean().default(false),
-  config: z.string().optional(),
-  publishBranch: z.string().optional(),
-});
+export interface ActionInputs {
+  period: ReportPeriod;
+  since?: string;
+  until?: string;
+  branch?: string;
+  format: ReportFormat;
+  output: string;
+  timezone: string;
+  anonymizeContributors: boolean;
+  excludeCommitMessages: boolean;
+  excludePaths: string[];
+  wrapped: boolean;
+  config?: string;
+  publishBranch?: string;
+}
 
-export type ActionInputs = z.infer<typeof actionInputsSchema>;
+const ACTION_FORMATS = ['html', 'svg', 'json'] as const;
 
 export function readActionInputs(env: NodeJS.ProcessEnv = process.env): ActionInputs {
   const get = (name: string): string => {
@@ -67,18 +66,31 @@ export function readActionInputs(env: NodeJS.ProcessEnv = process.env): ActionIn
   const rawPublishBranch = get('publish-branch');
   const rawExcludePaths = get('exclude-paths');
 
+  const period = REPORT_PERIODS.find((candidate) => candidate === rawPeriod);
+  if (!period) {
+    throw new Error(
+      `Invalid GitHub Action inputs: period: Expected one of ${REPORT_PERIODS.join(', ')}.`,
+    );
+  }
+  const format = ACTION_FORMATS.find((candidate) => candidate === rawFormat);
+  if (!format) {
+    throw new Error(
+      `Invalid GitHub Action inputs: format: Expected one of ${ACTION_FORMATS.join(', ')}.`,
+    );
+  }
+
   if (rawSince) assertValidDateString(rawSince, 'since');
   if (rawUntil) assertValidDateString(rawUntil, 'until');
   if (rawBranch) assertSafeGitRef(rawBranch);
   if (rawPublishBranch) assertSafeGitRef(rawPublishBranch);
   assertValidTimezone(rawTimezone);
 
-  const parsed = actionInputsSchema.safeParse({
-    period: rawPeriod,
-    since: rawSince || undefined,
-    until: rawUntil || undefined,
-    branch: rawBranch || undefined,
-    format: rawFormat,
+  return {
+    period,
+    ...(rawSince ? { since: rawSince } : {}),
+    ...(rawUntil ? { until: rawUntil } : {}),
+    ...(rawBranch ? { branch: rawBranch } : {}),
+    format,
     output: rawOutput,
     timezone: rawTimezone,
     anonymizeContributors: parseBool(get('anonymize-contributors'), false),
@@ -90,18 +102,9 @@ export function readActionInputs(env: NodeJS.ProcessEnv = process.env): ActionIn
           .filter(Boolean)
       : [],
     wrapped: parseBool(get('wrapped'), false),
-    config: rawConfig || undefined,
-    publishBranch: rawPublishBranch || undefined,
-  });
-
-  if (!parsed.success) {
-    const msg = parsed.error.issues
-      .map((i) => `${i.path.join('.') || 'input'}: ${i.message}`)
-      .join('; ');
-    throw new Error(`Invalid GitHub Action inputs: ${msg}`);
-  }
-
-  return parsed.data;
+    ...(rawConfig ? { config: rawConfig } : {}),
+    ...(rawPublishBranch ? { publishBranch: rawPublishBranch } : {}),
+  };
 }
 
 export function formatGitHubOutputs(outputs: {

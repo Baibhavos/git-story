@@ -1,6 +1,6 @@
 {
   "name": "@baibhav.kumar/git-story-renderer",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Self-contained offline HTML, SVG, and repository Wrapped report renderer for Git Story.",
   "license": "MIT",
   "repository": {

@@ -1,10 +1,23 @@
 {
-  "name": "git-story",
+  "name": "git-wrapped",
   "version": "0.1.0",
   "description": "Transform local Git commit history into beautiful, interactive, shareable developer reports.",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Baibhavos/git-story.git",
+    "directory": "packages/cli"
+  },
+  "homepage": "https://github.com/Baibhavos/git-story#readme",
+  "bugs": {
+    "url": "https://github.com/Baibhavos/git-story/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "type": "module",
   "bin": {
+    "git-wrapped": "./dist/index.js",
     "git-story": "./dist/index.js"
   },
   "exports": {
@@ -18,7 +31,8 @@
   "files": [
     "dist",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "git-wrapped.jpg"
   ],
   "keywords": [
     "git",
@@ -37,8 +51,8 @@
     "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\""
   },
   "dependencies": {
-    "@git-story/core": "0.1.0",
-    "@git-story/renderer": "0.1.0",
+    "@baibhav.kumar/git-story-core": "0.1.0",
+    "@baibhav.kumar/git-story-renderer": "0.1.0",
     "commander": "^12.1.0",
     "zod": "^3.24.1"
   },

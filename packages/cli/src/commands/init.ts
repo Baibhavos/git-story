@@ -8,7 +8,7 @@ import {
   validateConfig,
   type ReportFormat,
   type ReportPeriod,
-} from '@git-story/core';
+} from '@baibhav.kumar/git-story-core';
 import { printBanner, printInfo, printSuccess, printWarn } from '../output/terminal.js';
 
 export interface InitCliOptions {
@@ -53,7 +53,7 @@ jobs:
 
       - name: Generate Git Story report
         run: |
-          npx --yes git-story generate \\
+          npx --yes git-wrapped generate \\
             --period "\${{ inputs.period || 'last-month' }}" \\
             --format "\${{ inputs.format || 'html' }}" \\
             --output git-story-report.\${{ inputs.format || 'html' }}
@@ -183,5 +183,5 @@ export async function runInitCommand(opts: InitCliOptions): Promise<void> {
     writeWorkflowFile(repoRoot, Boolean(opts.force));
   }
 
-  printInfo('Run "git-story" to generate your first report, or "git-story wrapped" for Developer Wrapped.');
+  printInfo('Run "git-wrapped" to generate your first report, or "git-wrapped wrapped" for Developer Wrapped.');
 }

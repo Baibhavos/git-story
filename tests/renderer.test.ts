@@ -1,12 +1,12 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import { analyzeRepository } from '@git-story/core';
+import { analyzeRepository } from '@baibhav.kumar/git-story-core';
 import {
   renderHtmlReport,
   renderJsonReport,
   renderSvgReport,
   renderWrappedHtml,
   renderWrappedSvg,
-} from '@git-story/renderer';
+} from '@baibhav.kumar/git-story-renderer';
 import { createTempRepo } from './helpers/git-repo.js';
 
 const cleanups: Array<() => void> = [];

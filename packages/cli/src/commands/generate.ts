@@ -7,14 +7,14 @@ import {
   resolveSafeOutputPath,
   type ReportFormat,
   type ReportPeriod,
-} from '@git-story/core';
+} from '@baibhav.kumar/git-story-core';
 import {
   renderHtmlReport,
   renderJsonReport,
   renderSvgReport,
   renderWrappedHtml,
   renderWrappedSvg,
-} from '@git-story/renderer';
+} from '@baibhav.kumar/git-story-renderer';
 import { printBanner, printProgress, printReportSummary } from '../output/terminal.js';
 
 export interface GenerateCliOptions {

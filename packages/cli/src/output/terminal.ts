@@ -1,4 +1,4 @@
-import type { GitStoryReport } from '@git-story/core';
+import type { GitStoryReport } from '@baibhav.kumar/git-story-core';
 
 const supportsColor = (): boolean =>
   Boolean(process.stdout.isTTY) && !process.env.NO_COLOR && process.env.TERM !== 'dumb';
@@ -19,7 +19,7 @@ function paint(code: string, text: string): string {
 }
 
 export function printBanner(subtitle = 'Local-first Git analytics'): void {
-  const title = paint(`${c.bold}${c.purple}`, 'git-story');
+  const title = paint(`${c.bold}${c.purple}`, 'git-wrapped');
   const sub = paint(c.dim, `· ${subtitle}`);
   process.stdout.write(`\n${title} ${sub}\n`);
 }

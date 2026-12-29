@@ -1,8 +1,20 @@
 {
-  "name": "@git-story/core",
+  "name": "@baibhav.kumar/git-story-core",
   "version": "0.1.0",
   "description": "Local-first Git history analysis engine for Git Story.",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Baibhavos/git-story.git",
+    "directory": "packages/core"
+  },
+  "homepage": "https://github.com/Baibhavos/git-story#readme",
+  "bugs": {
+    "url": "https://github.com/Baibhavos/git-story/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "type": "module",
   "exports": {
     ".": {

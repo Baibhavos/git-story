@@ -11,7 +11,10 @@ afterEach(() => {
   while (cleanups.length > 0) cleanups.pop()?.();
 });
 
-function runCli(args: string[], cwd: string): { status: number | null; stdout: string; stderr: string } {
+function runCli(
+  args: string[],
+  cwd: string,
+): { status: number | null; stdout: string; stderr: string } {
   const res = spawnSync(process.execPath, [cliEntry, ...args], {
     cwd,
     shell: false,
@@ -22,7 +25,7 @@ function runCli(args: string[], cwd: string): { status: number | null; stdout: s
   return { status: res.status, stdout: res.stdout, stderr: res.stderr };
 }
 
-describe('git-story CLI', () => {
+describe('git-wrapped CLI', () => {
   it('generates HTML, SVG, JSON, and Developer Wrapped reports end-to-end', () => {
     const repo = createTempRepo();
     cleanups.push(repo.cleanup);
@@ -36,15 +39,24 @@ describe('git-story CLI', () => {
       dateIso: new Date().toISOString(),
     });
 
-    const htmlRes = runCli(['generate', '--period', '30d', '--format', 'html', '--output', 'out.html'], repo.dir);
+    const htmlRes = runCli(
+      ['generate', '--period', '30d', '--format', 'html', '--output', 'out.html'],
+      repo.dir,
+    );
     expect(htmlRes.status).toBe(0);
     expect(fs.readFileSync(path.join(repo.dir, 'out.html'), 'utf8')).toContain('<!DOCTYPE html>');
 
-    const svgRes = runCli(['generate', '--period', 'all', '--format', 'svg', '--output', 'out.svg'], repo.dir);
+    const svgRes = runCli(
+      ['generate', '--period', 'all', '--format', 'svg', '--output', 'out.svg'],
+      repo.dir,
+    );
     expect(svgRes.status).toBe(0);
     expect(fs.readFileSync(path.join(repo.dir, 'out.svg'), 'utf8')).toContain('<svg ');
 
-    const jsonRes = runCli(['generate', '--period', 'all', '--format', 'json', '--output', 'out.json'], repo.dir);
+    const jsonRes = runCli(
+      ['generate', '--period', 'all', '--format', 'json', '--output', 'out.json'],
+      repo.dir,
+    );
     expect(jsonRes.status).toBe(0);
     const parsed = JSON.parse(fs.readFileSync(path.join(repo.dir, 'out.json'), 'utf8')) as {
       commits: { totalInPeriod: number };
@@ -53,7 +65,9 @@ describe('git-story CLI', () => {
 
     const wrappedRes = runCli(['wrapped', '--period', 'all', '--output', 'wrapped.html'], repo.dir);
     expect(wrappedRes.status).toBe(0);
-    expect(fs.readFileSync(path.join(repo.dir, 'wrapped.html'), 'utf8')).toContain('Developer Wrapped');
+    expect(fs.readFileSync(path.join(repo.dir, 'wrapped.html'), 'utf8')).toContain(
+      'Developer Wrapped',
+    );
   });
 
   it('creates a pinned GitHub Actions workflow with init --github-actions', () => {
@@ -69,6 +83,7 @@ describe('git-story CLI', () => {
     expect(workflow).toContain('fetch-depth: 0');
     expect(workflow).toContain('contents: read');
     expect(workflow).toContain('actions/upload-artifact@');
+    expect(workflow).toContain('npx --yes git-wrapped generate');
   });
 
   it('exits non-zero with a clear message on invalid period or branch flag injection', () => {

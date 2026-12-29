@@ -29,11 +29,11 @@ export function createProgram(): Command {
   const program = new Command();
 
   program
-    .name('git-story')
+    .name('git-wrapped')
     .description('Transform local Git commit history into beautiful, interactive, shareable reports.')
     .version('0.1.0');
 
-  // Default command: supports both `git-story --period 30d` and `git-story generate --period 30d`
+  // Default command: supports both `git-wrapped --period 30d` and `git-wrapped generate --period 30d`
   addReportOptions(
     program
       .command('generate', { isDefault: true })

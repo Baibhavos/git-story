@@ -38,7 +38,7 @@ You can also pass an explicit path with `--config ./path/to/config.json`.
 ## Example `git-story.config.ts`
 
 ```ts
-import { defineConfig } from '@git-story/core';
+import { defineConfig } from '@baibhav.kumar/git-story-core';
 
 export default defineConfig({
   period: 'this-year',

@@ -7,7 +7,7 @@ import type {
   MonthBucket,
   WeekdayBucket,
   WeekBucket,
-} from '@git-story/core';
+} from '@baibhav.kumar/git-story-core';
 import { escapeXml, formatCompact, formatNumber, truncateText } from '../escape.js';
 
 /**

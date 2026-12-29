@@ -12,8 +12,8 @@ export default defineConfig({
   },
   resolve: {
     alias: {
-      '@git-story/core': path.resolve(rootDir, 'packages/core/src/index.ts'),
-      '@git-story/renderer': path.resolve(rootDir, 'packages/renderer/src/index.ts'),
+      '@baibhav.kumar/git-story-core': path.resolve(rootDir, 'packages/core/src/index.ts'),
+      '@baibhav.kumar/git-story-renderer': path.resolve(rootDir, 'packages/renderer/src/index.ts'),
       '@git-story/github-action': path.resolve(rootDir, 'packages/github-action/src/index.ts'),
     },
   },

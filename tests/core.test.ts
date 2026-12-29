@@ -12,7 +12,7 @@ import {
   resolveTimeRange,
   sanitizeLogMessage,
   validateConfig,
-} from '@git-story/core';
+} from '@baibhav.kumar/git-story-core';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createShallowClone, createTempRepo, type TempRepo } from './helpers/git-repo.js';

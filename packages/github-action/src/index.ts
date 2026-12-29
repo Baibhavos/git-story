@@ -14,14 +14,14 @@ import {
   sanitizeLogMessage,
   type ReportFormat,
   type ReportPeriod,
-} from '@git-story/core';
+} from '@baibhav.kumar/git-story-core';
 import {
   renderHtmlReport,
   renderJsonReport,
   renderSvgReport,
   renderWrappedHtml,
   renderWrappedSvg,
-} from '@git-story/renderer';
+} from '@baibhav.kumar/git-story-renderer';
 
 function parseBool(value: string | undefined, fallback = false): boolean {
   if (!value || !value.trim()) return fallback;

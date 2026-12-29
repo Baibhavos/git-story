@@ -1,4 +1,4 @@
-import type { GitStoryReport } from '@git-story/core';
+import type { GitStoryReport } from '@baibhav.kumar/git-story-core';
 import { escapeHtml, formatDelta, formatNumber } from '../escape.js';
 import { renderBarChartSvg, renderWrappedSvg, toMonthlyBars } from '../charts/svg.js';
 import { REPORT_CSS } from './styles.js';

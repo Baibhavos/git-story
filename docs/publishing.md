@@ -24,9 +24,9 @@ To release the GitHub Action so others can reference `YOUR_GITHUB_USERNAME/git-s
 
 This monorepo contains:
 
-- `@git-story/core` — core Git analysis engine
-- `@git-story/renderer` — HTML/SVG/Wrapped report renderer
-- `git-story` — CLI package (depends on core + renderer)
+- `@baibhav.kumar/git-story-core` — core Git analysis engine
+- `@baibhav.kumar/git-story-renderer` — HTML/SVG/Wrapped report renderer
+- `git-wrapped` — CLI package (depends on core + renderer; installs the `git-wrapped` command and `git-story` alias)
 
 Before publishing:
 
@@ -41,20 +41,20 @@ npm test
 Verify package contents with dry runs:
 
 ```bash
-npm publish -w @git-story/core --dry-run
-npm publish -w @git-story/renderer --dry-run
-npm publish -w git-story --dry-run
+npm publish -w @baibhav.kumar/git-story-core --dry-run
+npm publish -w @baibhav.kumar/git-story-renderer --dry-run
+npm publish -w git-wrapped --dry-run
 ```
 
-Publish in dependency order (ensure you are logged in with `npm login` and have scope ownership for `@git-story`):
+Publish in dependency order (ensure you are logged in with `npm login` and have permission to publish under `@baibhav.kumar`):
 
 ```bash
-npm publish -w @git-story/core --access public
-npm publish -w @git-story/renderer --access public
-npm publish -w git-story --access public
+npm publish -w @baibhav.kumar/git-story-core
+npm publish -w @baibhav.kumar/git-story-renderer
+npm publish -w git-wrapped
 ```
 
-> **Note:** If `@git-story` scope is unavailable on npm, rename the internal packages to your own scope (e.g., `@yourname/git-story-core`) and update workspace dependencies before publishing.
+> **Note:** The unscoped `git-story` name is already taken on npm. The CLI is published as `git-wrapped`; the `git-story` command remains available as an alias.
 
 ## 3. Running Benchmarks
 

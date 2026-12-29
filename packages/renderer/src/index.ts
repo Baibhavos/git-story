@@ -1,4 +1,4 @@
-import type { GitStoryReport } from '@git-story/core';
+import type { GitStoryReport } from '@baibhav.kumar/git-story-core';
 
 export { renderHtmlReport } from './templates/html-report.js';
 export { renderWrappedHtml } from './templates/wrapped-report.js';

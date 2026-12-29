@@ -2,6 +2,10 @@
 
 # Git Story
 
+<p align="center">
+  <img src="git-wrapped.jpg" alt="Git Wrapped icon" width="160" />
+</p>
+
 **Turn your Git commit history into beautiful, interactive, shareable developer reports — 100% locally.**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-8b5cf6.svg)](LICENSE)
@@ -42,51 +46,51 @@ Generated reports are **offline, single-file HTML dashboards** inspired by Linea
 
 ```bash
 # Run without installing globally
-npx git-story
+npx git-wrapped
 
 # Or install globally
-npm install -g git-story
+npm install -g git-wrapped
 
 # Or as a project devDependency
-npm install -D git-story
+npm install -D git-wrapped
 ```
 
 ## CLI Usage
 
 ```bash
 # Generate report for the current repository (default: last 30 days HTML)
-git-story
+git-wrapped
 
 # Specify timeframe
-git-story generate --period 7d
-git-story generate --period 30d
-git-story generate --period 90d
-git-story generate --period last-month
-git-story generate --period this-year
+git-wrapped generate --period 7d
+git-wrapped generate --period 30d
+git-wrapped generate --period 90d
+git-wrapped generate --period last-month
+git-wrapped generate --period this-year
 
 # Custom inclusive date range & timezone
-git-story generate --since 2026-01-01 --until 2026-03-01 --timezone America/New_York
+git-wrapped generate --since 2026-01-01 --until 2026-03-01 --timezone America/New_York
 
 # Output formats
-git-story generate --format html --output ./reports/monthly.html
-git-story generate --format svg --output ./reports/card.svg
-git-story generate --format json --output ./reports/data.json
+git-wrapped generate --format html --output ./reports/monthly.html
+git-wrapped generate --format svg --output ./reports/card.svg
+git-wrapped generate --format json --output ./reports/data.json
 
 # Specific branch
-git-story generate --branch main
+git-wrapped generate --branch main
 
 # Privacy options
-git-story generate --anonymize --exclude-messages --exclude-path "secrets/**"
+git-wrapped generate --anonymize --exclude-messages --exclude-path "secrets/**"
 
 # Developer Wrapped mode
-git-story wrapped --period this-year
-git-story wrapped --period last-year --format svg --output ./wrapped.svg
+git-wrapped wrapped --period this-year
+git-wrapped wrapped --period last-year --format svg --output ./wrapped.svg
 
 # Interactive setup wizard
-git-story init
+git-wrapped init
 
 # Create a pinned GitHub Actions workflow immediately
-git-story init --github-actions
+git-wrapped init --github-actions
 ```
 
 ## Supported Timeframes
@@ -112,7 +116,7 @@ git-story init --github-actions
 
 ## GitHub Actions Setup
 
-Run `git-story init --github-actions` or see [`docs/github-actions.md`](docs/github-actions.md) and [`examples/github-actions/`](examples/github-actions/) for:
+Run `git-wrapped init --github-actions` or see [`docs/github-actions.md`](docs/github-actions.md) and [`examples/github-actions/`](examples/github-actions/) for:
 - Monthly, weekly, daily, and custom cron workflows
 - Annual Developer Wrapped generation
 - Private repository setup
@@ -174,9 +178,9 @@ See [`docs/privacy-security.md`](docs/privacy-security.md) for the full security
 ```text
 git-story/
 ├── packages/
-│   ├── core/            # @git-story/core — Git engine, analytics, config, privacy
-│   ├── renderer/        # @git-story/renderer — Offline HTML, SVG, Wrapped, JSON
-│   ├── cli/             # git-story — Commander.js CLI & init wizard
+│   ├── core/            # @baibhav.kumar/git-story-core — Git engine, analytics, config, privacy
+│   ├── renderer/        # @baibhav.kumar/git-story-renderer — Offline HTML, SVG, Wrapped, JSON
+│   ├── cli/             # git-wrapped — Commander.js CLI & init wizard
 │   └── github-action/   # @git-story/github-action — Bundled action.yml runner
 ├── examples/            # GitHub Actions workflows & sample reports
 ├── docs/                # Guides (Actions, config, privacy, publishing)

@@ -1,4 +1,4 @@
-import type { CommitCategory, GitStoryReport } from '@git-story/core';
+import type { CommitCategory, GitStoryReport } from '@baibhav.kumar/git-story-core';
 import { escapeHtml, formatDelta, formatNumber, safeJsonForScript } from '../escape.js';
 import {
   getExtensionColor,

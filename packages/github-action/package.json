@@ -8,12 +8,13 @@
   "types": "./dist/index.d.ts",
   "files": [
     "dist",
+    "git-wrapped.jpg",
     "action.yml",
     "README.md",
     "LICENSE"
   ],
   "scripts": {
-    "build": "tsc -b --emitDeclarationOnly && esbuild src/index.ts --bundle --platform=node --target=node20 --format=esm --outfile=dist/index.js --banner:js=\"import { createRequire } from 'node:module'; const require = createRequire(import.meta.url);\"",
+    "build": "tsc -b --emitDeclarationOnly && esbuild src/index.ts --bundle --platform=node --target=node20 --format=esm --outfile=dist/index.js --banner:js=\"import { createRequire } from 'node:module'; const require = createRequire(import.meta.url);\" && node -e \"require('fs').copyFileSync('../renderer/git-wrapped.jpg', 'git-wrapped.jpg')\"",
     "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\""
   },
   "dependencies": {

@@ -195,12 +195,18 @@ body {
   margin-bottom: 0.5rem;
 }
 
-.brand-mark {
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 0.125rem;
-  background-color: var(--accent);
+.brand-logo-link {
+  display: inline-flex;
+  border-radius: 0.25rem;
+  overflow: hidden;
   flex-shrink: 0;
+}
+
+.brand-logo {
+  display: block;
+  width: 1.5rem;
+  height: 1.5rem;
+  object-fit: contain;
 }
 
 .repo-title {
@@ -913,6 +919,30 @@ tr:last-child td {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 0.5rem 1.5rem;
+}
+
+.brand-credit {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.625rem;
+  border: 0.0625rem solid var(--border);
+  border-radius: 0.375rem;
+  background-color: var(--bg-raised);
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: background-color 120ms var(--ease), border-color 120ms var(--ease), color 120ms var(--ease);
+}
+
+.brand-credit:hover {
+  background-color: var(--accent-soft);
+  border-color: var(--border-strong);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.brand-credit:focus-visible {
+  outline: 0.125rem solid var(--accent);
+  outline-offset: 0.125rem;
 }
 
 .header-share-status {

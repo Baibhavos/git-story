@@ -40,6 +40,13 @@ describe('renderer outputs', () => {
     expect(html).toContain('id="export-svg"');
     expect(html).toContain('id="export-png"');
     expect(html).toContain('id="share-svg"');
+    expect(html).toContain(
+      '<a class="brand-logo-link" href="https://github.com/Baibhavos/git-story"',
+    );
+    expect(html).toContain('src="data:image/jpeg;base64,');
+    expect(html).toContain('<a class="brand-credit" href="https://github.com/Baibhavos"');
+    expect(html).toContain('Made by Baibhavos ❤️');
+    expect(html).toContain('&lt;image href=&quot;data:image/jpeg;base64,');
     expect(html.match(/id="share-svg"/g)).toHaveLength(1);
     expect(html).not.toContain('class="share-panel card"');
     expect(html).toContain('<textarea id="gs-export-svg" hidden>');
@@ -83,6 +90,10 @@ describe('renderer outputs', () => {
     expect(wrappedHtml).toContain('not a measure of coding hours');
     expect(wrappedHtml).toContain('id="gs-export-svg"');
     expect(wrappedHtml).toContain('<textarea id="gs-export-svg" hidden>');
+    expect(wrappedHtml).toContain(
+      '<a class="brand-logo-link" href="https://github.com/Baibhavos/git-story"',
+    );
+    expect(wrappedHtml).toContain('Made by Baibhavos ❤️');
   });
 
   it('renders valid standalone SVG reports and JSON', async () => {
@@ -101,12 +112,18 @@ describe('renderer outputs', () => {
     const svg = renderSvgReport(report);
     expect(svg).toContain('<?xml version="1.0" encoding="UTF-8"?>');
     expect(svg).toContain('<svg ');
+    expect(svg).toContain('href="https://github.com/Baibhavos/git-story"');
+    expect(svg).toContain('href="data:image/jpeg;base64,');
+    expect(svg).toContain('href="https://github.com/Baibhavos"');
+    expect(svg).toContain('Made by Baibhavos ❤️');
     expect(svg).toContain('Sam &amp; Co');
     expect(svg).toContain('</svg>');
 
     const wrappedSvg = renderWrappedSvg(report);
     expect(wrappedSvg).toContain(`${report.repository.name} Wrapped ·`);
     expect(wrappedSvg).toContain('viewBox="0 0 1200 630"');
+    expect(wrappedSvg).toContain('href="data:image/jpeg;base64,');
+    expect(wrappedSvg).toContain('Made by Baibhavos ❤️');
 
     const json = JSON.parse(renderJsonReport(report)) as { schemaVersion: string };
     expect(json.schemaVersion).toBe('1.0.0');

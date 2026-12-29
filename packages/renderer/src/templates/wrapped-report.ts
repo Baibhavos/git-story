@@ -3,6 +3,7 @@ import { escapeHtml, formatDelta, formatNumber } from '../escape.js';
 import { renderBarChartSvg, renderWrappedSvg, toMonthlyBars } from '../charts/svg.js';
 import { REPORT_CSS } from './styles.js';
 import { REPORT_CLIENT_SCRIPT } from './client-script.js';
+import { renderBrandCreditHtml, renderBrandLogoHtml } from '../branding.js';
 
 const ICON_ALERT = `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/></svg>`;
 
@@ -109,7 +110,7 @@ export function renderWrappedHtml(report: GitStoryReport): string {
 
     <header class="wrapped-hero enter">
       <div>
-        <div class="brand-row"><span class="brand-mark" aria-hidden="true"></span><span>${repoName} Wrapped · ${escapeHtml(w.periodLabel)}</span></div>
+        <div class="brand-row">${renderBrandLogoHtml()}<span>${repoName} Wrapped · ${escapeHtml(w.periodLabel)}</span></div>
         <h1 class="wrapped-title">${repoName}</h1>
         <p class="wrapped-lead">
           Recorded Git history across <strong>${formatNumber(w.totalCommits)}</strong> commits,
@@ -206,6 +207,7 @@ export function renderWrappedHtml(report: GitStoryReport): string {
     <footer class="footer">
       <span>Generated locally with git-story · Offline report, no external requests</span>
       <span>${escapeHtml(w.disclaimer)}</span>
+      ${renderBrandCreditHtml()}
     </footer>
   </div>
 

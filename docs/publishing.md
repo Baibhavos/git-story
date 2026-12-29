@@ -12,7 +12,7 @@ git push -u origin main
 
 To release the GitHub Action so others can reference `YOUR_GITHUB_USERNAME/git-story@v1`:
 
-1. Make sure `packages/github-action/dist/index.js` is built and committed (or published to a dedicated action tag/repo containing `action.yml` and `dist/index.js`).
+1. Make sure `packages/github-action/dist/index.js` and `packages/github-action/git-wrapped.jpg` are built and committed (or published to a dedicated action tag/repo containing `action.yml`, `dist/index.js`, and `git-wrapped.jpg`).
 2. Tag the release:
    ```bash
    git tag -a v1.0.0 -m "Release v1.0.0"

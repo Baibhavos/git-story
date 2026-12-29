@@ -16,6 +16,7 @@ import {
 } from '../charts/svg.js';
 import { REPORT_CSS } from './styles.js';
 import { REPORT_CLIENT_SCRIPT } from './client-script.js';
+import { renderBrandCreditHtml, renderBrandLogoHtml } from '../branding.js';
 
 const ICON_ALERT = `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/></svg>`;
 
@@ -184,7 +185,7 @@ export function renderHtmlReport(report: GitStoryReport): string {
   <div class="container">
     <header class="topbar enter">
       <div>
-        <div class="brand-row"><span class="brand-mark" aria-hidden="true"></span><span>Git Story</span></div>
+        <div class="brand-row">${renderBrandLogoHtml()}<span>Git Story</span></div>
         <h1 class="repo-title">${repoName}</h1>
         <div class="header-meta">
           <span class="meta-item">${periodLabel}</span>
@@ -459,6 +460,7 @@ export function renderHtmlReport(report: GitStoryReport): string {
     <footer class="footer">
       <span>Generated locally on <span class="mono">${escapeHtml(report.generatedAt.slice(0, 19).replace('T', ' '))}</span> UTC · Offline report, no external requests</span>
       <span>${escapeHtml(report.wrapped.disclaimer)}</span>
+      ${renderBrandCreditHtml()}
     </footer>
   </div>
 

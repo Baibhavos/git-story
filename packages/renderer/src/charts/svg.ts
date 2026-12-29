@@ -9,6 +9,7 @@ import type {
   WeekBucket,
 } from '@baibhav.kumar/git-story-core';
 import { escapeXml, formatCompact, formatNumber, truncateText } from '../escape.js';
+import { renderBrandCreditSvg, renderBrandLogoSvg } from '../branding.js';
 
 /**
  * Restrained extension palette: copper accent leads the primary series,
@@ -436,8 +437,8 @@ export function renderSvgReport(report: GitStoryReport): string {
   return `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">
   <rect width="${width}" height="${height}" rx="12" fill="#141415" stroke="#2a2a2e" stroke-width="1"/>
-  <rect x="40" y="36" width="8" height="8" rx="2" fill="#d97742"/>
-  <text x="56" y="44" fill="#a1a1a6" font-family="${fontSans}" font-size="13" font-weight="500">Git Story report</text>
+  ${renderBrandLogoSvg(40, 24, 20)}
+  <text x="68" y="44" fill="#a1a1a6" font-family="${fontSans}" font-size="13" font-weight="500">Git Story report</text>
   <text x="40" y="84" fill="#ededed" font-family="${fontSans}" font-size="30" font-weight="500" letter-spacing="-0.02em">${repoName}</text>
   <text x="880" y="44" text-anchor="end" fill="#a1a1a6" font-family="${fontSans}" font-size="13">${periodLabel}</text>
   <text x="880" y="76" text-anchor="end" fill="#85858b" font-family="${fontMono}" font-size="12">branch: ${branchLabel}</text>
@@ -454,6 +455,7 @@ export function renderSvgReport(report: GitStoryReport): string {
 
   <text x="40" y="408" fill="#85858b" font-family="${fontSans}" font-size="12">Generated locally with git-story · Commit activity is not a measure of productivity</text>
   <text x="880" y="408" text-anchor="end" fill="#85858b" font-family="${fontMono}" font-size="12">${escapeXml(report.generatedAt.slice(0, 10))}</text>
+  ${renderBrandCreditSvg(880, 426, fontSans, 11)}
 </svg>`;
 }
 
@@ -495,8 +497,8 @@ export function renderWrappedSvg(report: GitStoryReport): string {
 <svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">
   <rect width="${width}" height="${height}" fill="#141415"/>
   <line x1="64" y1="64" x2="1136" y2="64" stroke="#2a2a2e" stroke-width="1"/>
-  <rect x="64" y="88" width="10" height="10" rx="2" fill="#d97742"/>
-  <text x="84" y="98" fill="#a1a1a6" font-family="${fontSans}" font-size="16" font-weight="500">${repoName} Wrapped · ${periodLabel}</text>
+  ${renderBrandLogoSvg(64, 78, 20)}
+  <text x="92" y="98" fill="#a1a1a6" font-family="${fontSans}" font-size="16" font-weight="500">${repoName} Wrapped · ${periodLabel}</text>
   <text x="64" y="164" fill="#ededed" font-family="${fontSans}" font-size="56" font-weight="500" letter-spacing="-0.03em">${repoName}</text>
 
   ${cardEls}
@@ -504,5 +506,6 @@ export function renderWrappedSvg(report: GitStoryReport): string {
   <line x1="64" y1="532" x2="1136" y2="532" stroke="#2a2a2e" stroke-width="1"/>
   <text x="64" y="566" fill="#a1a1a6" font-family="${fontSans}" font-size="15">Most active contributor: ${escapeXml(truncateText(w.mostActiveContributor?.name ?? '—', 32))} · Most changed file: ${escapeXml(truncateText(w.mostChangedFile?.path ?? '—', 42))}</text>
   <text x="64" y="596" fill="#85858b" font-family="${fontSans}" font-size="13">Generated locally with git-story · Commit activity is not a measure of coding hours or individual productivity</text>
+  ${renderBrandCreditSvg(1136, 620, fontSans, 13)}
 </svg>`;
 }

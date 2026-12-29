@@ -19,7 +19,7 @@
   },
   "dependencies": {
     "@baibhav.kumar/git-story-core": "0.2.0",
-    "@baibhav.kumar/git-story-renderer": "0.2.2"
+    "@baibhav.kumar/git-story-renderer": "0.2.3"
   },
   "engines": {
     "node": ">=20.0.0"

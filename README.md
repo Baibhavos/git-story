@@ -46,13 +46,13 @@ Generated reports are **offline, single-file HTML dashboards** inspired by Linea
 
 ```bash
 # Run without installing globally
-npx git-wrapped
+npx "@baibhav.kumar/git-wrapped"
 
 # Or install globally
-npm install -g git-wrapped
+npm install -g "@baibhav.kumar/git-wrapped"
 
 # Or as a project devDependency
-npm install -D git-wrapped
+npm install -D "@baibhav.kumar/git-wrapped"
 ```
 
 ## CLI Usage
@@ -180,7 +180,7 @@ git-story/
 ├── packages/
 │   ├── core/            # @baibhav.kumar/git-story-core — Git engine, analytics, config, privacy
 │   ├── renderer/        # @baibhav.kumar/git-story-renderer — Offline HTML, SVG, Wrapped, JSON
-│   ├── cli/             # git-wrapped — Commander.js CLI & init wizard
+│   ├── cli/             # @baibhav.kumar/git-wrapped — git-wrapped command & init wizard
 │   └── github-action/   # @git-story/github-action — Bundled action.yml runner
 ├── examples/            # GitHub Actions workflows & sample reports
 ├── docs/                # Guides (Actions, config, privacy, publishing)

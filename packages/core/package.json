@@ -5,7 +5,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Baibhavos/git-story.git",
+    "url": "git+https://github.com/Baibhavos/git-story.git",
     "directory": "packages/core"
   },
   "homepage": "https://github.com/Baibhavos/git-story#readme",

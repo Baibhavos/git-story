@@ -1,7 +1,7 @@
-# git-wrapped
+# @baibhav.kumar/git-wrapped
 
 <p align="center">
-  <img src="https://unpkg.com/git-wrapped/git-wrapped.jpg" alt="Git Wrapped icon" width="160" />
+  <img src="https://unpkg.com/@baibhav.kumar/git-wrapped/git-wrapped.jpg" alt="Git Wrapped icon" width="160" />
 </p>
 
 Git Wrapped analyzes local Git history and generates interactive HTML, SVG, and JSON reports.
@@ -9,7 +9,7 @@ Git Wrapped analyzes local Git history and generates interactive HTML, SVG, and 
 ## Install
 
 ```bash
-npm install -g git-wrapped
+npm install -g "@baibhav.kumar/git-wrapped"
 ```
 
 The primary command is `git-wrapped`. The previous `git-story` command is also installed as an alias.

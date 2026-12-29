@@ -12,7 +12,7 @@
     "packages/*"
   ],
   "scripts": {
-    "build": "npm run build -w @baibhav.kumar/git-story-core && npm run build -w @baibhav.kumar/git-story-renderer && npm run build -w git-wrapped && npm run build -w @git-story/github-action",
+    "build": "npm run build -w @baibhav.kumar/git-story-core && npm run build -w @baibhav.kumar/git-story-renderer && npm run build -w @baibhav.kumar/git-wrapped && npm run build -w @git-story/github-action",
     "typecheck": "tsc -b --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",

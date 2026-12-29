@@ -50,24 +50,24 @@ Run these commands from the root of the Git repository you want to analyze:
 
 ```bash
 # Generate an HTML report for the previous calendar month
-npx --yes @baibhav.kumar/git-wrapped@latest generate --period last-month
+npx --yes "@baibhav.kumar/git-wrapped@latest" generate --period last-month
 
 # Generate this repository's annual Wrapped report
-npx --yes @baibhav.kumar/git-wrapped@latest wrapped --period this-year
+npx --yes "@baibhav.kumar/git-wrapped@latest" wrapped --period this-year
 
 # Export a shareable SVG report
-npx --yes @baibhav.kumar/git-wrapped@latest generate --period this-year --format svg --output ./git-story.svg
+npx --yes "@baibhav.kumar/git-wrapped@latest" generate --period this-year --format svg --output ./git-story.svg
 ```
 
 ### Install with npm
 
 ```bash
 # Install globally, then use the git-wrapped command from any repository
-npm install --global @baibhav.kumar/git-wrapped@latest
+npm install --global "@baibhav.kumar/git-wrapped@latest"
 git-wrapped wrapped --period this-year
 
 # Or install in a project and run it through npm exec
-npm install --save-dev @baibhav.kumar/git-wrapped@latest
+npm install --save-dev "@baibhav.kumar/git-wrapped@latest"
 npm exec -- git-wrapped generate --period last-month
 ```
 

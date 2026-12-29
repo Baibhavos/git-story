@@ -458,7 +458,7 @@ export function renderSvgReport(report: GitStoryReport): string {
 }
 
 /**
- * Generates a calm, flat, 1200x630 Developer Wrapped SVG share card.
+ * Generates a calm, flat, 1200x630 repository Wrapped SVG share card.
  */
 export function renderWrappedSvg(report: GitStoryReport): string {
   const width = 1200;
@@ -496,7 +496,7 @@ export function renderWrappedSvg(report: GitStoryReport): string {
   <rect width="${width}" height="${height}" fill="#141415"/>
   <line x1="64" y1="64" x2="1136" y2="64" stroke="#2a2a2e" stroke-width="1"/>
   <rect x="64" y="88" width="10" height="10" rx="2" fill="#d97742"/>
-  <text x="84" y="98" fill="#a1a1a6" font-family="${fontSans}" font-size="16" font-weight="500">Developer Wrapped · ${periodLabel}</text>
+  <text x="84" y="98" fill="#a1a1a6" font-family="${fontSans}" font-size="16" font-weight="500">${repoName} Wrapped · ${periodLabel}</text>
   <text x="64" y="164" fill="#ededed" font-family="${fontSans}" font-size="56" font-weight="500" letter-spacing="-0.03em">${repoName}</text>
 
   ${cardEls}

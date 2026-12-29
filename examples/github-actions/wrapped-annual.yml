@@ -1,4 +1,4 @@
-name: Git Story — Annual Developer Wrapped
+name: Git Story — Annual Repository Wrapped
 
 on:
   schedule:
@@ -23,7 +23,7 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Generate Developer Wrapped HTML
+      - name: Generate Repository Wrapped HTML
         uses: YOUR_GITHUB_USERNAME/git-story@v1
         with:
           period: ${{ inputs.period || 'this-year' }}
@@ -32,7 +32,7 @@ jobs:
           output: git-story-wrapped.html
           timezone: UTC
 
-      - name: Generate Developer Wrapped SVG card
+      - name: Generate Repository Wrapped SVG card
         uses: YOUR_GITHUB_USERNAME/git-story@v1
         with:
           period: ${{ inputs.period || 'this-year' }}

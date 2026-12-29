@@ -43,7 +43,7 @@ export function createProgram(): Command {
   });
 
   addReportOptions(
-    program.command('wrapped').description('Generate a shareable Developer Wrapped storytelling report'),
+    program.command('wrapped').description('Generate a shareable repository Wrapped report'),
   ).action(async (opts: GenerateCliOptions) => {
     await runGenerateCommand(opts, 'wrapped');
   });

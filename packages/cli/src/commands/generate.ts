@@ -91,7 +91,7 @@ export async function runGenerateCommand(
   ];
 
   if (!opts.quiet) {
-    printBanner(mode === 'wrapped' ? 'Developer Wrapped' : 'Local-first Git analytics');
+    printBanner(mode === 'wrapped' ? 'Wrapped report' : 'Local-first Git analytics');
   }
 
   const report = await analyzeRepository({

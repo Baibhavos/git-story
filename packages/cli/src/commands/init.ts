@@ -183,5 +183,7 @@ export async function runInitCommand(opts: InitCliOptions): Promise<void> {
     writeWorkflowFile(repoRoot, Boolean(opts.force));
   }
 
-  printInfo('Run "git-wrapped" to generate your first report, or "git-wrapped wrapped" for Developer Wrapped.');
+  printInfo(
+    'Run "git-wrapped" to generate your first report, or "git-wrapped wrapped" for a repository Wrapped report.',
+  );
 }

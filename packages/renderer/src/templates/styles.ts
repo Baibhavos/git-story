@@ -925,7 +925,7 @@ tr:last-child td {
   display: none;
 }
 
-/* Developer Wrapped layout */
+/* Repository Wrapped layout */
 .wrapped-hero {
   display: flex;
   align-items: flex-end;

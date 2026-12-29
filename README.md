@@ -12,13 +12,13 @@
 [![Node](https://img.shields.io/badge/Node-%3E%3D20-34d399.svg)](https://nodejs.org)
 [![Privacy First](https://img.shields.io/badge/Privacy-Local--First-38bdf8.svg)](docs/privacy-security.md)
 
-*Git Analytics · Contribution Heatmaps · Interactive Timelines · Developer Wrapped · GitHub Actions*
+*Git Analytics · Contribution Heatmaps · Interactive Timelines · Repository Wrapped · GitHub Actions*
 
 </div>
 
 ---
 
-Git Story analyzes your local `.git` database and generates polished, self-contained HTML reports, shareable SVG cards, structured JSON, and Spotify-Wrapped-style **Developer Wrapped** summaries — without uploading source code, commit history, or private repository details to any external server.
+Git Story analyzes your local `.git` database and generates polished, self-contained HTML reports, shareable SVG cards, structured JSON, and Spotify-Wrapped-style summaries named for the analyzed repository — without uploading source code, commit history, or private repository details to any external server.
 
 ## Visual Preview
 
@@ -38,7 +38,7 @@ Generated reports are **offline, single-file HTML dashboards** inspired by Linea
 - **Contributor Insights:** unique contributors, email alias merging, contribution share bars, monthly sparklines, active days, and first/latest activity dates.
 - **File & Directory Analytics:** most changed files, most active directories, files created/modified/deleted, line churn, and extension distribution donut chart.
 - **Factual Milestone Detection:** first commit, release tags, major file additions, large refactors, dependency manifest updates, new contributors, and new top-level directories. *(Never fabricates features from commit messages.)*
-- **Developer Wrapped:** annual/period highlights, peak month/day, longest streak, top directory/file, year-over-year comparison when sufficient history exists, and a shareable 1200×630 SVG/PNG card.
+- **Repository Wrapped:** annual/period highlights, peak month/day, longest streak, top directory/file, year-over-year comparison when sufficient history exists, and a shareable 1200×630 SVG/PNG card titled with the repository name.
 - **GitHub Actions First-Class Support:** scheduled monthly/weekly/daily reports, manual workflow dispatch, read-only permissions by default, artifact uploads, privacy-safe logs, and opt-in dedicated reports branch publishing.
 - **Privacy-First:** anonymize contributors, hide commit messages, exclude sensitive paths/contributors/branches, zero telemetry, zero external requests.
 
@@ -82,7 +82,7 @@ git-wrapped generate --branch main
 # Privacy options
 git-wrapped generate --anonymize --exclude-messages --exclude-path "secrets/**"
 
-# Developer Wrapped mode
+# Repository Wrapped mode
 git-wrapped wrapped --period this-year
 git-wrapped wrapped --period last-year --format svg --output ./wrapped.svg
 
@@ -110,7 +110,7 @@ git-wrapped init --github-actions
 
 | Format | Flag | Best For |
 | --- | --- | --- |
-| **HTML** | `--format html` | Interactive offline dashboards & Developer Wrapped |
+| **HTML** | `--format html` | Interactive offline dashboards & repository Wrapped reports |
 | **SVG** | `--format svg` | GitHub READMEs, docs, and social media share cards |
 | **JSON** | `--format json` | Custom dashboards, CI checks, and downstream tooling |
 
@@ -118,7 +118,7 @@ git-wrapped init --github-actions
 
 Run `git-wrapped init --github-actions` or see [`docs/github-actions.md`](docs/github-actions.md) and [`examples/github-actions/`](examples/github-actions/) for:
 - Monthly, weekly, daily, and custom cron workflows
-- Annual Developer Wrapped generation
+- Annual repository Wrapped generation
 - Private repository setup
 - Opt-in publishing to a dedicated reports branch
 

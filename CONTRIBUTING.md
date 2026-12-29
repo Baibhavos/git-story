@@ -20,7 +20,7 @@ npm run lint
 ## Architecture
 
 - `packages/core` (`@baibhav.kumar/git-story-core`) — Local Git engine, timeframe resolution, alias mapping, privacy filters, milestone detection, Zod config validation.
-- `packages/renderer` (`@baibhav.kumar/git-story-renderer`) — Zero-runtime-dependency HTML, SVG, JSON, and Developer Wrapped report renderer.
+- `packages/renderer` (`@baibhav.kumar/git-story-renderer`) — Zero-runtime-dependency HTML, SVG, JSON, and repository Wrapped report renderer.
 - `packages/cli` (`git-wrapped`) — Commander.js CLI and interactive `init` wizard.
 - `packages/github-action` (`@git-story/github-action`) — Bundled Node 20 GitHub Action runner and `action.yml`.
 

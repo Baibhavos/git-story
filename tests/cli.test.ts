@@ -26,7 +26,7 @@ function runCli(
 }
 
 describe('git-wrapped CLI', () => {
-  it('generates HTML, SVG, JSON, and Developer Wrapped reports end-to-end', () => {
+  it('generates HTML, SVG, JSON, and repository-named Wrapped reports end-to-end', () => {
     const repo = createTempRepo();
     cleanups.push(repo.cleanup);
 
@@ -66,8 +66,9 @@ describe('git-wrapped CLI', () => {
     const wrappedRes = runCli(['wrapped', '--period', 'all', '--output', 'wrapped.html'], repo.dir);
     expect(wrappedRes.status).toBe(0);
     expect(fs.readFileSync(path.join(repo.dir, 'wrapped.html'), 'utf8')).toContain(
-      'Developer Wrapped',
+      `${path.basename(repo.dir)} Wrapped ·`,
     );
+    expect(wrappedRes.stdout).toContain(`${path.basename(repo.dir)} Wrapped`);
   });
 
   it('creates a pinned GitHub Actions workflow with init --github-actions', () => {

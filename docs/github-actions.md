@@ -26,7 +26,7 @@ This creates `.github/workflows/git-story.yml` with pinned action SHAs and read-
 | `anonymize-contributors` | `false` | Replace names with `Contributor 1`, `Contributor 2`, etc. and omit emails. |
 | `exclude-commit-messages` | `false` | Omit commit subjects from the generated report. |
 | `exclude-paths` | `""` | Comma-separated paths or globs to exclude (e.g. `secrets/**,.env*`). |
-| `wrapped` | `false` | Generate a Developer Wrapped report instead of the standard dashboard. |
+| `wrapped` | `false` | Generate a Wrapped report titled with the repository name instead of the standard dashboard. |
 | `config` | `""` | Optional path to a `git-story.config.*` file. |
 | `publish-branch` | `""` | **Opt-in only.** Dedicated branch to publish reports to (requires `contents: write`). |
 

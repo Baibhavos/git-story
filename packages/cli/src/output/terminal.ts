@@ -60,7 +60,7 @@ export function printReportSummary(
   const lines = [
     '',
     `  ${paint(c.bold, report.repository.name)} ${paint(c.dim, `(${report.repository.analyzedBranch})`)}`,
-    `  ${paint(c.dim, 'Mode:')}          ${mode === 'wrapped' ? 'Developer Wrapped' : 'Standard Report'}`,
+    `  ${paint(c.dim, 'Mode:')}          ${mode === 'wrapped' ? `${report.repository.name} Wrapped` : 'Standard Report'}`,
     `  ${paint(c.dim, 'Period:')}        ${report.timeRange.label}`,
     `  ${paint(c.dim, 'Commits:')}       ${paint(c.bold, report.commits.totalInPeriod.toLocaleString())} ${paint(c.dim, `(${report.commits.totalInHistory.toLocaleString()} total in history)`)}`,
     `  ${paint(c.dim, 'Contributors:')}  ${report.contributors.totalUnique.toLocaleString()}${report.privacy.anonymizeContributors ? ' (anonymized)' : ''}`,

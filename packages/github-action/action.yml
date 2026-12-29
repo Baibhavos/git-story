@@ -1,5 +1,5 @@
 name: "Git Story"
-description: "Analyze local Git history and generate privacy-first HTML, SVG, JSON, or Developer Wrapped reports without external uploads."
+description: "Analyze local Git history and generate privacy-first HTML, SVG, JSON, or repository Wrapped reports without external uploads."
 author: "Git Story Contributors"
 
 branding:
@@ -48,7 +48,7 @@ inputs:
     required: false
     default: ""
   wrapped:
-    description: "Generate a Developer Wrapped report instead of the standard dashboard (true/false)."
+    description: "Generate a Wrapped report titled with the repository name instead of the standard dashboard (true/false)."
     required: false
     default: "false"
   config:

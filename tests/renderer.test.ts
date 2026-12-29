@@ -60,7 +60,7 @@ describe('renderer outputs', () => {
     expect(html).toContain('&lt;b&gt;Evil Author&lt;/b&gt;');
   });
 
-  it('renders Developer Wrapped HTML with disclaimer and share card export', async () => {
+  it('renders repository-named Wrapped HTML and share card export', async () => {
     const repo = createTempRepo();
     cleanups.push(repo.cleanup);
 
@@ -73,7 +73,12 @@ describe('renderer outputs', () => {
 
     const report = await analyzeRepository({ repoPath: repo.dir, period: 'all' });
     const wrappedHtml = renderWrappedHtml(report);
-    expect(wrappedHtml).toContain('Developer Wrapped');
+    expect(wrappedHtml).toContain(
+      `<title>${report.repository.name} Wrapped · ${report.wrapped.periodLabel}</title>`,
+    );
+    expect(wrappedHtml).toContain(
+      `${report.repository.name} Wrapped · ${report.wrapped.periodLabel}`,
+    );
     expect(wrappedHtml).toContain('Most active month');
     expect(wrappedHtml).toContain('not a measure of coding hours');
     expect(wrappedHtml).toContain('id="gs-export-svg"');
@@ -100,7 +105,7 @@ describe('renderer outputs', () => {
     expect(svg).toContain('</svg>');
 
     const wrappedSvg = renderWrappedSvg(report);
-    expect(wrappedSvg).toContain('Developer Wrapped');
+    expect(wrappedSvg).toContain(`${report.repository.name} Wrapped ·`);
     expect(wrappedSvg).toContain('viewBox="0 0 1200 630"');
 
     const json = JSON.parse(renderJsonReport(report)) as { schemaVersion: string };

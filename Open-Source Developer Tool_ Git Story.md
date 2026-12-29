@@ -30,7 +30,7 @@ The final output should feel like a combination of:
 
 * Git analytics.  
 * GitHub contribution insights.  
-* Developer Wrapped (similar to Spotify Wrapped).  
+* Repository Wrapped (similar to Spotify Wrapped).
 * An interactive project timeline.  
 * A beautiful project health and activity report.
 
@@ -370,9 +370,9 @@ Do not load external scripts, fonts, or analytics trackers by default.
 
 ---
 
-# **8\. Developer Wrapped**
+# **8\. Repository Wrapped**
 
-Build a special report mode called Developer Wrapped.
+Build a special report mode titled with the repository name followed by Wrapped.
 
 Command:
 
@@ -668,7 +668,7 @@ Build in this order:
 * Manual triggers.  
 * Artifact uploads.
 
-**Phase 5: Developer Wrapped**
+**Phase 5: Repository Wrapped**
 
 * Annual summaries.  
 * Shareable reports.  
@@ -714,7 +714,7 @@ At the end, I expect:
 3. A functional Git analysis engine.  
 4. Beautiful HTML report generation.  
 5. SVG export.  
-6. Developer Wrapped mode.  
+6. Repository Wrapped mode.
 7. Working GitHub Action.  
 8. Monthly, weekly, and custom scheduling examples.  
 9. Private repository support.  

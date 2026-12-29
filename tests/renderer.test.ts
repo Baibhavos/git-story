@@ -40,6 +40,7 @@ describe('renderer outputs', () => {
     expect(html).toContain('id="export-svg"');
     expect(html).toContain('id="export-png"');
     expect(html).toContain('id="share-svg"');
+    expect(html).not.toContain('PNG exported.');
     expect(html).toContain(
       '<a class="brand-logo-link" href="https://github.com/Baibhavos/git-story"',
     );

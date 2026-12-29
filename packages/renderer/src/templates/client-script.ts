@@ -165,6 +165,7 @@ export const REPORT_CLIENT_SCRIPT = `
   const pngBtn = document.getElementById('export-png');
   if (pngBtn) {
     pngBtn.addEventListener('click', () => {
+      setShareStatus('');
       const svg = getExportSvgString();
       if (!svg) {
         setShareStatus('The report SVG could not be found.');
@@ -198,7 +199,6 @@ export const REPORT_CLIENT_SCRIPT = `
           const pngUrl = URL.createObjectURL(pngBlob);
           triggerDownload(pngUrl, pngBtn.getAttribute('data-filename') || 'git-story-report.png');
           setTimeout(() => URL.revokeObjectURL(pngUrl), 1000);
-          setShareStatus('PNG exported.');
         }, 'image/png');
         URL.revokeObjectURL(url);
       };

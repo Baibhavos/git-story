@@ -41,6 +41,23 @@ describe('renderer outputs', () => {
     expect(html).toContain('id="export-png"');
     expect(html).toContain('id="share-svg"');
     expect(html).not.toContain('PNG exported.');
+    expect(html).toContain('data-chart-select="rhythm"');
+    expect(html).toContain('<option value="hour">By hour</option>');
+    expect(html).toContain('<option value="weekday">By weekday</option>');
+    expect(html).toContain('align-items: start;');
+    expect(html).toContain('position: absolute;');
+    expect(html).not.toContain('flex-basis: 100%;');
+    expect(html).toContain('class="timeline milestones-scroll"');
+    expect(html).toContain('height: 32rem;');
+    const contributorsPosition = html.indexOf('<h2 class="card-title">Contributors</h2>');
+    const activityRhythmPosition = html.indexOf('<h2 class="card-title">Activity rhythm</h2>');
+    const commitPrefixesPosition = html.indexOf('<h2 class="card-title">Commit prefixes</h2>');
+    const mostChangedFilesPosition = html.indexOf('<h2 class="card-title">Most changed files</h2>');
+    const milestonesPosition = html.indexOf('<h2 class="card-title">Milestones</h2>');
+    expect(contributorsPosition).toBeLessThan(activityRhythmPosition);
+    expect(activityRhythmPosition).toBeLessThan(commitPrefixesPosition);
+    expect(commitPrefixesPosition).toBeLessThan(mostChangedFilesPosition);
+    expect(mostChangedFilesPosition).toBeLessThan(milestonesPosition);
     expect(html).toContain(
       '<a class="brand-logo-link" href="https://github.com/Baibhavos/git-story"',
     );

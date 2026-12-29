@@ -62,6 +62,17 @@ export const REPORT_CLIENT_SCRIPT = `
     });
   });
 
+  document.querySelectorAll('[data-chart-select]').forEach((select) => {
+    const groupId = select.getAttribute('data-chart-select');
+    select.addEventListener('change', () => {
+      document.querySelectorAll('[data-tab-panel-group]').forEach((panel) => {
+        if (panel.getAttribute('data-tab-panel-group') === groupId) {
+          panel.classList.toggle('active', panel.getAttribute('data-tab-panel') === select.value);
+        }
+      });
+    });
+  });
+
   // Commit timeline search & category filter
   const searchInput = document.getElementById('commit-search');
   const categorySelect = document.getElementById('commit-category-filter');

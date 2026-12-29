@@ -442,6 +442,7 @@ body {
 .grid-asymmetric {
   display: grid;
   grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  align-items: start;
   gap: 1.5rem;
   margin-bottom: 1.5rem;
 }
@@ -449,6 +450,7 @@ body {
 .grid-2 {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
   gap: 1.5rem;
   margin-bottom: 1.5rem;
 }
@@ -457,6 +459,28 @@ body {
 .grid-2 .card {
   margin-bottom: 0;
   min-width: 0;
+}
+
+.report-details-grid {
+  align-items: stretch;
+}
+
+.report-details-grid > .card {
+  display: flex;
+  flex-direction: column;
+  height: 32rem;
+  min-height: 0;
+}
+
+.report-details-grid .table-wrap,
+.milestones-scroll {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: auto;
+}
+
+.milestones-scroll {
+  overscroll-behavior: contain;
 }
 
 @media (max-width: 60rem) {
@@ -538,6 +562,7 @@ body {
 .hm-l4 { fill: var(--hm-4); }
 
 .heatmap-legend {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 0.25rem;
@@ -946,9 +971,15 @@ tr:last-child td {
 }
 
 .header-share-status {
-  flex-basis: 100%;
+  position: absolute;
+  top: calc(100% + 0.125rem);
+  right: 0;
+  max-width: min(28rem, calc(100vw - 3rem));
   color: var(--text-muted);
   font-size: 0.75rem;
+  text-align: right;
+  overflow-wrap: anywhere;
+  pointer-events: none;
 }
 
 .header-share-status:empty {

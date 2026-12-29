@@ -359,7 +359,38 @@ export function renderHtmlReport(report: GitStoryReport): string {
       </div>
     </section>
 
-    <div class="grid-asymmetric">
+    <div class="grid-2">
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Activity rhythm</h2>
+            <p class="card-subtitle">Commit distribution in ${escapeHtml(report.timeRange.timezone)}</p>
+          </div>
+          <select class="select chart-select" data-chart-select="rhythm" aria-label="Activity rhythm chart">
+            <option value="hour">By hour</option>
+            <option value="weekday">By weekday</option>
+          </select>
+        </div>
+        <div class="tab-panel active" data-tab-panel-group="rhythm" data-tab-panel="hour">
+          ${renderBarChartSvg(toHourlyBars(report.commits.byHour), { height: 220, showEvery: 4, ariaLabel: 'Commits by hour' })}
+        </div>
+        <div class="tab-panel" data-tab-panel-group="rhythm" data-tab-panel="weekday">
+          ${renderBarChartSvg(toWeekdayBars(report.commits.byWeekday), { height: 220, showEvery: 1, ariaLabel: 'Commits by weekday' })}
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Commit prefixes</h2>
+            <p class="card-subtitle">Grouped by conventional commit type where present</p>
+          </div>
+        </div>
+        ${categoryBars}
+      </section>
+    </div>
+
+    <div class="grid-2 report-details-grid">
       <section class="card">
         <div class="card-header">
           <div>
@@ -387,42 +418,11 @@ export function renderHtmlReport(report: GitStoryReport): string {
       <section class="card">
         <div class="card-header">
           <div>
-            <h2 class="card-title">Activity rhythm</h2>
-            <p class="card-subtitle">Commit distribution in ${escapeHtml(report.timeRange.timezone)}</p>
-          </div>
-          <div class="tabs" data-tab-group="rhythm">
-            <button class="tab-btn active" data-tab-target="hour" type="button">Hour</button>
-            <button class="tab-btn" data-tab-target="weekday" type="button">Weekday</button>
-          </div>
-        </div>
-        <div class="tab-panel active" data-tab-panel-group="rhythm" data-tab-panel="hour">
-          ${renderBarChartSvg(toHourlyBars(report.commits.byHour), { height: 220, showEvery: 4, ariaLabel: 'Commits by hour' })}
-        </div>
-        <div class="tab-panel" data-tab-panel-group="rhythm" data-tab-panel="weekday">
-          ${renderBarChartSvg(toWeekdayBars(report.commits.byWeekday), { height: 220, showEvery: 1, ariaLabel: 'Commits by weekday' })}
-        </div>
-      </section>
-    </div>
-
-    <div class="grid-asymmetric">
-      <section class="card">
-        <div class="card-header">
-          <div>
             <h2 class="card-title">Milestones</h2>
             <p class="card-subtitle">Events detected from Git history and tags</p>
           </div>
         </div>
-        <div class="timeline">${milestoneHtml}</div>
-      </section>
-
-      <section class="card">
-        <div class="card-header">
-          <div>
-            <h2 class="card-title">Commit prefixes</h2>
-            <p class="card-subtitle">Grouped by conventional commit type where present</p>
-          </div>
-        </div>
-        ${categoryBars}
+        <div class="timeline milestones-scroll">${milestoneHtml}</div>
       </section>
     </div>
 

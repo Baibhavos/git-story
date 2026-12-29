@@ -1,6 +1,6 @@
 {
   "name": "@baibhav.kumar/git-wrapped",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "description": "Transform local Git commit history into beautiful, interactive, shareable developer reports.",
   "license": "MIT",
   "repository": {
@@ -47,7 +47,7 @@
     "privacy-first"
   ],
   "scripts": {
-    "build": "tsc -b",
+    "build": "tsc -b --force",
     "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\""
   },
   "dependencies": {

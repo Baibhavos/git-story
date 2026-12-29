@@ -63,6 +63,14 @@ describe('git-wrapped CLI', () => {
     };
     expect(parsed.commits.totalInPeriod).toBe(1);
 
+    const defaultJsonRes = runCli(
+      ['generate', '--period', 'all', '--format', 'json', '--quiet'],
+      repo.dir,
+    );
+    expect(defaultJsonRes.status).toBe(0);
+    const defaultJsonPath = path.join(repo.dir, 'git-story-report.json');
+    expect(JSON.parse(fs.readFileSync(defaultJsonPath, 'utf8')).commits.totalInPeriod).toBe(1);
+
     const wrappedRes = runCli(['wrapped', '--period', 'all', '--output', 'wrapped.html'], repo.dir);
     expect(wrappedRes.status).toBe(0);
     expect(fs.readFileSync(path.join(repo.dir, 'wrapped.html'), 'utf8')).toContain(

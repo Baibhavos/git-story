@@ -1,6 +1,6 @@
 {
   "name": "@baibhav.kumar/git-story-core",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Local-first Git history analysis engine for Git Story.",
   "license": "MIT",
   "repository": {

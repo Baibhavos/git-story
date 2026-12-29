@@ -22,6 +22,8 @@ To release the GitHub Action so others can reference `YOUR_GITHUB_USERNAME/git-s
 
 ## 2. Publishing to npm
 
+For the full versioning, security-check, and release procedure, see the [npm publishing guide](./npm-publishing.md).
+
 This monorepo contains:
 
 - `@baibhav.kumar/git-story-core` — core Git analysis engine

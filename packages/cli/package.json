@@ -1,6 +1,6 @@
 {
   "name": "@baibhav.kumar/git-wrapped",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Transform local Git commit history into beautiful, interactive, shareable developer reports.",
   "license": "MIT",
   "repository": {
@@ -51,8 +51,8 @@
     "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\""
   },
   "dependencies": {
-    "@baibhav.kumar/git-story-core": "0.1.0",
-    "@baibhav.kumar/git-story-renderer": "0.1.0",
+    "@baibhav.kumar/git-story-core": "0.2.0",
+    "@baibhav.kumar/git-story-renderer": "0.2.0",
     "commander": "^12.1.0"
   },
   "engines": {

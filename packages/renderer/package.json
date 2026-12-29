@@ -1,6 +1,6 @@
 {
   "name": "@baibhav.kumar/git-story-renderer",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Self-contained offline HTML, SVG, and repository Wrapped report renderer for Git Story.",
   "license": "MIT",
   "repository": {
@@ -34,7 +34,7 @@
     "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\""
   },
   "dependencies": {
-    "@baibhav.kumar/git-story-core": "0.1.0"
+    "@baibhav.kumar/git-story-core": "0.2.0"
   },
   "engines": {
     "node": ">=20.0.0"

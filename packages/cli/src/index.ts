@@ -31,7 +31,7 @@ export function createProgram(): Command {
   program
     .name('git-wrapped')
     .description('Transform local Git commit history into beautiful, interactive, shareable reports.')
-    .version('0.1.0');
+    .version('0.2.0');
 
   // Default command: supports both `git-wrapped --period 30d` and `git-wrapped generate --period 30d`
   addReportOptions(

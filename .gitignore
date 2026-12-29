@@ -1,6 +1,7 @@
 node_modules/
 dist/
 coverage/
+.github-packages/
 *.log
 *.tsbuildinfo
 .DS_Store

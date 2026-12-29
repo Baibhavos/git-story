@@ -24,6 +24,8 @@ To release the GitHub Action so others can reference `YOUR_GITHUB_USERNAME/git-s
 
 For the full versioning, security-check, and release procedure, see the [npm publishing guide](./npm-publishing.md).
 
+To publish the same packages under the GitHub account namespace, see the [GitHub Packages publishing guide](./github-packages-publishing.md).
+
 This monorepo contains:
 
 - `@baibhav.kumar/git-story-core` — core Git analysis engine
